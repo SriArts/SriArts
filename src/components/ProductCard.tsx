@@ -17,22 +17,27 @@ export default function ProductCard({ product, priority = false }: { product: Pr
           src={product.image}
           alt={product.name}
           fill
-          sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 380px"
+          quality={90}
+          sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 400px"
           priority={priority}
         />
-      </div>
-      <div className="card-body">
-        <span className="cat">{getCategory(product.category).name}</span>
-        <h3>{product.name}</h3>
-        <p className="desc">{product.description}</p>
-        <div className="price-row">
-          <span className="price">{inr(now)}</span>
-          {SALE.active ? <span className="was">{inr(product.price)}</span> : null}
+        <div className="card-tags">
+          <span className={`tag ${product.madeToOrder ? "tag-mto" : "tag-ok"}`}>
+            {product.madeToOrder ? "Made to order" : "Available now"}
+          </span>
           {SALE.active ? <span className="tag tag-sale">{SALE.percent}% off</span> : null}
         </div>
-        <span className={`tag ${product.madeToOrder ? "tag-mto" : "tag-ok"}`} style={{ alignSelf: "flex-start" }}>
-          {product.madeToOrder ? "Made to order" : "Available now"}
-        </span>
+        <div className="card-over">
+          <span className="cat">{getCategory(product.category).name}</span>
+          <h3>{product.name}</h3>
+          <div className="price-row">
+            <span className="price">{inr(now)}</span>
+            {SALE.active ? <span className="was">{inr(product.price)}</span> : null}
+          </div>
+        </div>
+      </div>
+      <div className="card-body">
+        <p className="desc">{product.description}</p>
         <span className="more">Explore artwork →</span>
       </div>
     </Link>

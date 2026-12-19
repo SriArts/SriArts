@@ -76,7 +76,8 @@ export default function Carousel3D({ items }: { items: Product[] }) {
                   src={p.image}
                   alt={p.name}
                   fill
-                  sizes="240px"
+                  quality={90}
+                  sizes="(max-width: 720px) 380px, 560px"
                   priority={i < 3}
                 />
                 <span className="shade" />

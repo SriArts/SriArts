@@ -67,6 +67,8 @@ export interface Product {
   description: string;
   price: number; // original price, INR
   image: string;
+  /** Extra photos (detail, in-room, side angle). Shown as thumbnails on the product page. */
+  images?: string[];
   madeToOrder: boolean;
   /** Set when the supplied photo is too small to look sharp at full size. */
   lowRes?: boolean;

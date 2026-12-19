@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BuyButtons from "@/components/BuyButtons";
+import ProductGallery from "@/components/ProductGallery";
 import ProductCard from "@/components/ProductCard";
 import {
   PRODUCTS,
@@ -71,9 +71,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </p>
 
       <div className="pdp">
-        <div className="imgbox wm">
-          <Image src={p.image} alt={p.name} fill priority sizes="(max-width: 860px) 100vw, 560px" />
-        </div>
+        <ProductGallery images={[p.image, ...(p.images ?? [])]} name={p.name} />
 
         <div>
           <span className="pill"><i /> {cat.name}</span>

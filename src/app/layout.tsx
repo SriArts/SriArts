@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { DM_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 import { SITE } from "@/lib/products";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const display = Cormorant_Garamond({
+const display = Playfair_Display({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["600", "700", "800"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-display-face",
   display: "swap",
 });
-const body = Inter({
+const body = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-body-face",
   display: "swap",
 });
 
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f26a1b",
+  themeColor: "#7a0e12",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

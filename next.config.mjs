@@ -3,6 +3,8 @@ const nextConfig = {
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    // 90 is used for hero and product photos so artwork stays crisp.
+    qualities: [75, 90],
   },
   // Keep links from the old SriArts site working.
   async redirects() {
