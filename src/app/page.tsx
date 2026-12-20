@@ -1,169 +1,133 @@
 import Image from "next/image";
 import Link from "next/link";
 import Carousel3D from "@/components/Carousel3D";
-import ProductCard from "@/components/ProductCard";
-import { CATEGORIES, PRODUCTS, SALE, SITE, STUDIO_IMAGE, getProduct } from "@/lib/products";
+import CollectionBands from "@/components/CollectionBands";
+import IndexList from "@/components/IndexList";
+import { PRODUCTS, SALE, STUDIO_IMAGE, getProduct } from "@/lib/products";
 
-const MARQUEE = [
-  "Handcrafted with love",
-  "Made to order",
-  "Free shipping across India",
-  "Heritage you can hold",
-  "Secure payments by Razorpay",
-  "Art with a story",
-];
+function Inline({ slug }: { slug: string }) {
+  const p = getProduct(slug);
+  if (!p) return null;
+  return (
+    <span className="inl" aria-hidden="true">
+      <Image src={p.image} alt="" fill quality={75} sizes="200px" />
+    </span>
+  );
+}
 
 export default function HomePage() {
-  const featured = ["ram-lalla", "durga-mural", "sunflare-mirror", "lord-ganesha", "peacock-royalty", "dream-mosaic-mirror"]
-    .map((s) => getProduct(s))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
-
   return (
     <>
+      {/* 1. Stage: giant wordmark, the 3D carousel, headline + calls to action */}
       <section className="hero">
-        <div className="container">
-          <span className="pill">
-            <i /> {SALE.active ? `${SALE.title} · ${SALE.percent}% off` : "Handmade in India · Shipped free"}
-          </span>
+        <div className="hero-word" aria-hidden="true">SRIARTS</div>
+        <div className="container hero-top">
+          <span>{SALE.active ? `${SALE.title} · ${SALE.percent}% off` : "Handmade heritage art · India"}</span>
+          <span>{PRODUCTS.length} artworks · Free shipping</span>
+        </div>
+
+        <Carousel3D items={PRODUCTS} />
+
+        <div className="container hero-foot">
           <h1>
             Art that carries <em>devotion</em> home.
           </h1>
-          <p className="lede">
-            Sculptures, murals and mirrors shaped by hand, inspired by India’s sacred and folk
-            traditions. Celebrating heritage, devotion and the feeling of home.
+          <div>
+            <p>
+              Sculptures, murals and mirrors shaped by hand, inspired by India’s sacred and folk
+              traditions.
+            </p>
+            <div className="hero-cta">
+              <Link href="/gallery" className="btn btn-white">Explore the gallery →</Link>
+              <Link href="/contact?subject=Custom%20Order" className="btn btn-outline-white">Custom order</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Statement */}
+      <section className="statement">
+        <div className="container">
+          <p>
+            We make <em>devotional</em> art by hand<Inline slug="ram-lalla" /> sculptures, murals
+            and mirrors<Inline slug="sunflare-mirror" /> shaped slowly, finished with care
+            <Inline slug="lord-ganesha" /> and sent <em>free</em> across India.
           </p>
-          <div className="hero-cta">
-            <Link href="/gallery" className="btn btn-white">Explore the gallery →</Link>
-            <Link href="/contact?subject=Custom%20Order" className="btn btn-outline-white">Request a custom piece</Link>
-          </div>
         </div>
-        <Carousel3D items={PRODUCTS} />
       </section>
 
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track">
-          {[...MARQUEE, ...MARQUEE, ...MARQUEE, ...MARQUEE].map((t, i) => (
-            <span key={i}>{t}</span>
-          ))}
+      {/* 3. Index of every artwork */}
+      <section className="section bg-blush" style={{ borderBlock: "2px solid var(--maroon)" }}>
+        <div className="container">
+          <div className="shead">
+            <div>
+              <span className="eyebrow">The index</span>
+              <h2 className="h2">Every piece, <em className="accent">one list</em></h2>
+            </div>
+            <Link href="/gallery" className="btn btn-ghost">Open the gallery</Link>
+          </div>
+          <IndexList items={PRODUCTS} />
         </div>
-      </div>
+      </section>
 
+      {/* 4. Collections as colour bands */}
+      <CollectionBands />
+
+      {/* 5. Process */}
       <section className="section">
         <div className="container">
-          <div className="head">
-            <div>
-              <span className="eyebrow">Collections</span>
-              <h2 className="h2">Find the piece that <em className="accent">speaks</em> to you</h2>
-            </div>
-            <Link href="/collections" className="btn btn-ghost">All collections</Link>
-          </div>
-          <div className="tiles">
-            {CATEGORIES.map((c) => {
-              const cover = getProduct(c.cover);
-              return (
-                <Link key={c.id} href={`/gallery?category=${c.id}`} className="tile">
-                  {cover ? (
-                    <Image src={cover.image} alt={c.name} fill quality={90} sizes="(max-width: 520px) 100vw, 320px" />
-                  ) : null}
-                  <div className="txt">
-                    <h3>{c.name}</h3>
-                    <p>{c.blurb}</p>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="section bg-blush">
-        <div className="container">
-          <div className="head">
-            <div>
-              <span className="eyebrow">Featured artworks</span>
-              <h2 className="h2">Pieces with a <em className="accent">story</em></h2>
-            </div>
-            <Link href="/gallery" className="btn btn-ghost">View all {PRODUCTS.length} artworks</Link>
-          </div>
-          <div className="grid">
-            {featured.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="head">
+          <div className="shead">
             <div>
               <span className="eyebrow">How it works</span>
-              <h2 className="h2">From our hands to <em className="accent">your home</em></h2>
+              <h2 className="h2">Hand to <em className="accent">home</em></h2>
             </div>
           </div>
-          <div className="steps">
-            <div className="step">
-              <h3>Choose your piece</h3>
-              <p>Browse the gallery, or tell us what you imagine and we will craft a custom version.</p>
+          <div className="proc">
+            <div className="pstep">
+              <div className="n">01</div>
+              <h3>Choose</h3>
+              <p>Pick a piece from the gallery, or tell us what you imagine and we will craft a custom version.</p>
             </div>
-            <div className="step">
+            <div className="pstep">
+              <div className="n">02</div>
               <h3>Pay securely</h3>
-              <p>Checkout with UPI, cards or netbanking through Razorpay. Your details stay private.</p>
+              <p>UPI, cards or netbanking through Razorpay. Your payment details never touch our site.</p>
             </div>
-            <div className="step">
-              <h3>Handmade, delivered free</h3>
-              <p>Every artwork is made to order and shipped free across India. We confirm timing with you personally.</p>
+            <div className="pstep">
+              <div className="n">03</div>
+              <h3>Made &amp; delivered</h3>
+              <p>Crafted to order and shipped free across India. We confirm the timing with you personally.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section bg-blush">
-        <div className="container split">
-          <div className="frame wm">
-            <Image
-              src={STUDIO_IMAGE}
-              alt="An artist shaping a Hanuman artwork by hand in the SriArts studio"
-              fill
-              quality={90}
-              sizes="(max-width: 860px) 100vw, 560px"
-            />
-          </div>
+      {/* 6. Studio */}
+      <section className="studio">
+        <div className="studio-img wm">
+          <Image src={STUDIO_IMAGE} alt="An artist shaping a Hanuman artwork by hand" fill quality={90} sizes="(max-width: 860px) 100vw, 50vw" />
+          <span className="stk">Made by hand</span>
+        </div>
+        <div className="studio-txt">
+          <span className="eyebrow" style={{ alignSelf: "flex-start" }}>The studio</span>
+          <blockquote>Art is not just something we create. It’s something we share.</blockquote>
+          <p>
+            SriArts draws on centuries of Indian artistic tradition, where devotion, symbolism and
+            craftsmanship come together to carry meaning beyond decoration.
+          </p>
           <div>
-            <span className="eyebrow">Heritage &amp; craftsmanship</span>
-            <h2 className="h2" style={{ margin: "14px 0 18px" }}>
-              Made by hand, <em className="accent">never rushed</em>
-            </h2>
-            <p className="lede">
-              SriArts draws inspiration from centuries of Indian artistic traditions, where
-              devotion, symbolism and craftsmanship come together to create works that carry
-              meaning beyond decoration.
-            </p>
-            <div className="quote">
-              <p>Art is not just something we create. It’s something we share.</p>
-              <small>The SriArts philosophy</small>
-            </div>
-            <div style={{ marginTop: 28 }}>
-              <Link href="/heritage" className="btn btn-red">Our heritage →</Link>
-            </div>
+            <Link href="/heritage" className="btn btn-white">Our heritage →</Link>
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="band">
-            <span className="eyebrow">Until we connect</span>
-            <h2>Every beautiful idea begins with a conversation.</h2>
-            <div className="hero-cta" style={{ marginTop: 0 }}>
-              <Link href="/contact" className="btn btn-white">Get in touch</Link>
-              <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline-white">
-                Follow our journey
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 7. Big link */}
+      <div className="container">
+        <Link href="/contact" className="mega">
+          <small>Every beautiful idea begins with a conversation</small>
+          <span>Let’s talk ↗</span>
+        </Link>
+      </div>
     </>
   );
 }

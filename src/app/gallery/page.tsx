@@ -21,16 +21,14 @@ export default async function GalleryPage({
       <header className="page-head">
         <span className="eyebrow">The gallery</span>
         <h1>
-          Discover. Feel. <em className="accent">Experience.</em>
+          The <em className="accent">gallery</em>
         </h1>
-        <p className="lede" style={{ marginTop: 14 }}>
-          Explore handcrafted artworks inspired by Indian heritage, spirituality, culture, and
-          timeless craftsmanship.
+        <p className="lede">
+          Handcrafted artworks inspired by Indian heritage, spirituality and culture. Each one is
+          made to order, and shipping is free across India.
         </p>
       </header>
-      <div style={{ paddingBottom: 80 }}>
-        <GalleryClient initialCategory={initial} />
-      </div>
+      <GalleryClient initialCategory={initial} />
     </div>
   );
 }

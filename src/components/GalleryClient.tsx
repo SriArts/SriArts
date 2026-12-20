@@ -19,34 +19,34 @@ export default function GalleryClient({ initialCategory }: { initialCategory?: C
 
   return (
     <>
-      <div className="filters">
+      <div className="gtools">
+        <div className="tabs" role="group" aria-label="Filter by collection">
+          <button className="tab" aria-pressed={cat === "all"} onClick={() => setCat("all")}>
+            All ({PRODUCTS.length})
+          </button>
+          {CATEGORIES.map((c) => (
+            <button key={c.id} className="tab" aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>
+              {c.name}
+            </button>
+          ))}
+        </div>
         <input
           className="search"
           type="search"
-          placeholder="Search artworks…"
+          placeholder="Search artworks"
           aria-label="Search artworks"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <button className="chip" aria-pressed={cat === "all"} onClick={() => setCat("all")}>
-          All
-        </button>
-        {CATEGORIES.map((c) => (
-          <button key={c.id} className="chip" aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>
-            {c.name}
-          </button>
-        ))}
       </div>
 
-      {shown.length === 0 ? (
-        <p className="empty">No artwork matches that search yet. Try another word, or ask us for a custom piece.</p>
-      ) : (
-        <div className="grid">
-          {shown.map((p, i) => (
-            <ProductCard key={p.slug} product={p} priority={i < 3} />
-          ))}
-        </div>
-      )}
+      <div className="pgrid">
+        {shown.length === 0 ? (
+          <p className="empty">Nothing matches that search yet. Try another word, or ask us for a custom piece.</p>
+        ) : (
+          shown.map((p, i) => <ProductCard key={p.slug} product={p} priority={i < 4} />)
+        )}
+      </div>
     </>
   );
 }

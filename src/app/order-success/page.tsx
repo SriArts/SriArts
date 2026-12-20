@@ -14,9 +14,9 @@ export default async function OrderSuccess({
   const { order } = await searchParams;
   return (
     <div className="container">
-      <div className="panel" style={{ textAlign: "center", margin: "150px auto 90px", maxWidth: 720 }}>
+      <div className="center-card">
         <span className="pill"><i /> Payment received</span>
-        <h1 style={{ fontSize: "clamp(38px,6vw,64px)", margin: "20px 0 14px" }}>
+        <h1>
           Thank you for being part of the <em className="accent">SriArts story.</em>
         </h1>
         <p className="lede" style={{ margin: "0 auto" }}>

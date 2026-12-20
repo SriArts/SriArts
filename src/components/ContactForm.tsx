@@ -47,7 +47,7 @@ export default function ContactForm({
   }
 
   return (
-    <form className="panel form" onSubmit={onSubmit} noValidate={false}>
+    <form className="form" onSubmit={onSubmit}>
       <div className="two">
         <div className="field">
           <label htmlFor="name">Your name *</label>
@@ -94,7 +94,7 @@ export default function ContactForm({
       <button className="btn btn-red btn-block" disabled={status === "sending"}>
         {status === "sending" ? "Sending…" : "Send your inquiry ✈"}
       </button>
-      <p className="note" style={{ textAlign: "center", marginTop: 0 }}>
+      <p className="note" style={{ marginTop: 0 }}>
         Your information will only be used to respond to your enquiry.
       </p>
     </form>

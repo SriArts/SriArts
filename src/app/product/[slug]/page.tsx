@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BuyButtons from "@/components/BuyButtons";
-import ProductGallery from "@/components/ProductGallery";
 import ProductCard from "@/components/ProductCard";
+import ProductGallery from "@/components/ProductGallery";
 import {
   PRODUCTS,
   SALE,
@@ -40,10 +40,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   const cat = getCategory(p.category);
   const now = currentPrice(p);
-  const related = PRODUCTS.filter((x) => x.slug !== p.slug && x.category === p.category).slice(0, 3);
-  const more = related.length
-    ? related
-    : PRODUCTS.filter((x) => x.slug !== p.slug).slice(0, 3);
+  const sameCat = PRODUCTS.filter((x) => x.slug !== p.slug && x.category === p.category);
+  const others = PRODUCTS.filter((x) => x.slug !== p.slug && x.category !== p.category);
+  const more = [...sameCat, ...others].slice(0, 4);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -56,9 +55,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       "@type": "Offer",
       priceCurrency: "INR",
       price: now,
-      availability: p.madeToOrder
-        ? "https://schema.org/PreOrder"
-        : "https://schema.org/InStock",
+      availability: p.madeToOrder ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
       url: `${SITE.url}/product/${p.slug}`,
     },
   };
@@ -73,49 +70,60 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className="pdp">
         <ProductGallery images={[p.image, ...(p.images ?? [])]} name={p.name} />
 
-        <div>
-          <span className="pill"><i /> {cat.name}</span>
+        <aside className="pdp-info">
+          <span className="eyebrow">{cat.name}</span>
           <h1>{p.name}</h1>
           <p className="lede">{p.description}</p>
 
-          <div className="buybox">
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-              <span className="cat">Your artwork</span>
-              <span className={`tag ${p.madeToOrder ? "tag-mto" : "tag-ok"}`}>
-                {p.madeToOrder ? "Made to order" : "Available now"}
-              </span>
-            </div>
-            <div className="price-row" style={{ paddingTop: 14 }}>
-              <span className="price">{inr(now)}</span>
-              {SALE.active ? <span className="was">{inr(p.price)}</span> : null}
-              {SALE.active ? <span className="tag tag-sale">{SALE.percent}% off</span> : null}
-            </div>
-            <p className="note">Inclusive of free shipping across India. Final availability and delivery timing are confirmed with SriArts.</p>
-            <BuyButtons slug={p.slug} />
+          <div className="pdp-price">
+            <span className="price">{inr(now)}</span>
+            {SALE.active ? <span className="was">{inr(p.price)}</span> : null}
+            {SALE.active ? <span className="tag tag-sale">{SALE.percent}% off</span> : null}
+            <small>Free shipping in India</small>
           </div>
 
-          <ul className="facts">
-            <li>Handmade art · Indian heritage</li>
-            <li>{p.madeToOrder ? "Crafted to order, so every piece is slightly unique" : "Ready to ship"}</li>
-            <li>Secure payment with UPI, cards and netbanking via Razorpay</li>
-          </ul>
-          <p className="note">
-            Want a different size or finish?{" "}
-            <Link href={`/contact?subject=Custom%20Order&piece=${p.slug}`} style={{ textDecoration: "underline", color: "var(--red)" }}>
-              Ask about a custom version →
-            </Link>
-          </p>
-        </div>
+          <BuyButtons slug={p.slug} />
+
+          <div className="acc">
+            <details open>
+              <summary>The piece</summary>
+              <ul>
+                <li>{p.madeToOrder ? "Handmade to order, so each one is slightly unique" : "Available now and ready to ship"}</li>
+                <li>Inspired by Indian heritage and craftsmanship</li>
+                <li>Final availability and timing confirmed by SriArts</li>
+              </ul>
+            </details>
+            <details>
+              <summary>Shipping &amp; payment</summary>
+              <p>
+                Shipping is free across India. Pay securely with UPI, cards or netbanking through
+                Razorpay. After your order we confirm the delivery timeline with you personally.
+              </p>
+            </details>
+            <details>
+              <summary>Want it different?</summary>
+              <p>
+                Ask for another size or finish.{" "}
+                <Link
+                  href={`/contact?subject=Custom%20Order&piece=${p.slug}`}
+                  style={{ textDecoration: "underline", color: "var(--red)", fontWeight: 700 }}
+                >
+                  Request a custom version →
+                </Link>
+              </p>
+            </details>
+          </div>
+        </aside>
       </div>
 
-      <section style={{ paddingBottom: 90 }}>
-        <div className="head">
+      <section className="related">
+        <div className="shead">
           <div>
-            <span className="eyebrow">You may also love</span>
-            <h2 className="h2">More from the studio</h2>
+            <span className="eyebrow">Keep looking</span>
+            <h2 className="h2">More from the <em className="accent">studio</em></h2>
           </div>
         </div>
-        <div className="grid">
+        <div className="pgrid" style={{ paddingBottom: 0 }}>
           {more.map((x) => (
             <ProductCard key={x.slug} product={x} />
           ))}

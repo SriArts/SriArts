@@ -1,21 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Playfair_Display } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 import { SITE } from "@/lib/products";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const display = Playfair_Display({
+const head = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  style: ["normal", "italic"],
-  variable: "--font-display-face",
+  variable: "--font-head-face",
   display: "swap",
 });
-const body = DM_Sans({
+const body = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-body-face",
+  display: "swap",
+});
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif-face",
   display: "swap",
 });
 
@@ -56,7 +61,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${head.variable} ${body.variable} ${serif.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <CartProvider>

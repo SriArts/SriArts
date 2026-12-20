@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { CATEGORIES, PRODUCTS, getProduct } from "@/lib/products";
+import CollectionBands from "@/components/CollectionBands";
 
 export const metadata: Metadata = {
   title: "Collections",
@@ -10,30 +8,16 @@ export const metadata: Metadata = {
 
 export default function CollectionsPage() {
   return (
-    <div className="container">
-      <header className="page-head">
-        <span className="eyebrow">Collections</span>
-        <h1>
-          Four ways to bring <em className="accent">heritage</em> home
-        </h1>
-      </header>
-      <div className="tiles" style={{ paddingBottom: 90 }}>
-        {CATEGORIES.map((c) => {
-          const cover = getProduct(c.cover);
-          const count = PRODUCTS.filter((p) => p.category === c.id).length;
-          return (
-            <Link key={c.id} href={`/gallery?category=${c.id}`} className="tile">
-              {cover ? <Image src={cover.image} alt={c.name} fill sizes="(max-width: 520px) 100vw, 280px" /> : null}
-              <div className="txt">
-                <h3>{c.name}</h3>
-                <p>
-                  {c.blurb} · {count} {count === 1 ? "artwork" : "artworks"}
-                </p>
-              </div>
-            </Link>
-          );
-        })}
+    <>
+      <div className="container">
+        <header className="page-head" style={{ marginBottom: 0, borderBottom: 0 }}>
+          <span className="eyebrow">Collections</span>
+          <h1>
+            Four ways to <em className="accent">begin</em>
+          </h1>
+        </header>
       </div>
-    </div>
+      <CollectionBands />
+    </>
   );
 }

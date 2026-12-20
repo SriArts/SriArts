@@ -106,7 +106,6 @@ export const PRODUCTS: Product[] = [
     price: 18000,
     image: img("krishna-folk-radiance"),
     madeToOrder: true,
-    lowRes: true,
   },
   {
     slug: "tribal-heritage-clock",
@@ -137,7 +136,6 @@ export const PRODUCTS: Product[] = [
     price: 18000,
     image: img("tribal-heritage-mirror"),
     madeToOrder: true,
-    lowRes: true,
   },
   {
     slug: "peacock-royalty",

@@ -56,11 +56,10 @@ Please use **real photos of the actual piece** you will make and ship. Staged or
 - Convert to WebP at quality 90, about 1800 px on the long side, or send the originals and we will do it.
 - If a product photo is still small, keep `lowRes: true` on it until you replace it.
 
-## Still small today (please re-shoot or re-send)
+## Still below the guide today (please re-shoot or re-send)
 
-| Product | Current size |
-|---|---|
-| Krishna Folk Radiance | 338 × 326 |
-| Tribal Heritage Mirror | 298 × 322 |
-| Peacock Royalty | 390 × 318 |
-| Ram Lalla | 479 × 811 |
+| Product | Current size | Target |
+|---|---|---|
+| Peacock Royalty | 390 × 318 | 2000 px or more on the long side |
+| Ram Lalla | 479 × 811 | 2000 px or more on the long side |
+| Clock, Matsya Hanging, Krishna Folk Radiance, Tribal Heritage Mirror | 895 × 1120 | Fine for now, sharper at 1600 px or more |
