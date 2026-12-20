@@ -18,7 +18,7 @@ export default async function GalleryPage({
 
   return (
     <div className="container">
-      <header className="page-head">
+      <header className="page-head rv">
         <span className="eyebrow">The gallery</span>
         <h1>
           The <em className="accent">gallery</em>

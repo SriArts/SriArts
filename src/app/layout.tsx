@@ -5,6 +5,7 @@ import { CartProvider } from "@/lib/cart";
 import { SITE } from "@/lib/products";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import RevealObserver from "@/components/RevealObserver";
 
 const head = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <CartProvider>
+          <RevealObserver />
           <Header />
           <main id="main">{children}</main>
           <Footer />

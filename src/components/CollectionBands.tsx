@@ -21,7 +21,7 @@ export default function CollectionBands() {
           <Link
             key={c.id}
             href={`/gallery?category=${c.id}`}
-            className="cb"
+            className="cb rv"
             style={{ "--bg": col.bg, "--fg": col.fg } as CSSProperties}
           >
             <span className="num">{String(i + 1).padStart(2, "0")}</span>

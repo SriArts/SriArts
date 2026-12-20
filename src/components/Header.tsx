@@ -67,7 +67,7 @@ export default function Header() {
 
         <div className="bar-right">
           <Link href="/cart" className="cartbox" aria-label={`Cart, ${ready ? count : 0} items`}>
-            Cart <span>{ready ? count : 0}</span>
+            Cart <span key={ready ? count : 0}>{ready ? count : 0}</span>
           </Link>
           <button className="burger" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
             {open ? "Close" : "Menu"}

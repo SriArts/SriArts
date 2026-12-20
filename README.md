@@ -36,6 +36,15 @@ Prices are always recalculated on the server from this file, so nobody can chang
 4. Test a purchase using Razorpay's test card or UPI details from <https://razorpay.com/docs/payments/payments/test-card-details/>. The payment appears in Dashboard → Transactions, with the customer's name, phone, address and items in the order notes.
 5. To accept real money, complete **Activate your account** (business details, PAN, bank account). Once approved, generate **Live Keys** and replace the two Vercel variables with the `rzp_live_...` values. Redeploy.
 
+### Webhook (recommended)
+
+So you are told about every paid order, even if the customer closes the tab right after paying:
+
+1. Razorpay Dashboard → **Settings → Webhooks → Add New Webhook**.
+2. URL: `https://YOUR-SITE/api/razorpay/webhook`. Choose a secret you make up.
+3. Tick the event **order.paid**. Save.
+4. Add the same secret in Vercel as `RAZORPAY_WEBHOOK_SECRET`, then redeploy.
+
 Never commit keys. `.env*` files are git-ignored.
 
 ## Email alerts (recommended)

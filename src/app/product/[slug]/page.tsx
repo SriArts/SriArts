@@ -117,15 +117,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </div>
 
       <section className="related">
-        <div className="shead">
+        <div className="shead rv">
           <div>
             <span className="eyebrow">Keep looking</span>
             <h2 className="h2">More from the <em className="accent">studio</em></h2>
           </div>
         </div>
         <div className="pgrid" style={{ paddingBottom: 0 }}>
-          {more.map((x) => (
-            <ProductCard key={x.slug} product={x} />
+          {more.map((x, i) => (
+            <ProductCard key={x.slug} product={x} index={i} />
           ))}
         </div>
       </section>

@@ -10,7 +10,7 @@ export default function CollectionsPage() {
   return (
     <>
       <div className="container">
-        <header className="page-head" style={{ marginBottom: 0, borderBottom: 0 }}>
+        <header className="page-head rv" style={{ marginBottom: 0, borderBottom: 0 }}>
           <span className="eyebrow">Collections</span>
           <h1>
             Four ways to <em className="accent">begin</em>

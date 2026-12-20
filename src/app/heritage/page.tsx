@@ -15,7 +15,7 @@ export default function HeritagePage() {
   return (
     <>
       <div className="container">
-        <header className="page-head" style={{ marginBottom: 0, borderBottom: 0 }}>
+        <header className="page-head rv" style={{ marginBottom: 0, borderBottom: 0 }}>
           <span className="eyebrow">Our story</span>
           <h1>
             Heritage &amp; <em className="accent">craft</em>

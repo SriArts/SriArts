@@ -37,7 +37,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Payment could not be verified." }, { status: 400 });
   }
 
-  // Signature is valid. Look up the order so the notification uses trusted data.
+  // Signature is valid. If the webhook is configured it sends the order email, so skip it here
+  // to avoid duplicates. Otherwise email from here (looking the order up for trusted data).
+  if (process.env.RAZORPAY_WEBHOOK_SECRET) {
+    return NextResponse.json({ ok: true, orderId, paymentId });
+  }
   try {
     const res = await fetch(`https://api.razorpay.com/v1/orders/${encodeURIComponent(orderId)}`, {
       headers: {

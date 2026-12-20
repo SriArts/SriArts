@@ -1,0 +1,74 @@
+# SriArts launch checklist
+
+Last updated 20 December 2026. Tags: **YOU** = only you can do it, **ME** = Claude does it once unblocked, **BOTH** = we do it together.
+
+## 1. Already done (no action needed)
+
+- New site on Next.js with the 3D carousel and orange, white and red palette
+- 12 products with original prices, free India shipping, cart, Razorpay checkout (server-side prices, signature check)
+- Razorpay webhook for paid-order emails, contact form, email alerts via Resend
+- Animations: hero intro, carousel swipe and progress bar, scroll reveals, page fades, hover motion (all switch off for people who prefer reduced motion)
+- Carousel edge cuts fixed (taller stage, soft fade at the screen edges)
+- Draft policy pages: Shipping, Refunds and cancellations, Terms, Privacy
+- Favicon, error page, 404 page, sitemap, robots, product SEO data
+- Redirects from the old `/peacock`, `/hanuman`, `/watch` links
+
+## 2. Inputs I need from you
+
+| # | What | Why | Who |
+|---|---|---|---|
+| 1 | Name, price and final photo of the **`art10` product** (the Hanuman in sand/rangoli style) | It is not in the shop yet | YOU |
+| 2 | **Larger photos** for Peacock Royalty (390 px) and Ram Lalla (479 px) | They look soft. See `docs/IMAGE-GUIDE.md` | YOU |
+| 3 | Optional extra photos per piece (in a room, close-ups, side) | Product pages show them stacked | YOU |
+| 4 | Your **logo file** (PNG/SVG, transparent background) | The site uses a simple sun mark and text | YOU |
+| 5 | A **phone or WhatsApp number**, if you want it public | Only email and Instagram are on the site | YOU |
+| 6 | Your **business name and address** as it should appear | Razorpay's review and the policy pages usually ask for it | YOU |
+| 7 | Confirm **Krishna Folk Radiance** is the framed figure photo, and its collection | I matched it by appearance | YOU |
+| 8 | Your **delivery time estimate** per product (for example "3 to 4 weeks") | The policies currently say we confirm timing after the order | YOU |
+
+## 3. Decisions and approvals I need
+
+1. **Policy wording.** Please read the four policy pages. The draft defaults are: cancel free within 24 hours if crafting has not started; report damage within 48 hours of delivery; refunds in 5 to 7 business days; ship to all of India only. Tell me what to change. Nothing is marked "approved" (so the draft banner stays on and the pages stay out of Google) until you say so. I am not a lawyer, so consider a quick check by one.
+2. **Prices.** Confirm the original prices are final (for example Ram Lalla ₹12,000), shipping stays free, and the 25% sale stays off.
+3. **Gravity Falls Canvas Collection.** It uses another company's characters, which could draw a takedown or complaint. Keep, rename, or remove?
+4. **Photos.** The new photos carry a small sparkle mark in the corner, the kind AI image tools add. Confirm they truly show your real, finished pieces and you are happy to publish them as they are. Several earlier images also looked computer-made. Customers should receive what they see.
+5. **Heritage page text.** Two paragraphs are my wording, not yours. Approve or send your own.
+6. **How I deliver changes.** I currently push straight to `main`, which will go live once Vercel is connected. Prefer that, or pull requests you approve first?
+
+## 4. Accounts and permissions (only you can grant these)
+
+| Service | What you do | Notes |
+|---|---|---|
+| **GitHub** | Done. I have push access to `SriArts/sriarts` | Nothing more needed |
+| **Vercel** | Sign in, **Import** the GitHub repo, framework Next.js, deploy | I cannot access Vercel. Vercel's free Hobby plan is meant for personal, non-commercial use, so a shop taking payments normally needs a paid plan. Check Vercel's current terms |
+| **Razorpay** | Create the account, complete activation (KYC), generate keys, create the webhook | Test keys first, live keys after approval |
+| **Resend** | Free account using sriarts.2104@gmail.com, create an API key | Until you verify a domain, it can only email your own address, which is what we need |
+| **Domain** (optional) | Buy a domain and point it to Vercel | Looks more trustworthy than a `vercel.app` address |
+
+**Secrets rule:** never paste a Razorpay Key Secret, webhook secret or Resend key into chat or the code. Enter them only in Vercel under Settings → Environment Variables.
+
+## 5. Conditions to meet before going live
+
+- **Razorpay activation** usually needs: a live website showing products, prices, contact details and the four policies (done in draft), plus your business PAN, bank account and identity or business documents. Check Razorpay's current list when you apply.
+- **Policies approved** (section 3), then I switch them from draft to approved.
+- **A full test payment in Razorpay Test Mode** works from order to the email alert, on both phone and computer.
+- **Photo conditions** in `docs/IMAGE-GUIDE.md`: at least 1600 px on the long side, portrait 4:5, soft daylight, plain background, real photos of the real piece.
+- **Env vars set in Vercel:** `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `RESEND_API_KEY` (and optionally `NOTIFY_EMAIL`, `MAIL_FROM`, `NEXT_PUBLIC_SITE_URL`).
+- **Ask your accountant** whether you need GST registration or other tax steps for selling online.
+
+## 6. Step-by-step launch order
+
+1. **YOU:** run it locally (`git pull`, `npm install`, `npm run dev`) and tell me anything that looks wrong. Send screenshots or errors.
+2. **YOU:** send the inputs in section 2 and the answers in section 3.
+3. **ME:** add the `art10` product, new photos and logo, edit the policies, set them to approved.
+4. **YOU:** import the repo into Vercel and deploy. Send me the preview link.
+5. **YOU:** create Razorpay test keys, add the env vars in Vercel, redeploy. Add the webhook (README steps).
+6. **BOTH:** place a test order. I check the flow with you.
+7. **YOU:** complete Razorpay activation and switch to live keys.
+8. **YOU:** optional domain, then submit the site to Google Search Console.
+
+## 7. Nice to have later
+
+- Online order tracking page, product reviews you collect yourself, gift wrapping option
+- A Hindi version of the site
+- Analytics (we would then update the privacy page)

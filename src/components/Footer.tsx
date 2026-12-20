@@ -17,6 +17,13 @@ export default function Footer() {
             <Link href="/cart">Cart</Link>
           </div>
           <div>
+            <h4>Policies</h4>
+            <Link href="/shipping-policy">Shipping</Link>
+            <Link href="/refund-policy">Refunds &amp; cancellations</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/privacy">Privacy</Link>
+          </div>
+          <div>
             <h4>Say hello</h4>
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import Carousel3D from "@/components/Carousel3D";
 import CollectionBands from "@/components/CollectionBands";
 import IndexList from "@/components/IndexList";
@@ -48,7 +49,7 @@ export default function HomePage() {
       {/* 2. Statement */}
       <section className="statement">
         <div className="container">
-          <p>
+          <p className="rv">
             We make <em>devotional</em> art by hand<Inline slug="ram-lalla" /> sculptures, murals
             and mirrors<Inline slug="sunflare-mirror" /> shaped slowly, finished with care
             <Inline slug="lord-ganesha" /> and sent <em>free</em> across India.
@@ -59,7 +60,7 @@ export default function HomePage() {
       {/* 3. Index of every artwork */}
       <section className="section bg-blush" style={{ borderBlock: "2px solid var(--maroon)" }}>
         <div className="container">
-          <div className="shead">
+          <div className="shead rv">
             <div>
               <span className="eyebrow">The index</span>
               <h2 className="h2">Every piece, <em className="accent">one list</em></h2>
@@ -76,24 +77,24 @@ export default function HomePage() {
       {/* 5. Process */}
       <section className="section">
         <div className="container">
-          <div className="shead">
+          <div className="shead rv">
             <div>
               <span className="eyebrow">How it works</span>
               <h2 className="h2">Hand to <em className="accent">home</em></h2>
             </div>
           </div>
           <div className="proc">
-            <div className="pstep">
+            <div className="pstep rv" style={{ "--i": 0 } as CSSProperties}>
               <div className="n">01</div>
               <h3>Choose</h3>
               <p>Pick a piece from the gallery, or tell us what you imagine and we will craft a custom version.</p>
             </div>
-            <div className="pstep">
+            <div className="pstep rv" style={{ "--i": 1 } as CSSProperties}>
               <div className="n">02</div>
               <h3>Pay securely</h3>
               <p>UPI, cards or netbanking through Razorpay. Your payment details never touch our site.</p>
             </div>
-            <div className="pstep">
+            <div className="pstep rv" style={{ "--i": 2 } as CSSProperties}>
               <div className="n">03</div>
               <h3>Made &amp; delivered</h3>
               <p>Crafted to order and shipped free across India. We confirm the timing with you personally.</p>
@@ -123,7 +124,7 @@ export default function HomePage() {
 
       {/* 7. Big link */}
       <div className="container">
-        <Link href="/contact" className="mega">
+        <Link href="/contact" className="mega rv">
           <small>Every beautiful idea begins with a conversation</small>
           <span>Let’s talk ↗</span>
         </Link>

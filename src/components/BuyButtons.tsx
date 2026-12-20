@@ -15,7 +15,7 @@ export default function BuyButtons({ slug }: { slug: string }) {
       <div className="buy-actions">
         <button
           type="button"
-          className="btn btn-primary"
+          className={`btn btn-primary${added ? " added" : ""}`}
           onClick={() => {
             add(slug);
             setAdded(true);

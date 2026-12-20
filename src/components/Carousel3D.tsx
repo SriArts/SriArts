@@ -2,16 +2,21 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { currentPrice, inr, type Product } from "@/lib/products";
+
+const AUTOPLAY_MS = 3400;
 
 // A curved "wall" of artworks (inspired by spatial galleries). Cards sit on the inside of a
 // cylinder; the active one faces the visitor and the rest curve away on either side.
+// Works with mouse, touch swipe, arrow keys and the on-screen buttons.
 export default function Carousel3D({ items }: { items: Product[] }) {
   const n = items.length;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const startX = useRef<number | null>(null);
+  const dragged = useRef(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -23,7 +28,7 @@ export default function Carousel3D({ items }: { items: Product[] }) {
 
   useEffect(() => {
     if (paused || reduced || n < 2) return;
-    const id = window.setInterval(() => setActive((a) => (a + 1) % n), 3400);
+    const id = window.setInterval(() => setActive((a) => (a + 1) % n), AUTOPLAY_MS);
     return () => window.clearInterval(id);
   }, [paused, reduced, n]);
 
@@ -37,6 +42,16 @@ export default function Carousel3D({ items }: { items: Product[] }) {
   const current = items[active];
   const go = (delta: number) => setActive((a) => (a + delta + n) % n);
 
+  function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      go(-1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      go(1);
+    }
+  }
+
   return (
     <div
       className="c3d"
@@ -44,8 +59,38 @@ export default function Carousel3D({ items }: { items: Product[] }) {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
+      onKeyDown={onKeyDown}
     >
-      <div className="c3d-stage" role="group" aria-roledescription="carousel" aria-label="Featured artworks">
+      <div
+        className="c3d-stage"
+        role="group"
+        aria-roledescription="carousel"
+        aria-label="Featured artworks. Use the arrow keys or swipe to move."
+        onPointerDown={(e) => {
+          startX.current = e.clientX;
+          dragged.current = false;
+        }}
+        onPointerUp={(e) => {
+          if (startX.current === null) return;
+          const dx = e.clientX - startX.current;
+          startX.current = null;
+          if (Math.abs(dx) > 48) {
+            dragged.current = true;
+            go(dx < 0 ? 1 : -1);
+          }
+        }}
+        onPointerCancel={() => {
+          startX.current = null;
+        }}
+        onClickCapture={(e) => {
+          // A swipe must not count as a click on the card underneath.
+          if (dragged.current) {
+            e.preventDefault();
+            e.stopPropagation();
+            dragged.current = false;
+          }
+        }}
+      >
         <div className="c3d-ring">
           {items.map((p, i) => {
             const d = offset(i);
@@ -53,7 +98,7 @@ export default function Carousel3D({ items }: { items: Product[] }) {
             const style = {
               "--d": d,
               "--abs": abs,
-              "--o": abs > 3 ? 0 : 1,
+              "--o": abs > 3 ? 0 : abs === 3 ? 0.5 : 1,
               zIndex: 10 - abs,
               pointerEvents: abs > 3 ? "none" : "auto",
             } as CSSProperties;
@@ -64,6 +109,7 @@ export default function Carousel3D({ items }: { items: Product[] }) {
                 className="c3d-card wm"
                 style={style}
                 aria-label={p.name}
+                draggable={false}
                 tabIndex={abs > 3 ? -1 : 0}
                 onClick={(e) => {
                   if (d !== 0) {
@@ -77,6 +123,7 @@ export default function Carousel3D({ items }: { items: Product[] }) {
                   alt={p.name}
                   fill
                   quality={90}
+                  draggable={false}
                   sizes="(max-width: 720px) 380px, 560px"
                   priority={i < 3}
                 />
@@ -94,11 +141,17 @@ export default function Carousel3D({ items }: { items: Product[] }) {
       <div className="c3d-controls">
         <button type="button" onClick={() => go(-1)} aria-label="Previous artwork">←</button>
         <div className="c3d-now" aria-live="polite">
-          <b>{current.name}</b>
+          <b key={current.slug}>{current.name}</b>
           <span>{inr(currentPrice(current))} · Free shipping across India</span>
         </div>
         <button type="button" onClick={() => go(1)} aria-label="Next artwork">→</button>
       </div>
+
+      {!reduced ? (
+        <div className="c3d-bar" aria-hidden="true">
+          <i key={`${active}-${paused}`} data-paused={paused} />
+        </div>
+      ) : null}
     </div>
   );
 }

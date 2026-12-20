@@ -1,11 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { SALE, currentPrice, getCategory, inr, type Product } from "@/lib/products";
 
-export default function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
+export default function ProductCard({
+  product,
+  priority = false,
+  index = 0,
+}: {
+  product: Product;
+  priority?: boolean;
+  index?: number;
+}) {
   const now = currentPrice(product);
   return (
-    <Link href={`/product/${product.slug}`} className="pc">
+    <Link href={`/product/${product.slug}`} className="pc rv" style={{ "--i": index % 4 } as CSSProperties}>
       <div className="pc-img wm">
         <Image
           src={product.image}

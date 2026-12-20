@@ -44,7 +44,7 @@ export default function GalleryClient({ initialCategory }: { initialCategory?: C
         {shown.length === 0 ? (
           <p className="empty">Nothing matches that search yet. Try another word, or ask us for a custom piece.</p>
         ) : (
-          shown.map((p, i) => <ProductCard key={p.slug} product={p} priority={i < 4} />)
+          shown.map((p, i) => <ProductCard key={p.slug} product={p} priority={i < 4} index={i} />)
         )}
       </div>
     </>
