@@ -56,7 +56,7 @@ export const CATEGORIES: Category[] = [
     id: "contemporary-canvas-art",
     name: "Contemporary Canvas Art",
     blurb: "Playful small-canvas collections with a modern spirit.",
-    cover: "gravity-falls-canvas",
+    cover: "gravity-falls-canvas-collection",
   },
 ];
 
@@ -76,7 +76,7 @@ export interface Product {
 
 const img = (slug: string) => `/images/products/${slug}.webp`;
 
-export const PRODUCTS: Product[] = [
+const CATALOGUE: Product[] = [
   {
     slug: "ram-lalla",
     name: "Ram Lalla",
@@ -199,6 +199,9 @@ export const PRODUCTS: Product[] = [
     madeToOrder: false,
   },
 ];
+
+// Everywhere on the site (carousel, index, gallery) lists products from cheapest to most expensive.
+export const PRODUCTS: Product[] = [...CATALOGUE].sort((a, b) => a.price - b.price);
 
 // Photo used in the Heritage section (a work in progress in the studio).
 export const STUDIO_IMAGE = img("studio-hanuman-in-progress");
