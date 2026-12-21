@@ -1,6 +1,6 @@
 # SriArts launch checklist
 
-Last updated 20 December 2026. Tags: **YOU** = only you can do it, **ME** = Claude does it once unblocked, **BOTH** = we do it together.
+Last updated 21 December 2026. Tags: **YOU** = only you can do it, **ME** = Claude does it once unblocked, **BOTH** = we do it together.
 
 ## 1. Already done (no action needed)
 
@@ -12,6 +12,15 @@ Last updated 20 December 2026. Tags: **YOU** = only you can do it, **ME** = Clau
 - Draft policy pages: Shipping, Refunds and cancellations, Terms, Privacy
 - Favicon, error page, 404 page, sitemap, robots, product SEO data
 - Redirects from the old `/peacock`, `/hanuman`, `/watch` links
+- Carousel fixed (the intro animation had flattened the 3D; edge cards no longer clipped, checked at 4 screen sizes)
+- All lists sorted by price, cheapest first
+- Contemporary Canvas Art now has its cover image
+
+## 1b. Still to check on your side (I cannot run the full site here)
+
+- [ ] `git pull`, `npm install`, `npm run dev` and look at the home page, gallery, a product page, cart and checkout
+- [ ] Tell me anything that looks wrong: send a screenshot or the error text
+- [ ] Phone view: open the site on your phone (same Wi-Fi, use the Network address that `npm run dev` prints)
 
 ## 2. Inputs I need from you
 
