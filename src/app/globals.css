@@ -98,13 +98,13 @@ em.accent { font-family: var(--font-serif); font-style: italic; font-weight: 400
 
 /* ---------- 3D curved carousel (unchanged) ---------- */
 .c3d { margin-top: 40px; --cw: 250px; --radius: 680px; --step: 22; }
-.c3d-stage { position: relative; height: 520px; perspective: 1800px; overflow: hidden; touch-action: pan-y; cursor: grab;
+.c3d-stage { position: relative; height: 510px; perspective: 1800px; overflow: hidden; touch-action: pan-y; cursor: grab;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
 .c3d-stage:active { cursor: grabbing; }
 .c3d-ring { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(var(--radius)); }
 .c3d-card {
-  position: absolute; left: 50%; top: 46px; width: var(--cw); height: calc(var(--cw) * 1.32); margin-left: calc(var(--cw) / -2);
+  position: absolute; left: 50%; top: 84px; width: var(--cw); height: calc(var(--cw) * 1.32); margin-left: calc(var(--cw) / -2);
   border-radius: 20px; overflow: hidden; background: #fff; backface-visibility: hidden; will-change: transform;
   transform: rotateY(calc(var(--d) * var(--step) * 1deg)) translateZ(calc(var(--radius) * -1));
   opacity: var(--o, 1); filter: brightness(calc(1 - var(--abs) * .09));
@@ -121,7 +121,7 @@ em.accent { font-family: var(--font-serif); font-style: italic; font-weight: 400
 .c3d-now { min-width: 260px; text-align: center; }
 .c3d-now b { font-family: var(--font-head); font-size: 26px; display: block; }
 .c3d-now span { color: rgba(255, 255, 255, .85); font-size: 14px; }
-@media (max-width: 720px) { .c3d { --cw: 176px; --radius: 390px; --step: 31; } .c3d-stage { height: 410px; } .c3d-card { top: 36px; } }
+@media (max-width: 720px) { .c3d { --cw: 176px; --radius: 390px; --step: 31; } .c3d-stage { height: 400px; } .c3d-card { top: 80px; } }
 @media (prefers-reduced-motion: reduce) { .c3d-card { transition: none; } }
 
 /* ---------- Statement ---------- */
@@ -327,7 +327,10 @@ em.accent { font-family: var(--font-serif); font-style: italic; font-weight: 400
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes wordIn { from { opacity: 0; transform: translateY(46px) scale(.97); } to { opacity: 1; transform: none; } }
-@keyframes fan { from { opacity: 0; transform: translateZ(var(--radius)) rotateY(-38deg); } to { opacity: 1; transform: translateZ(var(--radius)) rotateY(0deg); } }
+/* Transform-only, and no fill after it ends: animating the ring's opacity (or holding that state)
+   makes the browser flatten the 3D scene, which made the cards huge and flat. */
+@keyframes fan { from { transform: translateZ(var(--radius)) rotateY(-38deg); } to { transform: translateZ(var(--radius)) rotateY(0deg); } }
+@keyframes stagefade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes bar { from { width: 0; } to { width: 100%; } }
 @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.55); } 100% { transform: scale(1); } }
 @keyframes wobble { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(-2deg) translateY(-5px); } }
@@ -337,7 +340,8 @@ em.accent { font-family: var(--font-serif); font-style: italic; font-weight: 400
 /* hero intro */
 .hero-top { animation: rise .8s .1s both; }
 .hero > .hero-word { animation: wordIn 1.3s .05s both; }
-.c3d-ring { animation: fan 1.5s .2s cubic-bezier(.2, .7, .2, 1) both; }
+.c3d-ring { animation: fan 1.5s .2s cubic-bezier(.2, .7, .2, 1) backwards; }
+.c3d-stage { animation: stagefade 1s .1s ease backwards; }
 .hero-foot h1 { animation: rise 1s .6s both; }
 .hero-foot > div { animation: rise 1s .8s both; }
 .c3d-now b { display: block; animation: nameIn .5s both; }
