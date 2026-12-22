@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import GalleryClient from "@/components/GalleryClient";
-import { CATEGORIES, type CategoryId } from "@/lib/products";
+import { CATEGORIES, STAGED_NOTE, type CategoryId } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -29,6 +29,7 @@ export default async function GalleryPage({
         </p>
       </header>
       <GalleryClient initialCategory={initial} />
+      <p className="staged-note">{STAGED_NOTE}</p>
     </div>
   );
 }

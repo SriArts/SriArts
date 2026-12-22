@@ -81,3 +81,9 @@ Last updated 21 December 2026. Tags: **YOU** = only you can do it, **ME** = Clau
 - Online order tracking page, product reviews you collect yourself, gift wrapping option
 - A Hindi version of the site
 - Analytics (we would then update the privacy page)
+
+## Update 22 Dec 2026
+- [x] Added the staged-scene disclosure under the gallery and on every product page (`STAGED_NOTE` in `src/lib/products.ts`).
+- [x] Removed the small corner marks from the 4 staged photos (clock, Matsya hanging, Krishna Folk Radiance, tribal mirror). Keep the disclosure live.
+- [ ] Decide on the Gravity Falls name (rename / remove / licence / IP lawyer). Disney owns the name and characters.
+- [ ] Over time, replace staged scenes with real photos of your finished pieces.

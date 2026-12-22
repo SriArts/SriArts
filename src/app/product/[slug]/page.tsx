@@ -8,6 +8,7 @@ import {
   PRODUCTS,
   SALE,
   SITE,
+  STAGED_NOTE,
   currentPrice,
   getCategory,
   getProduct,
@@ -83,6 +84,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
 
           <BuyButtons slug={p.slug} />
+          <p className="staged-note">{STAGED_NOTE}</p>
 
           <div className="acc">
             <details open>

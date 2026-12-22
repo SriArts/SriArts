@@ -388,3 +388,6 @@ em.accent { font-family: var(--font-serif); font-style: italic; font-weight: 400
 .legal a { color: var(--red); text-decoration: underline; font-weight: 600; }
 .draft-note { border: 2px solid var(--maroon); background: var(--marigold); padding: 12px 16px; border-radius: 6px; font-weight: 700; font-size: 14px; margin-bottom: 30px; }
 .updated { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+/* Disclosure for digitally staged studio scenes */
+.staged-note{font-size:.82rem;line-height:1.5;opacity:.72;margin:18px 0 0;max-width:60ch}

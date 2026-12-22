@@ -204,6 +204,9 @@ const CATALOGUE: Product[] = [
 export const PRODUCTS: Product[] = [...CATALOGUE].sort((a, b) => a.price - b.price);
 
 // Photo used in the Heritage section (a work in progress in the studio).
+export const STAGED_NOTE =
+  "Studio-style scenes are digitally staged. Every artwork is handmade and may vary slightly in colour and detail.";
+
 export const STUDIO_IMAGE = img("studio-hanuman-in-progress");
 
 export function getProduct(slug: string): Product | undefined {
