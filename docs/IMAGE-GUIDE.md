@@ -60,6 +60,5 @@ Please use **real photos of the actual piece** you will make and ship. Staged or
 
 | Product | Current size | Target |
 |---|---|---|
-| Peacock Royalty | 390 × 318 | 2000 px or more on the long side |
 | Ram Lalla | 479 × 811 | 2000 px or more on the long side |
 | Clock, Matsya Hanging, Krishna Folk Radiance, Tribal Heritage Mirror | 895 × 1120 | Fine for now, sharper at 1600 px or more |

@@ -95,6 +95,7 @@ const CATALOGUE: Product[] = [
       "A powerful textured mural celebrating divine feminine strength and protection.",
     price: 21000,
     image: img("durga-mural"),
+    images: [img("durga-mural-2"), img("durga-mural-3")],
     madeToOrder: true,
   },
   {
@@ -145,8 +146,8 @@ const CATALOGUE: Product[] = [
       "A luxurious handcrafted mural inspired by royal Indian palace aesthetics.",
     price: 27000,
     image: img("peacock-royalty"),
+    images: [img("peacock-royalty-2")],
     madeToOrder: true,
-    lowRes: true,
   },
   {
     slug: "sunflare-mirror",
