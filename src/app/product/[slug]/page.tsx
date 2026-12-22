@@ -95,6 +95,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 <li>Final availability and timing confirmed by SriArts</li>
               </ul>
             </details>
+            <details open>
+              <summary>Specifications</summary>
+              <ul>
+                {[
+                  ["Collection", cat.name],
+                  ["Craft", "Handmade"],
+                  ["Availability", p.madeToOrder ? "Made to order" : "Ready to ship"],
+                  ...(p.specs ?? []),
+                ].map(([label, value]) => (
+                  <li key={label}>
+                    <strong>{label}:</strong> {value}
+                  </li>
+                ))}
+              </ul>
+            </details>
             <details>
               <summary>Shipping &amp; payment</summary>
               <p>

@@ -70,6 +70,8 @@ export interface Product {
   /** Extra photos (detail, in-room, side angle). Shown as thumbnails on the product page. */
   images?: string[];
   madeToOrder: boolean;
+  /** Extra rows for the Specifications section, e.g. [["Size", "26 x 22.5 inch"], ["Material", "..."]]. */
+  specs?: [label: string, value: string][];
   /** Set when the supplied photo is too small to look sharp at full size. */
   lowRes?: boolean;
 }
