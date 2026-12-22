@@ -13,28 +13,6 @@ const LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-function LogoMark() {
-  return (
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-      <circle cx="17" cy="17" r="16" fill="#ff6b1a" stroke="#4a070b" strokeWidth="2" />
-      <circle cx="17" cy="17" r="6" fill="#fff" stroke="#4a070b" strokeWidth="2" />
-      {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
-        <line
-          key={a}
-          x1="17"
-          y1="4.5"
-          x2="17"
-          y2="8"
-          stroke="#4a070b"
-          strokeWidth="2"
-          strokeLinecap="round"
-          transform={`rotate(${a} 17 17)`}
-        />
-      ))}
-    </svg>
-  );
-}
-
 export default function Header() {
   const pathname = usePathname();
   const { count, ready } = useCart();
@@ -53,7 +31,7 @@ export default function Header() {
     <header className="bar">
       <div className="bar-in">
         <Link href="/" className="logo" aria-label="SriArts home">
-          <LogoMark />
+          <img src="/images/logo-mark.png" alt="" width={52} height={29} />
           <b>SriArts</b>
         </Link>
 
