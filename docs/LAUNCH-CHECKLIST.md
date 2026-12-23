@@ -1,6 +1,6 @@
 # SriArts launch checklist
 
-Last updated 22 December 2026. Tags: **YOU** = only you can do it, **ME** = Claude does it once unblocked, **BOTH** = we do it together.
+Last updated 23 December 2026. Tags: **YOU** = only you can do it, **ME** = Claude does it once unblocked, **BOTH** = we do it together.
 
 ## 1. Already done (no action needed)
 
@@ -15,6 +15,10 @@ Last updated 22 December 2026. Tags: **YOU** = only you can do it, **ME** = Clau
 - Carousel fixed (the intro animation had flattened the 3D; edge cards no longer clipped, checked at 4 screen sizes)
 - All lists sorted by price, cheapest first
 - Contemporary Canvas Art now has its cover image
+- Staged-scene disclosure under the gallery and on every product page; corner marks removed from the 4 staged photos
+- Peacock Royalty and Durga Mural: new title photos plus extra photos
+- **Specifications and Care sections on every product page**, from your old site's data (dimensions, medium, finish, care tips)
+- "The piece" lines fixed: the heritage line no longer shows on the canvas set, and ready-to-ship items say stock is confirmed before dispatch
 
 ## 1b. Still to check on your side (I cannot run the full site here)
 
@@ -27,19 +31,22 @@ Last updated 22 December 2026. Tags: **YOU** = only you can do it, **ME** = Clau
 | # | What | Why | Who |
 |---|---|---|---|
 | 1 | Done: **`art10`** is Baal Roop Hanuman Ji, already in the shop | Nothing needed | - |
-| 2 | **Larger photo** for Ram Lalla (479 px) | It looks soft. See `docs/IMAGE-GUIDE.md` | YOU |
+| 2 | **Larger photo** for Ram Lalla (479 px). Peacock Royalty is now done | It looks soft. See `docs/IMAGE-GUIDE.md` | YOU |
 | 3 | Optional extra photos per piece (in a room, close-ups, side) | Product pages show them stacked | YOU |
 | 4 | Your **logo file** (PNG/SVG, transparent background) | The site uses a simple sun mark and text | YOU |
 | 5 | A **phone or WhatsApp number**, if you want it public | Only email and Instagram are on the site | YOU |
 | 6 | Your **business name and address** as it should appear | Razorpay's review and the policy pages usually ask for it | YOU |
 | 7 | Confirm **Krishna Folk Radiance** is the framed figure photo, and its collection | I matched it by appearance | YOU |
+| 9 | **Sizes** for the clock, Matsya hanging, Dream Mosaic Mirror, Hanuman, Ganesha and each canvas | The old file had none, so the pages show no size | YOU |
+| 10 | **Materials** for Hanuman and Ganesha | The old file says "to be confirmed" | YOU |
+| 11 | Confirm **Krishna Folk Radiance size** (old file: 32 × 20 inches) | The new photo shows a smaller framed figure | YOU |
 | 8 | Your **delivery time estimate** per product (for example "3 to 4 weeks") | The policies currently say we confirm timing after the order | YOU |
 
 ## 3. Decisions and approvals I need
 
 1. **Policy wording.** Please read the four policy pages. The draft defaults are: cancel free within 24 hours if crafting has not started; report damage within 48 hours of delivery; refunds in 5 to 7 business days; ship to all of India only. Tell me what to change. Nothing is marked "approved" (so the draft banner stays on and the pages stay out of Google) until you say so. I am not a lawyer, so consider a quick check by one.
-2. **Prices.** Confirm the original prices are final (for example Ram Lalla ₹12,000), shipping stays free, and the 25% sale stays off.
-3. **Gravity Falls Canvas Collection.** It uses another company's characters, which could draw a takedown or complaint. Keep, rename, or remove?
+2. **Prices.** Confirm the original prices are final (for example Ram Lalla ₹12,000), shipping stays free, and the 25% sale stays off. Note: your old data file lists lower base prices (for example Ram ₹6,000, Durga ₹27,500) that a pricing step then changed. I kept the prices you approved.
+3. **Gravity Falls Canvas Collection.** It uses another company's name and characters (Disney), which could draw a takedown or complaint. Rename (my suggestion), remove, get a licence, or ask an IP lawyer? Also confirm the six canvases are really ready to ship, or should be made to order.
 4. **Photos.** Confirm the staged photos, including the new Peacock Royalty ones, match your real, finished pieces. Customers should receive what they see.
 5. **Heritage page text.** Two paragraphs are my wording, not yours. Approve or send your own.
 6. **How I deliver changes.** I currently push straight to `main`, which will go live once Vercel is connected. Prefer that, or pull requests you approve first?
@@ -81,12 +88,3 @@ Last updated 22 December 2026. Tags: **YOU** = only you can do it, **ME** = Clau
 - Online order tracking page, product reviews you collect yourself, gift wrapping option
 - A Hindi version of the site
 - Analytics (we would then update the privacy page)
-
-## Update 22 Dec 2026
-- [x] Added the staged-scene disclosure under the gallery and on every product page (`STAGED_NOTE` in `src/lib/products.ts`).
-- [x] Removed the small corner marks from the 4 staged photos (clock, Matsya hanging, Krishna Folk Radiance, tribal mirror). Keep the disclosure live.
-- [x] Peacock Royalty: new title photo (1122 × 1402) and a multi-view extra photo.
-- [x] Durga Mural: new title photo and two extra photos.
-- [ ] Confirm the size (26 × 22.5 inch), frame, back hanger and materials shown in the Durga infographic.
-- [ ] Decide on the Gravity Falls name (rename / remove / licence / IP lawyer). Disney owns the name and characters.
-- [ ] Over time, replace staged scenes with real photos of your finished pieces.
