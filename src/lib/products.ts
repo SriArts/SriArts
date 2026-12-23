@@ -72,6 +72,8 @@ export interface Product {
   madeToOrder: boolean;
   /** Extra rows for the Specifications section, e.g. [["Size", "26 x 22.5 inch"], ["Material", "..."]]. */
   specs?: [label: string, value: string][];
+  /** Care instructions shown on the product page. */
+  care?: string[];
   /** Set when the supplied photo is too small to look sharp at full size. */
   lowRes?: boolean;
 }
@@ -88,6 +90,8 @@ const CATALOGUE: Product[] = [
     price: 12000,
     image: img("ram-lalla"),
     madeToOrder: true,
+    specs: [["Art form", "Devotional sculpture"], ["Deity height", "8 inches"], ["Backdrop height", "13 inches"], ["Medium", "Premium air-dry clay"], ["Finish", "Antique gold and hand detailing"], ["Style", "Traditional Indian devotional art"]],
+    care: ["Keep in a dry indoor space.", "Avoid direct sunlight.", "Dust gently with a soft dry brush.", "Do not use water or chemicals."],
   },
   {
     slug: "durga-mural",
@@ -99,6 +103,8 @@ const CATALOGUE: Product[] = [
     image: img("durga-mural"),
     images: [img("durga-mural-2"), img("durga-mural-3")],
     madeToOrder: true,
+    specs: [["Art form", "Textured relief mural"], ["Medium", "Mixed media relief work"], ["Finish", "Metallic hand detailing"], ["Dimensions", "26 × 22.5 inches"], ["Best placed in", "Sacred spaces and interiors"]],
+    care: ["Keep indoors away from moisture.", "Avoid prolonged sunlight exposure.", "Clean gently with a soft dry cloth."],
   },
   {
     slug: "krishna-folk-radiance",
@@ -109,6 +115,8 @@ const CATALOGUE: Product[] = [
     price: 18000,
     image: img("krishna-folk-radiance"),
     madeToOrder: true,
+    specs: [["Art form", "Folk and devotional fusion art"], ["Medium", "Hand-painted relief work"], ["Finish", "Layered acrylic detailing"], ["Dimensions", "32 × 20 inches"]],
+    care: ["Keep away from direct sunlight.", "Avoid moisture exposure.", "Clean gently with a dry soft cloth."],
   },
   {
     slug: "tribal-heritage-clock",
@@ -119,6 +127,8 @@ const CATALOGUE: Product[] = [
     price: 21000,
     image: img("tribal-heritage-clock"),
     madeToOrder: true,
+    specs: [["Art form", "Decorative wall clock"], ["Style", "Tribal and rustic Indian art"], ["Finish", "Handcrafted textured detailing"], ["Mechanism", "Silent quartz movement"], ["Best placed in", "Living rooms, studios, hallways"]],
+    care: ["Wipe gently with a soft dry cloth.", "Keep away from moisture and water.", "Use good-quality batteries for best performance."],
   },
   {
     slug: "matsya-hanging",
@@ -129,6 +139,8 @@ const CATALOGUE: Product[] = [
     price: 8500,
     image: img("matsya-hanging"),
     madeToOrder: true,
+    specs: [["Art form", "Heritage decorative hanging"], ["Medium", "Mixed traditional craft materials"], ["Style", "Indian folk inspired art"]],
+    care: ["Keep indoors in a dry environment.", "Avoid prolonged moisture exposure.", "Dust gently with a soft dry cloth or brush."],
   },
   {
     slug: "tribal-heritage-mirror",
@@ -139,6 +151,8 @@ const CATALOGUE: Product[] = [
     price: 18000,
     image: img("tribal-heritage-mirror"),
     madeToOrder: true,
+    specs: [["Art form", "Tribal decorative mirror"], ["Material", "Wood with handcrafted embellishments"], ["Finish", "Earth-tone rustic texture"], ["Mount", "Wall hanging"], ["Dimensions", "21 × 21 inches"]],
+    care: ["Clean the glass with a dry microfibre cloth.", "Avoid water contact with the wooden frame.", "Keep away from high-humidity areas."],
   },
   {
     slug: "peacock-royalty",
@@ -150,6 +164,8 @@ const CATALOGUE: Product[] = [
     image: img("peacock-royalty"),
     images: [img("peacock-royalty-2")],
     madeToOrder: true,
+    specs: [["Art form", "Wall mural panel"], ["Medium", "Mixed media relief art"], ["Finish", "Gold foil and lacquer detailing"], ["Texture work", "Hand-layered dimensional carving"], ["Dimensions", "4 × 2 feet"]],
+    care: ["Keep away from moisture and direct water contact.", "Dust gently with a dry cloth or soft brush.", "Avoid wall impact or heavy vibration near the artwork."],
   },
   {
     slug: "sunflare-mirror",
@@ -160,6 +176,8 @@ const CATALOGUE: Product[] = [
     price: 11000,
     image: img("sunflare-mirror"),
     madeToOrder: true,
+    specs: [["Art form", "Decorative wall mirror"], ["Diameter", "18 inches"], ["Medium", "Hand-painted MDF with mosaic detailing"], ["Finish", "Gloss coated"]],
+    care: ["Keep indoors away from moisture and direct sunlight.", "Clean gently with a soft microfibre cloth.", "Avoid harsh chemicals or abrasives."],
   },
   {
     slug: "dream-mosaic-mirror",
@@ -170,6 +188,8 @@ const CATALOGUE: Product[] = [
     price: 10000,
     image: img("dream-mosaic-mirror"),
     madeToOrder: true,
+    specs: [["Art form", "Decorative mosaic mirror"], ["Medium", "Handcrafted decorative materials"], ["Style", "Contemporary Indian decorative art"]],
+    care: ["Keep indoors in a dry environment.", "Avoid prolonged moisture exposure.", "Clean gently with a soft dry cloth."],
   },
   {
     slug: "baal-roop-hanuman-ji",
@@ -180,6 +200,8 @@ const CATALOGUE: Product[] = [
     price: 18000,
     image: img("baal-roop-hanuman-ji"),
     madeToOrder: true,
+    specs: [["Art form", "Devotional painting"], ["Subject", "Baal Roop Hanuman Ji"], ["Style", "Indian spiritual art"]],
+    care: ["Display indoors, away from direct sunlight.", "Keep away from moisture and excessive humidity.", "Avoid touching the painted surface.", "Dust the frame gently with a soft dry cloth."],
   },
   {
     slug: "lord-ganesha",
@@ -190,6 +212,8 @@ const CATALOGUE: Product[] = [
     price: 15000,
     image: img("lord-ganesha"),
     madeToOrder: true,
+    specs: [["Art form", "Devotional artwork"], ["Subject", "Lord Ganesha"], ["Style", "Indian spiritual art"]],
+    care: ["Display indoors, away from direct sunlight.", "Keep away from moisture and excessive humidity.", "Clean gently with a soft dry cloth.", "Avoid harsh chemicals and abrasive materials."],
   },
   {
     slug: "gravity-falls-canvas-collection",
@@ -200,6 +224,8 @@ const CATALOGUE: Product[] = [
     price: 3500,
     image: img("gravity-falls-canvas"),
     madeToOrder: false,
+    specs: [["Art form", "Mini canvas collection"], ["Number of canvases", "6"], ["Display", "Arrange together or separately"]],
+    care: ["Display indoors.", "Avoid direct sunlight and moisture.", "Handle canvases carefully by the edges.", "Dust gently with a soft dry cloth."],
   },
 ];
 

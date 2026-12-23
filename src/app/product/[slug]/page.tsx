@@ -110,6 +110,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 ))}
               </ul>
             </details>
+            {p.care?.length ? (
+              <details>
+                <summary>Care</summary>
+                <ul>
+                  {p.care.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
             <details>
               <summary>Shipping &amp; payment</summary>
               <p>
