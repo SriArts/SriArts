@@ -91,8 +91,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <summary>The piece</summary>
               <ul>
                 <li>{p.madeToOrder ? "Handmade to order, so each one is slightly unique" : "Available now and ready to ship"}</li>
-                <li>Inspired by Indian heritage and craftsmanship</li>
-                <li>Final availability and timing confirmed by SriArts</li>
+                {p.category !== "contemporary-canvas-art" ? (
+                  <li>Inspired by Indian heritage and craftsmanship</li>
+                ) : null}
+                <li>
+                  {p.madeToOrder
+                    ? "Final availability and timing confirmed by SriArts"
+                    : "Stock is confirmed by SriArts before dispatch"}
+                </li>
               </ul>
             </details>
             <details open>
