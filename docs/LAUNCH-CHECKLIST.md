@@ -36,11 +36,11 @@ Last updated 23 December 2026. Tags: **YOU** = only you can do it, **ME** = Clau
 | 4 | Your **logo file** (PNG/SVG, transparent background) | The site uses a simple sun mark and text | YOU |
 | 5 | A **phone or WhatsApp number**, if you want it public | Only email and Instagram are on the site | YOU |
 | 6 | Your **business name and address** as it should appear | Razorpay's review and the policy pages usually ask for it | YOU |
-| 7 | Confirm **Krishna Folk Radiance** is the framed figure photo, and its collection | I matched it by appearance | YOU |
+| 7 | Confirm **Krishna Folk Radiance** is the framed figure photo, and its size (old file: 32 × 20 inches) | The new photo shows a smaller framed figure | YOU |
+| 8 | Your **delivery time estimate** per product (for example "3 to 4 weeks") | The policies currently say we confirm timing after the order | YOU |
 | 9 | **Sizes** for the clock, Matsya hanging, Dream Mosaic Mirror, Hanuman, Ganesha and each canvas | The old file had none, so the pages show no size | YOU |
 | 10 | **Materials** for Hanuman and Ganesha | The old file says "to be confirmed" | YOU |
-| 11 | Confirm **Krishna Folk Radiance size** (old file: 32 × 20 inches) | The new photo shows a smaller framed figure | YOU |
-| 8 | Your **delivery time estimate** per product (for example "3 to 4 weeks") | The policies currently say we confirm timing after the order | YOU |
+| 11 | Durga Mural: confirm the frame, back hanger and materials shown in the infographic | Size (26 × 22.5 inches) is already from the old file | YOU |
 
 ## 3. Decisions and approvals I need
 
