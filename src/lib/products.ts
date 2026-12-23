@@ -127,7 +127,7 @@ const CATALOGUE: Product[] = [
     price: 21000,
     image: img("tribal-heritage-clock"),
     madeToOrder: true,
-    specs: [["Art form", "Decorative wall clock"], ["Style", "Tribal and rustic Indian art"], ["Finish", "Handcrafted textured detailing"], ["Mechanism", "Silent quartz movement"], ["Best placed in", "Living rooms, studios, hallways"]],
+    specs: [["Dimensions","16 × 21 inches"], ["Art form", "Decorative wall clock"], ["Style", "Tribal and rustic Indian art"], ["Finish", "Handcrafted textured detailing"], ["Mechanism", "Silent quartz movement"], ["Best placed in", "Living rooms, studios, hallways"]],
     care: ["Wipe gently with a soft dry cloth.", "Keep away from moisture and water.", "Use good-quality batteries for best performance."],
   },
   {
@@ -139,7 +139,7 @@ const CATALOGUE: Product[] = [
     price: 8500,
     image: img("matsya-hanging"),
     madeToOrder: true,
-    specs: [["Art form", "Heritage decorative hanging"], ["Medium", "Mixed traditional craft materials"], ["Style", "Indian folk inspired art"]],
+    specs: [["Dimensions","9.5 × 30 inches (width × height)"], ["Art form", "Heritage decorative hanging"], ["Medium", "Mixed traditional craft materials"], ["Style", "Indian folk inspired art"]],
     care: ["Keep indoors in a dry environment.", "Avoid prolonged moisture exposure.", "Dust gently with a soft dry cloth or brush."],
   },
   {
@@ -188,7 +188,7 @@ const CATALOGUE: Product[] = [
     price: 10000,
     image: img("dream-mosaic-mirror"),
     madeToOrder: true,
-    specs: [["Art form", "Decorative mosaic mirror"], ["Medium", "Handcrafted decorative materials"], ["Style", "Contemporary Indian decorative art"]],
+    specs: [["Dimensions","13.5 × 13.5 inches, 10 mm deep"], ["Art form", "Decorative mosaic mirror"], ["Medium", "Handcrafted decorative materials"], ["Style", "Contemporary Indian decorative art"]],
     care: ["Keep indoors in a dry environment.", "Avoid prolonged moisture exposure.", "Clean gently with a soft dry cloth."],
   },
   {
@@ -200,7 +200,7 @@ const CATALOGUE: Product[] = [
     price: 18000,
     image: img("baal-roop-hanuman-ji"),
     madeToOrder: true,
-    specs: [["Art form", "Devotional painting"], ["Subject", "Baal Roop Hanuman Ji"], ["Style", "Indian spiritual art"]],
+    specs: [["Dimensions","25 × 16 inches"], ["Art form", "Devotional painting"], ["Subject", "Baal Roop Hanuman Ji"], ["Style", "Indian spiritual art"]],
     care: ["Display indoors, away from direct sunlight.", "Keep away from moisture and excessive humidity.", "Avoid touching the painted surface.", "Dust the frame gently with a soft dry cloth."],
   },
   {
@@ -212,7 +212,7 @@ const CATALOGUE: Product[] = [
     price: 15000,
     image: img("lord-ganesha"),
     madeToOrder: true,
-    specs: [["Art form", "Devotional artwork"], ["Subject", "Lord Ganesha"], ["Style", "Indian spiritual art"]],
+    specs: [["Dimensions","15 × 24 inches (width × height), 0.2 inch deep"], ["Art form", "Devotional artwork"], ["Subject", "Lord Ganesha"], ["Style", "Indian spiritual art"]],
     care: ["Display indoors, away from direct sunlight.", "Keep away from moisture and excessive humidity.", "Clean gently with a soft dry cloth.", "Avoid harsh chemicals and abrasive materials."],
   },
   {
