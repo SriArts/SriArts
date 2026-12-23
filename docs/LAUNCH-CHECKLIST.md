@@ -39,8 +39,7 @@ Last updated 23 December 2026. Tags: **YOU** = only you can do it, **ME** = Clau
 | 7 | Confirm **Krishna Folk Radiance** is the framed figure photo, and its size (old file: 32 × 20 inches) | The new photo shows a smaller framed figure | YOU |
 | 8 | Your **delivery time estimate** per product (for example "3 to 4 weeks") | The policies currently say we confirm timing after the order | YOU |
 | 9 | **Size** of each Gravity Falls canvas (sizes for all other pieces are now on the site) | Not given yet | YOU |
-| 10 | **Materials** for Hanuman and Ganesha | The old file says "to be confirmed" | YOU |
-| 11 | Durga Mural: confirm the frame, back hanger and materials shown in the infographic | Size (26 × 22.5 inches) is already from the old file | YOU |
+| 10 | Durga Mural: confirm the frame, back hanger and materials shown in the infographic | Size (26 × 22.5 inches) is already from the old file | YOU |
 
 ## 3. Decisions and approvals I need
 

@@ -200,7 +200,7 @@ const CATALOGUE: Product[] = [
     price: 18000,
     image: img("baal-roop-hanuman-ji"),
     madeToOrder: true,
-    specs: [["Dimensions","25 × 16 inches"], ["Art form", "Devotional painting"], ["Subject", "Baal Roop Hanuman Ji"], ["Style", "Indian spiritual art"]],
+    specs: [["Dimensions","25 × 16 inches"], ["Materials", "Acrylic, clay, glass, wood"], ["Art form", "Devotional painting"], ["Subject", "Baal Roop Hanuman Ji"], ["Style", "Indian spiritual art"]],
     care: ["Display indoors, away from direct sunlight.", "Keep away from moisture and excessive humidity.", "Avoid touching the painted surface.", "Dust the frame gently with a soft dry cloth."],
   },
   {
@@ -212,7 +212,7 @@ const CATALOGUE: Product[] = [
     price: 15000,
     image: img("lord-ganesha"),
     madeToOrder: true,
-    specs: [["Dimensions","15 × 24 inches (width × height), 0.2 inch deep"], ["Art form", "Devotional artwork"], ["Subject", "Lord Ganesha"], ["Style", "Indian spiritual art"]],
+    specs: [["Dimensions","15 × 24 inches (width × height), 0.2 inch deep"], ["Materials", "Acrylic, clay, mirror, wood"], ["Art form", "Devotional artwork"], ["Subject", "Lord Ganesha"], ["Style", "Indian spiritual art"]],
     care: ["Display indoors, away from direct sunlight.", "Keep away from moisture and excessive humidity.", "Clean gently with a soft dry cloth.", "Avoid harsh chemicals and abrasive materials."],
   },
   {
