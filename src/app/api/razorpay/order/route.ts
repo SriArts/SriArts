@@ -63,6 +63,8 @@ export async function POST(req: Request) {
   });
 
   if (!res.ok) {
+    // Razorpay's reason (never contains our keys), visible in Vercel Logs.
+    console.error("Razorpay order failed", res.status, (await res.text()).slice(0, 300));
     return NextResponse.json(
       { error: "Could not start the payment. Please try again in a moment." },
       { status: 502 },
