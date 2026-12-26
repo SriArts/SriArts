@@ -2,33 +2,28 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { useCart } from "@/lib/cart";
 
 export default function BuyButtons({ slug }: { slug: string }) {
-  const { add } = useCart();
+  const { add, remove, lines, ready } = useCart();
   const router = useRouter();
-  const [added, setAdded] = useState(false);
+  const inCart = ready && lines.some((l) => l.slug === slug);
 
   return (
     <>
       <div className="buy-actions">
         <button
           type="button"
-          className={`btn btn-primary${added ? " added" : ""}`}
-          onClick={() => {
-            add(slug);
-            setAdded(true);
-            window.setTimeout(() => setAdded(false), 2200);
-          }}
+          className={`btn btn-primary${inCart ? " added" : ""}`}
+          onClick={() => (inCart ? remove(slug) : add(slug))}
         >
-          {added ? "✓ Added to cart" : "Add to cart"}
+          {inCart ? "✓ Added · Remove" : "Add to cart"}
         </button>
         <button
           type="button"
           className="btn btn-red"
           onClick={() => {
-            add(slug);
+            if (!inCart) add(slug);
             router.push("/checkout");
           }}
         >
