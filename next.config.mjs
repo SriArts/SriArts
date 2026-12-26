@@ -12,6 +12,8 @@ const nextConfig = {
       { source: "/peacock", destination: "/product/peacock-royalty", permanent: true },
       { source: "/hanuman", destination: "/product/baal-roop-hanuman-ji", permanent: true },
       { source: "/watch", destination: "/product/tribal-heritage-clock", permanent: true },
+      { source: "/gravity-falls", destination: "/product/mystery-mini-canvas-collection", permanent: true },
+      { source: "/product/gravity-falls-canvas-collection", destination: "/product/mystery-mini-canvas-collection", permanent: true },
       { source: "/upcoming-artwork", destination: "/gallery", permanent: false },
     ];
   },

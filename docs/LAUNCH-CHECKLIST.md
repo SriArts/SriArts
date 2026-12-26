@@ -17,6 +17,7 @@ Last updated 23 December 2026. Tags: **YOU** = only you can do it, **ME** = Clau
 - Contemporary Canvas Art now has its cover image
 - Staged-scene disclosure under the gallery and on every product page; corner marks removed from the 4 staged photos
 - Peacock Royalty and Durga Mural: new title photos plus extra photos
+- Gravity Falls set renamed to Mystery Mini Canvas Collection (old links redirect) with 7 new photos
 - **Specifications and Care sections on every product page**, from your old site's data (dimensions, medium, finish, care tips)
 - "The piece" lines fixed: the heritage line no longer shows on the canvas set, and ready-to-ship items say stock is confirmed before dispatch
 
@@ -38,14 +39,14 @@ Last updated 23 December 2026. Tags: **YOU** = only you can do it, **ME** = Clau
 | 6 | Your **business name and address** as it should appear | Razorpay's review and the policy pages usually ask for it | YOU |
 | 7 | Done: **Krishna Folk Radiance** size confirmed as 32 × 20 inches (already on the site) | Nothing needed | - |
 | 8 | Your **delivery time estimate** per product (for example "3 to 4 weeks") | The policies currently say we confirm timing after the order | YOU |
-| 9 | **Size** of each Gravity Falls canvas (sizes for all other pieces are now on the site) | Not given yet | YOU |
+| 9 | **Size** of each mini canvas (sizes for all other pieces are now on the site) | Not given yet | YOU |
 | 10 | Durga Mural: confirm the frame, back hanger and materials shown in the infographic | Size (26 × 22.5 inches) is already from the old file | YOU |
 
 ## 3. Decisions and approvals I need
 
 1. **Policy wording.** Please read the four policy pages. The draft defaults are: cancel free within 24 hours if crafting has not started; report damage within 48 hours of delivery; refunds in 5 to 7 business days; ship to all of India only. Tell me what to change. Nothing is marked "approved" (so the draft banner stays on and the pages stay out of Google) until you say so. I am not a lawyer, so consider a quick check by one.
 2. **Prices.** Confirm the original prices are final (for example Ram Lalla ₹12,000), shipping stays free, and the 25% sale stays off. Note: your old data file lists lower base prices (for example Ram ₹6,000, Durga ₹27,500) that a pricing step then changed. I kept the prices you approved.
-3. **Gravity Falls Canvas Collection.** It uses another company's name and characters (Disney), which could draw a takedown or complaint. Rename (my suggestion), remove, get a licence, or ask an IP lawyer? Also confirm the six canvases are really ready to ship, or should be made to order.
+3. **Mystery Mini Canvas Collection (renamed, show name removed from the site).** Renaming lowers the risk but does not remove it, because the paintings still show recognisable cartoon characters owned by another company. Safest: original characters, or a licence. Still needed: final prices for the set of 6 (1 ready to ship) and the single and two-character canvases (made to order), and how you want them offered.
 4. **Photos.** Confirm the staged photos, including the new Peacock Royalty ones, match your real, finished pieces. Customers should receive what they see.
 5. **Heritage page text.** Two paragraphs are my wording, not yours. Approve or send your own.
 6. **How I deliver changes.** I currently push straight to `main`, which will go live once Vercel is connected. Prefer that, or pull requests you approve first?

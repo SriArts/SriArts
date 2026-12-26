@@ -47,7 +47,7 @@ Name files like `ram-lalla-1.jpg`, `ram-lalla-2.jpg`. Number 1 is the hero.
 
 ## 6. Authenticity
 
-Please use **real photos of the actual piece** you will make and ship. Staged or computer-generated mockups can disappoint customers and lead to returns and complaints. A few current images look like rendered scenes (some mirrors and the Gravity Falls easel). If those are mockups, replace them with real photos.
+Please use **real photos of the actual piece** you will make and ship. Staged or computer-generated mockups can disappoint customers and lead to returns and complaints. A few current images look like rendered scenes (some mirrors and the canvas easel scenes). If those are mockups, replace them with real photos.
 
 ## 7. Where the photos go in the code
 

@@ -56,7 +56,7 @@ export const CATEGORIES: Category[] = [
     id: "contemporary-canvas-art",
     name: "Contemporary Canvas Art",
     blurb: "Playful small-canvas collections with a modern spirit.",
-    cover: "gravity-falls-canvas-collection",
+    cover: "mystery-mini-canvas-collection",
   },
 ];
 
@@ -103,7 +103,7 @@ const CATALOGUE: Product[] = [
     image: img("durga-mural"),
     images: [img("durga-mural-2"), img("durga-mural-3")],
     madeToOrder: true,
-    specs: [["Art form", "Textured relief mural"], ["Medium", "Mixed media relief work"], ["Finish", "Metallic hand detailing"], ["Dimensions", "26 × 22.5 inches"], ["Best placed in", "Sacred spaces and interiors"]],
+    specs: [["Theme", "Divine feminine energy"], ["Art form", "Textured relief mural"], ["Medium", "Mixed media relief work"], ["Finish", "Metallic hand detailing"], ["Dimensions", "26 × 22.5 inches"], ["Best placed in", "Sacred spaces and interiors"]],
     care: ["Keep indoors away from moisture.", "Avoid prolonged sunlight exposure.", "Clean gently with a soft dry cloth."],
   },
   {
@@ -216,13 +216,14 @@ const CATALOGUE: Product[] = [
     care: ["Display indoors, away from direct sunlight.", "Keep away from moisture and excessive humidity.", "Clean gently with a soft dry cloth.", "Avoid harsh chemicals and abrasive materials."],
   },
   {
-    slug: "gravity-falls-canvas-collection",
-    name: "Gravity Falls Canvas Collection",
+    slug: "mystery-mini-canvas-collection",
+    name: "Mystery Mini Canvas Collection",
     category: "contemporary-canvas-art",
     description:
-      "A playful six-piece mini canvas collection inspired by the mysterious world, curious characters, and unforgettable atmosphere of Gravity Falls.",
+      "A playful set of six hand-painted mini canvases in a bold cartoon style, full of mystery, curiosity and colour. Display them together or on their own.",
     price: 3500,
-    image: img("gravity-falls-canvas"),
+    image: img("mystery-mini-canvas-collection"),
+    images: [img("mystery-mini-canvas-2"), img("mystery-mini-canvas-3"), img("mystery-mini-canvas-4"), img("mystery-mini-canvas-5"), img("mystery-mini-canvas-6"), img("mystery-mini-canvas-7"), img("mystery-mini-canvas-8")],
     madeToOrder: false,
     specs: [["Art form", "Mini canvas collection"], ["Number of canvases", "6"], ["Display", "Arrange together or separately"]],
     care: ["Display indoors.", "Avoid direct sunlight and moisture.", "Handle canvases carefully by the edges.", "Dust gently with a soft dry cloth."],
