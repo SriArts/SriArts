@@ -13,7 +13,7 @@ export default function CollectionsPage() {
         <header className="page-head rv" style={{ marginBottom: 0, borderBottom: 0 }}>
           <span className="eyebrow">Collections</span>
           <h1>
-            Four ways to <em className="accent">begin</em>
+            Three ways to <em className="accent">begin</em>
           </h1>
         </header>
       </div>

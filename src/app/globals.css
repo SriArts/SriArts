@@ -324,9 +324,9 @@ em.accent { font-family: var(--font-serif); font-style: italic; font-weight: 400
 .center-card .hero-cta { justify-content: center; }
 
 /* ================= Motion ================= */
-@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes wordIn { from { opacity: 0; transform: translateY(46px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes wordIn { from { transform: translateY(46px) scale(.97); } to { opacity: 1; transform: none; } }
 /* Transform-only, and no fill after it ends: animating the ring's opacity (or holding that state)
    makes the browser flatten the 3D scene, which made the cards huge and flat. */
 @keyframes fan { from { transform: translateZ(var(--radius)) rotateY(-38deg); } to { transform: translateZ(var(--radius)) rotateY(0deg); } }
@@ -335,13 +335,12 @@ em.accent { font-family: var(--font-serif); font-style: italic; font-weight: 400
 @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.55); } 100% { transform: scale(1); } }
 @keyframes wobble { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(-2deg) translateY(-5px); } }
 @keyframes zoomIn { from { opacity: 0; transform: scale(1.07); } to { opacity: 1; transform: none; } }
-@keyframes nameIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes nameIn { from { transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 /* hero intro */
 .hero-top { animation: rise .8s .1s both; }
 .hero > .hero-word { animation: wordIn 1.3s .05s both; }
 .c3d-ring { animation: fan 1.5s .2s cubic-bezier(.2, .7, .2, 1) backwards; }
-.c3d-stage { animation: stagefade 1s .1s ease backwards; }
 .hero-foot h1 { animation: rise 1s .6s both; }
 .hero-foot > div { animation: rise 1s .8s both; }
 .c3d-now b { display: block; animation: nameIn .5s both; }
@@ -352,12 +351,11 @@ em.accent { font-family: var(--font-serif); font-style: italic; font-weight: 400
 .c3d-bar i[data-paused="true"] { animation: none; width: 0; }
 
 /* page transition */
-.page-in { animation: fade .45s ease backwards; }
 
 /* scroll reveal (only when JavaScript is on) */
 @media (scripting: enabled) {
-  .rv { opacity: 0; transform: translateY(36px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 0) * 90ms), transform .8s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 0) * 90ms); }
-  .rv.in { opacity: 1; transform: none; }
+  .rv { transform: translateY(18px); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+  .rv.in { transform: none; }
 }
 
 /* small touches */
@@ -408,11 +406,14 @@ em.accent { font-family: var(--font-serif); font-style: italic; font-weight: 400
   .pdp-img { scroll-snap-align: start; box-shadow: 6px 6px 0 var(--orange); }
 }
 @media (max-width: 760px) {
-  .tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; gap: 22px; scrollbar-width: none; }
-  .tab { flex: none; white-space: nowrap; }
+  .tabs { flex-wrap: wrap; gap: 6px 18px; }
+  .tab { white-space: nowrap; }
   .gtools > * { min-width: 0; }
 }
 @media (max-width: 420px) {
   .bar-in { width: calc(100% - 32px); column-gap: 10px; }
   .logo img { width: 40px; height: auto; }
 }
+
+/* On phones the name and price sit under the carousel, so keep the artwork uncovered. */
+@media (max-width: 720px) { .c3d-card .cap, .c3d-card .shade { display: none; } }

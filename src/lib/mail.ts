@@ -1,6 +1,8 @@
 // Tiny email helper using the Resend REST API (no SDK needed).
 // If RESEND_API_KEY is not set, nothing is sent and the caller is told so.
 
+import { SITE } from "@/lib/products";
+
 export function escapeHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -16,7 +18,7 @@ export async function sendMail(opts: {
   replyTo?: string;
 }): Promise<{ sent: boolean }> {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.NOTIFY_EMAIL;
+  const to = process.env.NOTIFY_EMAIL || SITE.email;
   if (!apiKey || !to) return { sent: false };
 
   const res = await fetch("https://api.resend.com/emails", {

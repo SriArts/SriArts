@@ -29,7 +29,7 @@ export default function Footer() {
             <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">
               Instagram @{SITE.instagramHandle}
             </a>
-            <Link href="/contact">Custom orders</Link>
+            <Link href="/contact?subject=Custom%20Order#custom">Custom orders</Link>
           </div>
         </div>
         <div className="fine">
