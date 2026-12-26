@@ -78,7 +78,7 @@ export default function CheckoutPage() {
             setBusy(false);
             setError(
               (err instanceof Error ? err.message : "Verification failed.") +
-                " If money was deducted, please email sriarts.2104@gmail.com with your payment ID: " +
+                " If money was deducted, please email sriarts.2014@gmail.com with your payment ID: " +
                 (response.razorpay_payment_id ?? ""),
             );
           }

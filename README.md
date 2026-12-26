@@ -51,7 +51,7 @@ Never commit keys. `.env*` files are git-ignored.
 
 Contact enquiries and paid-order alerts are emailed to you through [Resend](https://resend.com) (free tier is plenty).
 
-1. Sign up with the email you want alerts on (`sriarts.2104@gmail.com`).
+1. Sign up with the email you want alerts on (`sriarts.2014@gmail.com`).
 2. Create an API key and add `RESEND_API_KEY` in Vercel. `NOTIFY_EMAIL` and `MAIL_FROM` are optional (see `.env.example`).
 3. Until you verify a domain in Resend, emails can only be sent to the address you signed up with, which is exactly what we need here.
 

@@ -6,7 +6,7 @@
 export const SITE = {
   name: "SriArts",
   tagline: "Handmade Heritage",
-  email: "sriarts.2104@gmail.com",
+  email: "sriarts.2014@gmail.com",
   instagramHandle: "sriarts_2120",
   instagramUrl: "https://www.instagram.com/sriarts_2120/",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sri-arts.vercel.app",

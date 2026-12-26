@@ -58,7 +58,7 @@ Last updated 23 December 2026. Tags: **YOU** = only you can do it, **ME** = Clau
 | **GitHub** | Done. I have push access to `SriArts/sriarts` | Nothing more needed |
 | **Vercel** | Sign in, **Import** the GitHub repo, framework Next.js, deploy | I cannot access Vercel. Vercel's free Hobby plan is meant for personal, non-commercial use, so a shop taking payments normally needs a paid plan. Check Vercel's current terms |
 | **Razorpay** | Create the account, complete activation (KYC), generate keys, create the webhook | Test keys first, live keys after approval |
-| **Resend** | Free account using sriarts.2104@gmail.com, create an API key | Until you verify a domain, it can only email your own address, which is what we need |
+| **Resend** | Free account using sriarts.2014@gmail.com, create an API key | Until you verify a domain, it can only email your own address, which is what we need |
 | **Domain** (optional) | Buy a domain and point it to Vercel | Looks more trustworthy than a `vercel.app` address |
 
 **Secrets rule:** never paste a Razorpay Key Secret, webhook secret or Resend key into chat or the code. Enter them only in Vercel under Settings → Environment Variables.

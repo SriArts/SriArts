@@ -43,7 +43,7 @@ export async function POST(req: Request) {
 
   if (!sent) {
     return NextResponse.json(
-      { error: "Our inbox is not connected yet. Please email sriarts.2104@gmail.com directly." },
+      { error: "Our inbox is not connected yet. Please email sriarts.2014@gmail.com directly." },
       { status: 503 },
     );
   }
