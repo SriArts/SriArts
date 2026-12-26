@@ -391,3 +391,28 @@ em.accent { font-family: var(--font-serif); font-style: italic; font-weight: 400
 
 /* Disclosure for digitally staged studio scenes */
 .staged-note{font-size:.82rem;line-height:1.5;opacity:.72;margin:18px 0 0;max-width:60ch}
+
+/* Phone fixes */
+.logo { white-space: nowrap; }
+.logo img { max-width: none; flex: none; }
+@media (max-width: 860px) {
+  .c3d .c3d-controls { padding-inline: 16px; box-sizing: border-box; gap: 10px; }
+  .c3d-controls button { flex: none; width: 44px; height: 44px; padding: 0; }
+  .c3d-controls .c3d-now { flex: 1; min-width: 0; width: auto; }
+}
+@media (max-width: 900px) {
+  .pdp > * { min-width: 0; }
+  /* Extra photos swipe sideways, so the name and price stay close to the first photo. */
+  .pdp-imgs { grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 0 10px 14px 0; }
+  .pdp-imgs:has(> :nth-child(2)) { grid-auto-columns: 88%; }
+  .pdp-img { scroll-snap-align: start; box-shadow: 6px 6px 0 var(--orange); }
+}
+@media (max-width: 760px) {
+  .tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; gap: 22px; scrollbar-width: none; }
+  .tab { flex: none; white-space: nowrap; }
+  .gtools > * { min-width: 0; }
+}
+@media (max-width: 420px) {
+  .bar-in { width: calc(100% - 32px); column-gap: 10px; }
+  .logo img { width: 40px; height: auto; }
+}
