@@ -12,10 +12,14 @@ export default function RefundPolicy() {
     <LegalPage title="Refunds & cancellations">
       <h2>Cancelling an order</h2>
       <p>
-        Most pieces are made to order. You can cancel for a full refund within {POLICY.cancelHours} hours
-        of ordering, as long as we have not started crafting your piece. Email us as soon as
-        possible. Once crafting has begun, the order cannot be cancelled, because the piece is being
-        made specially for you.
+        You can cancel for a full refund if you email us within {POLICY.cancelHours} hours of ordering.
+      </p>
+
+      <h2>Returns and exchanges</h2>
+      <p>
+        We accept returns and exchanges within {POLICY.returnDays} days of delivery. Email us first.
+        You pay the return shipping. Please send the piece back in its original condition; if it is
+        not, you are responsible for any loss in value. Custom orders are covered below.
       </p>
 
       <h2>Custom orders</h2>

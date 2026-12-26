@@ -33,7 +33,7 @@ export interface Category {
   cover: string; // slug of the product whose image represents the collection
 }
 
-export const CATEGORIES: Category[] = [
+const ALL_CATEGORIES: Category[] = [
   {
     id: "sacred-forms",
     name: "Sacred Forms",
@@ -230,8 +230,14 @@ const CATALOGUE: Product[] = [
   },
 ];
 
+// Hidden from the shop (name and characters belong to Disney). Remove the slug to show it again.
+const HIDDEN = new Set(["mystery-mini-canvas-collection"]);
+
 // Everywhere on the site (carousel, index, gallery) lists products from cheapest to most expensive.
-export const PRODUCTS: Product[] = [...CATALOGUE].sort((a, b) => a.price - b.price);
+export const PRODUCTS: Product[] = CATALOGUE.filter((p) => !HIDDEN.has(p.slug)).sort((a, b) => a.price - b.price);
+
+// Collections with nothing to show are hidden too.
+export const CATEGORIES: Category[] = ALL_CATEGORIES.filter((c) => PRODUCTS.some((p) => p.category === c.id));
 
 // Photo used in the Heritage section (a work in progress in the studio).
 export const STAGED_NOTE =
