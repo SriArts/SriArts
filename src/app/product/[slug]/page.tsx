@@ -14,6 +14,7 @@ import {
   getCategory,
   getProduct,
   inr,
+  withCm,
 } from "@/lib/products";
 
 export function generateStaticParams() {
@@ -112,7 +113,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   ...(p.specs ?? []),
                 ].map(([label, value]) => (
                   <li key={label}>
-                    <strong>{label}:</strong> {value}
+                    <strong>{label}:</strong> {withCm(value)}
                   </li>
                 ))}
               </ul>

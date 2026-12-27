@@ -282,6 +282,17 @@ export function currentPrice(p: Pick<Product, "price">): number {
   return SALE.active ? Math.round((p.price * (100 - SALE.percent)) / 100) : p.price;
 }
 
+/** Adds centimetres to a size written in inches or feet, e.g. "18 inches" -> "18 inches (45.7 cm)". */
+export function withCm(value: string): string {
+  const m = value.match(/^([\d.]+)(?: × ([\d.]+))? (inches|feet)(.*)$/);
+  if (!m) return value;
+  const [, a, b, unit, rest] = m;
+  const sizes = [a, b].filter(Boolean).map((n) => Number(n) * (unit === "feet" ? 12 : 1));
+  const inches = `${sizes.join(" × ")} inches`;
+  const cm = `${sizes.map((n) => Math.round(n * 25.4) / 10).join(" × ")} cm`;
+  return `${inches} (${cm})${rest}`;
+}
+
 export function inr(amount: number): string {
   return "₹" + amount.toLocaleString("en-IN");
 }
