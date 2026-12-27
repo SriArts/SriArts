@@ -25,7 +25,7 @@ export default function CartPage() {
           <div>
             {detailed.map(({ product: p, qty, lineTotal }) => (
               <div className="line" key={p.slug}>
-                <Link href={`/product/${p.slug}`} className="thumb wm">
+                <Link href={`/product/${p.parent ?? p.slug}`} className="thumb wm">
                   <Image src={p.image} alt={p.name} fill sizes="96px" />
                 </Link>
                 <div>

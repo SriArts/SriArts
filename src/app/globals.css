@@ -417,3 +417,10 @@ em.accent { font-family: var(--font-serif); font-style: italic; font-weight: 400
 
 /* On phones the name and price sit under the carousel, so keep the artwork uncovered. */
 @media (max-width: 720px) { .c3d-card .cap, .c3d-card .shade { display: none; } }
+
+/* Buying options on a product page */
+.options { border: 0; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; }
+.options legend { font-weight: 700; margin-bottom: 8px; }
+.options label { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 2px solid rgba(0, 0, 0, .12); border-radius: 12px; cursor: pointer; }
+.options label:has(input:checked) { border-color: var(--red); }
+.options b { margin-left: auto; white-space: nowrap; }

@@ -70,6 +70,10 @@ export interface Product {
   /** Extra photos (detail, in-room, side angle). Shown as thumbnails on the product page. */
   images?: string[];
   madeToOrder: boolean;
+  /** Ways to buy this piece. The first one uses the product's own slug and price. */
+  options?: { id: string; label: string; price: number }[];
+  /** Set on generated option items: the slug of the product page they belong to. */
+  parent?: string;
   /** Extra rows for the Specifications section, e.g. [["Size", "26 x 22.5 inch"], ["Material", "..."]]. */
   specs?: [label: string, value: string][];
   /** Care instructions shown on the product page. */
@@ -87,7 +91,7 @@ const CATALOGUE: Product[] = [
     category: "sacred-forms",
     description:
       "A handcrafted devotional sculpture inspired by the sacred heritage of Ayodhya.",
-    price: 12000,
+    price: 10990,
     image: img("ram-lalla"),
     madeToOrder: true,
     specs: [["Art form", "Devotional sculpture"], ["Deity height", "8 inches"], ["Backdrop height", "13 inches"], ["Medium", "Premium air-dry clay"], ["Finish", "Antique gold and hand detailing"], ["Style", "Traditional Indian devotional art"]],
@@ -124,7 +128,7 @@ const CATALOGUE: Product[] = [
     category: "crafted-spaces",
     description:
       "A fusion of functionality and handcrafted tribal artistry, this decorative wall clock captures earthy Indian aesthetics through texture, symmetry, and heritage-inspired design.",
-    price: 21000,
+    price: 9550,
     image: img("tribal-heritage-clock"),
     madeToOrder: true,
     specs: [["Dimensions","16 × 21 inches"], ["Art form", "Decorative wall clock"], ["Style", "Tribal and rustic Indian art"], ["Finish", "Handcrafted textured detailing"], ["Mechanism", "Silent quartz movement"], ["Best placed in", "Living rooms, studios, hallways"]],
@@ -136,7 +140,7 @@ const CATALOGUE: Product[] = [
     category: "heritage-expressions",
     description:
       "A heritage-inspired hanging artwork reflecting Indian motifs, movement, abundance, and festive memory.",
-    price: 8500,
+    price: 6550,
     image: img("matsya-hanging"),
     madeToOrder: true,
     specs: [["Dimensions","9.5 × 30 inches (width × height)"], ["Art form", "Heritage decorative hanging"], ["Medium", "Mixed traditional craft materials"], ["Style", "Indian folk inspired art"]],
@@ -148,7 +152,7 @@ const CATALOGUE: Product[] = [
     category: "crafted-spaces",
     description:
       "A rustic handcrafted mirror inspired by tribal Indian aesthetics, combining earthy textures, traditional patterns, and raw artistic expression.",
-    price: 18000,
+    price: 9999,
     image: img("tribal-heritage-mirror"),
     madeToOrder: true,
     specs: [["Art form", "Tribal decorative mirror"], ["Material", "Wood with handcrafted embellishments"], ["Finish", "Earth-tone rustic texture"], ["Mount", "Wall hanging"], ["Dimensions", "21 × 21 inches"]],
@@ -160,7 +164,13 @@ const CATALOGUE: Product[] = [
     category: "heritage-expressions",
     description:
       "A luxurious handcrafted mural inspired by royal Indian palace aesthetics.",
-    price: 27000,
+    price: 22000,
+    options: [
+      { id: "framed", label: "Framed, complete piece", price: 22000 },
+      { id: "left", label: "Left panel only", price: 6500 },
+      { id: "middle", label: "Middle panel only", price: 11000 },
+      { id: "right", label: "Right panel only", price: 6500 },
+    ],
     image: img("peacock-royalty"),
     images: [img("peacock-royalty-2")],
     madeToOrder: true,
@@ -173,7 +183,7 @@ const CATALOGUE: Product[] = [
     category: "crafted-spaces",
     description:
       "A radiant mirror inspired by sunlight, Indian folk artistry, and mandala symmetry.",
-    price: 11000,
+    price: 7500,
     image: img("sunflare-mirror"),
     madeToOrder: true,
     specs: [["Art form", "Decorative wall mirror"], ["Diameter", "18 inches"], ["Medium", "Hand-painted MDF with mosaic detailing"], ["Finish", "Gloss coated"]],
@@ -185,7 +195,7 @@ const CATALOGUE: Product[] = [
     category: "crafted-spaces",
     description:
       "A handcrafted decorative mirror adding colour, reflection, and artistic character to interior spaces.",
-    price: 10000,
+    price: 5590,
     image: img("dream-mosaic-mirror"),
     madeToOrder: true,
     specs: [["Dimensions","13.5 × 13.5 inches, 10 mm deep"], ["Art form", "Decorative mosaic mirror"], ["Medium", "Handcrafted decorative materials"], ["Style", "Contemporary Indian decorative art"]],
@@ -197,7 +207,7 @@ const CATALOGUE: Product[] = [
     category: "sacred-forms",
     description:
       "A devotional portrayal of young Hanuman Ji, celebrating divine innocence, courage, devotion, and the timeless spirit of Indian heritage.",
-    price: 18000,
+    price: 9950,
     image: img("baal-roop-hanuman-ji"),
     madeToOrder: true,
     specs: [["Dimensions","16 × 25 inches (width × height)"], ["Materials", "Acrylic, clay, glass, wood"], ["Art form", "Devotional painting"], ["Subject", "Baal Roop Hanuman Ji"], ["Style", "Indian spiritual art"]],
@@ -209,7 +219,7 @@ const CATALOGUE: Product[] = [
     category: "sacred-forms",
     description:
       "A handcrafted devotional artwork celebrating Lord Ganesha, the symbol of wisdom, auspicious beginnings, and the removal of obstacles.",
-    price: 15000,
+    price: 8500,
     image: img("lord-ganesha"),
     madeToOrder: true,
     specs: [["Dimensions","15 × 24 inches (width × height), 0.2 inch deep"], ["Materials", "Acrylic, clay, mirror, wood"], ["Art form", "Devotional artwork"], ["Subject", "Lord Ganesha"], ["Style", "Indian spiritual art"]],
@@ -245,8 +255,20 @@ export const STAGED_NOTE =
 
 export const STUDIO_IMAGE = img("studio-hanuman-in-progress");
 
+// Extra options as buyable items, so the cart and the server can price them. Not listed in the shop.
+const OPTION_ITEMS: Product[] = PRODUCTS.flatMap((p) =>
+  (p.options ?? []).slice(1).map((o) => ({
+    ...p,
+    slug: `${p.slug}--${o.id}`,
+    name: `${p.name} (${o.label})`,
+    price: o.price,
+    options: undefined,
+    parent: p.slug,
+  })),
+);
+
 export function getProduct(slug: string): Product | undefined {
-  return PRODUCTS.find((p) => p.slug === slug);
+  return PRODUCTS.find((p) => p.slug === slug) ?? OPTION_ITEMS.find((p) => p.slug === slug);
 }
 
 export function getCategory(id: CategoryId): Category {

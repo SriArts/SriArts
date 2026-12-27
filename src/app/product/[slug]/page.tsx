@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import BuyButtons from "@/components/BuyButtons";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
+import OptionBuy from "@/components/OptionBuy";
 import {
   PRODUCTS,
   SALE,
@@ -77,13 +78,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <p className="lede">{p.description}</p>
 
           <div className="pdp-price">
-            <span className="price">{inr(now)}</span>
+            <span className="price">{p.options ? `From ${inr(Math.min(...p.options.map(currentPrice)))}` : inr(now)}</span>
             {SALE.active ? <span className="was">{inr(p.price)}</span> : null}
             {SALE.active ? <span className="tag tag-sale">{SALE.percent}% off</span> : null}
             <small>Free shipping in India</small>
           </div>
 
-          <BuyButtons slug={p.slug} />
+          {p.options ? <OptionBuy product={p} /> : <BuyButtons slug={p.slug} />}
           <p className="staged-note">{STAGED_NOTE}</p>
 
           <div className="acc">
