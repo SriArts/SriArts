@@ -103,7 +103,7 @@ const CATALOGUE: Product[] = [
     image: img("durga-mural"),
     images: [img("durga-mural-2"), img("durga-mural-3")],
     madeToOrder: true,
-    specs: [["Theme", "Divine feminine energy"], ["Art form", "Textured relief mural"], ["Medium", "Mixed media relief work"], ["Finish", "Metallic hand detailing"], ["Dimensions", "26 × 22.5 inches"], ["Best placed in", "Sacred spaces and interiors"]],
+    specs: [["Theme", "Divine feminine energy"], ["Art form", "Textured relief mural"], ["Medium", "Mixed media relief work"], ["Finish", "Metallic hand detailing"], ["Dimensions","22.5 × 26 inches (width × height)"], ["Best placed in", "Sacred spaces and interiors"]],
     care: ["Keep indoors away from moisture.", "Avoid prolonged sunlight exposure.", "Clean gently with a soft dry cloth."],
   },
   {
@@ -115,7 +115,7 @@ const CATALOGUE: Product[] = [
     price: 18000,
     image: img("krishna-folk-radiance"),
     madeToOrder: true,
-    specs: [["Art form", "Folk and devotional fusion art"], ["Medium", "Hand-painted relief work"], ["Finish", "Layered acrylic detailing"], ["Dimensions", "32 × 20 inches"]],
+    specs: [["Art form", "Folk and devotional fusion art"], ["Medium", "Hand-painted relief work"], ["Finish", "Layered acrylic detailing"], ["Dimensions","20 × 32 inches (width × height)"]],
     care: ["Keep away from direct sunlight.", "Avoid moisture exposure.", "Clean gently with a dry soft cloth."],
   },
   {
@@ -200,7 +200,7 @@ const CATALOGUE: Product[] = [
     price: 18000,
     image: img("baal-roop-hanuman-ji"),
     madeToOrder: true,
-    specs: [["Dimensions","25 × 16 inches"], ["Materials", "Acrylic, clay, glass, wood"], ["Art form", "Devotional painting"], ["Subject", "Baal Roop Hanuman Ji"], ["Style", "Indian spiritual art"]],
+    specs: [["Dimensions","16 × 25 inches (width × height)"], ["Materials", "Acrylic, clay, glass, wood"], ["Art form", "Devotional painting"], ["Subject", "Baal Roop Hanuman Ji"], ["Style", "Indian spiritual art"]],
     care: ["Display indoors, away from direct sunlight.", "Keep away from moisture and excessive humidity.", "Avoid touching the painted surface.", "Dust the frame gently with a soft dry cloth."],
   },
   {
