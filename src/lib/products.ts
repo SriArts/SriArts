@@ -92,7 +92,7 @@ const CATALOGUE: Product[] = [
     description:
       "A handcrafted devotional sculpture inspired by the sacred heritage of Ayodhya.",
     price: 10990,
-    image: img("ram-lalla"),
+    image: img("ram-lalla-main"),
     images: [img("ram-lalla-2")],
     madeToOrder: true,
     lowRes: true,
