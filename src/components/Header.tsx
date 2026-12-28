@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
 import { SITE } from "@/lib/products";
+import { RegionMenu } from "@/components/Region";
 
 const LINKS = [
   { href: "/gallery", label: "Gallery" },
@@ -44,6 +45,7 @@ export default function Header() {
         </nav>
 
         <div className="bar-right">
+          <RegionMenu />
           <Link href="/cart" className="cartbox" aria-label={`Cart, ${ready ? count : 0} items`}>
             Cart <span key={ready ? count : 0}>{ready ? count : 0}</span>
           </Link>

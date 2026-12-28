@@ -9,7 +9,8 @@ export const SITE = {
   email: "sriarts.2014@gmail.com",
   instagramHandle: "sriarts_2120",
   instagramUrl: "https://www.instagram.com/sriarts_2120/",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sri-arts.vercel.app",
+  globalShopUrl: "https://www.etsy.com/shop/SriArtsByShweta", // visitors outside India are sent here
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sriartsbyshweta.vercel.app",
 };
 
 // Turn a seasonal sale on or off here. When active, every price drops by `percent`

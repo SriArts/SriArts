@@ -4,6 +4,7 @@ import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 import { SITE } from "@/lib/products";
 import Header from "@/components/Header";
+import { AbroadDialog } from "@/components/Region";
 import Footer from "@/components/Footer";
 import RevealObserver from "@/components/RevealObserver";
 
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main id="main">{children}</main>
           <Footer />
+          <AbroadDialog />
         </CartProvider>
       </body>
     </html>
