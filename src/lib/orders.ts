@@ -121,3 +121,28 @@ export function indiaDate(seconds: number | string, withTime = false): string {
     ...(withTime ? { hour: "numeric", minute: "2-digit" } : {}),
   });
 }
+
+export interface OrderedItem {
+  name: string;
+  qty: number;
+}
+
+/** Reads the items text saved at checkout, e.g. "Durga Mural x1, Ram Lalla x2". Long orders are cut short there. */
+export function itemsOf(text = ""): OrderedItem[] {
+  const items: OrderedItem[] = [];
+  const rest = text.replace(/(.+?) x(\d+)(?:, |$)/g, (_, name: string, qty: string) => {
+    items.push({ name, qty: Number(qty) });
+    return "";
+  });
+  if (rest.trim()) items.push({ name: rest.trim(), qty: 1 });
+  return items;
+}
+
+/** Money kept from orders placed this calendar month in India, in paise. */
+export function receivedThisMonth(orders: RazorpayOrder[], now = new Date()): number {
+  const month = (d: Date) =>
+    d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit" });
+  return orders
+    .filter((o) => o.status === "paid" && month(new Date(o.created_at * 1000)) === month(now))
+    .reduce((sum, o) => sum + o.amount - refundedAmount(o.payments?.items), 0);
+}

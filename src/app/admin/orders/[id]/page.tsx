@@ -3,11 +3,12 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin-auth";
 import {
-  STAGES, cleanOrderId, indiaDate, notesOf, refundedAmount, rupees, stageOf, whatsappLink,
+  STAGES, cleanOrderId, indiaDate, itemsOf, notesOf, refundedAmount, rupees, stageOf, whatsappLink,
   type RazorpayPayment,
 } from "@/lib/orders";
 import { getOrder } from "@/lib/razorpay";
-import AdminBar from "../../AdminBar";
+import Artwork from "../../Artwork";
+import Shell from "../../Shell";
 import CopyButton from "./CopyButton";
 import ShippingForm from "./ShippingForm";
 
@@ -52,10 +53,10 @@ export default async function AdminOrder({
   } catch (err) {
     console.error("Admin order failed", err);
     return (
-      <>
-        <AdminBar />
+      <Shell>
+        <Link href="/admin" className="adm-back">All orders</Link>
         <p className="msg err">Could not load this order from Razorpay. Please reload in a moment.</p>
-      </>
+      </Shell>
     );
   }
   if (!found) notFound();
@@ -75,71 +76,101 @@ export default async function AdminOrder({
   );
   const address = [n.name, n.address, `${n.city}, ${n.state} ${n.pincode}`, n.phone].filter(Boolean).join("\n");
 
+  const items = itemsOf(n.items);
+  const paidAt = payments.find((p) => p.status === "captured")?.created_at ?? order.created_at;
+  const steps = [
+    { label: "Paid", date: indiaDate(paidAt), done: true },
+    { label: "Shipped", date: n.shipped_at ? indiaDate(n.shipped_at) : "", done: Boolean(n.shipped_at) },
+    { label: "Delivered", date: n.delivered_at ? indiaDate(n.delivered_at) : "", done: Boolean(n.delivered_at) },
+  ];
+
   return (
-    <>
-      <AdminBar />
-      <p><Link href="/admin" className="adm-back">← All orders</Link></p>
-      <div className="adm-title">
-        <h1>{n.name || "Order"}</h1>
+    <Shell>
+      <Link href="/admin" className="adm-back">All orders</Link>
+      <header className="adm-head">
+        <div>
+          <h1>{n.name || "Order"}</h1>
+          <p>Ordered {indiaDate(order.created_at, true)}</p>
+        </div>
         <span className={`adm-tag ${stage}`}>{STAGES[stage]}</span>
-      </div>
-      <p className="adm-note"><code>{order.id}</code> · {indiaDate(order.created_at, true)}</p>
+      </header>
       {(await searchParams).saved ? <p className="msg ok" role="status">Saved.</p> : null}
 
-      <div className="adm-grid">
+      {stage !== "unpaid" && stage !== "refunded" ? (
+        <ol className="adm-progress">
+          {steps.map((s) => (
+            <li key={s.label} data-done={s.done}>
+              <b>{s.label}</b>
+              <span>{s.date || "Not yet"}</span>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+
+      <div className="adm-order">
         <div>
-          <section className="adm-card">
-            <h2>Items</h2>
-            <p>{n.items}</p>
-            <p className="adm-total"><span>Total</span><b>{rupees(order.amount)}</b></p>
-          </section>
-          <section className="adm-card">
-            <h2>Shipping</h2>
-            {stage === "unpaid" ? (
-              <p>This order has not been paid. Do not ship it.</p>
-            ) : stage === "refunded" ? (
-              <p>This order has been fully refunded. Do not ship it.</p>
-            ) : (
-              <>
-                {refunded > 0 ? <p className="msg err">{rupees(refunded)} of this order has been refunded.</p> : null}
-                {n.shipped_at ? (
-                  <p className="adm-note">
-                    Shipped {indiaDate(n.shipped_at, true)}
-                    {n.delivered_at ? ` · Delivered ${indiaDate(n.delivered_at, true)}` : ""}
-                  </p>
-                ) : null}
-                <ShippingForm
-                  orderId={order.id}
-                  stage={stage}
-                  shipping={{ courier: n.courier ?? "", tracking_no: n.tracking_no ?? "", tracking_url: n.tracking_url ?? "" }}
-                />
-              </>
-            )}
-          </section>
-          <section className="adm-card">
-            <h2>Payment</h2>
-            {payments.length ? payments.map((p) => <Payment key={p.id} p={p} />) : <p>No payment attempts yet.</p>}
-          </section>
+        <section className="adm-card items">
+          <h2>Artworks</h2>
+          <ul>
+            {items.map((x, i) => (
+              <li key={i}>
+                <Artwork name={x.name} size={240} />
+                <b>{x.name}</b>
+                <span>Quantity {x.qty}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="adm-total"><span>Total</span><b>{rupees(order.amount)}</b></p>
+        </section>
+
+        <section className="adm-card shipping">
+          <h2>Shipping</h2>
+          {stage === "unpaid" ? (
+            <p>This order has not been paid. Do not ship it.</p>
+          ) : stage === "refunded" ? (
+            <p>This order has been fully refunded. Do not ship it.</p>
+          ) : (
+            <>
+              {refunded > 0 ? <p className="msg err">{rupees(refunded)} of this order has been refunded.</p> : null}
+              <ShippingForm
+                orderId={order.id}
+                stage={stage}
+                shipping={{ courier: n.courier ?? "", tracking_no: n.tracking_no ?? "", tracking_url: n.tracking_url ?? "" }}
+              />
+            </>
+          )}
+        </section>
         </div>
         <div>
-          <section className="adm-card">
-            <h2>Customer</h2>
-            <p className="adm-address">{address}</p>
-            {n.email ? <p><a href={`mailto:${n.email}`}>{n.email}</a></p> : null}
+        <section className="adm-card customer">
+          <h2>Deliver to</h2>
+          <p className="adm-address">{address}</p>
+          {n.email ? <p><a href={`mailto:${n.email}`}>{n.email}</a></p> : null}
+          <div className="adm-row">
             <CopyButton text={address} label="Copy address" />
+            {n.phone ? <a className="adm-btn" href={`tel:${n.phone}`}>Call</a> : null}
+          </div>
+        </section>
+
+        {stage !== "unpaid" ? (
+          <section className="adm-card tracking">
+            <h2>Tracking page</h2>
+            <p>Send this to the customer so they can follow their order.</p>
+            <div className="adm-row">
+              {whatsapp ? <a className="adm-btn" href={whatsapp} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a> : null}
+              <CopyButton text={trackUrl} label="Copy link" />
+              <a className="adm-btn" href={trackUrl} target="_blank" rel="noopener">Open</a>
+            </div>
           </section>
-          {stage !== "unpaid" ? (
-            <section className="adm-card">
-              <h2>Tracking link</h2>
-              <p><a href={trackUrl} target="_blank" rel="noopener">{trackUrl}</a></p>
-              <div className="adm-row">
-                <CopyButton text={trackUrl} label="Copy link" />
-                {whatsapp ? <a className="adm-btn" href={whatsapp} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a> : null}
-              </div>
-            </section>
-          ) : null}
+        ) : null}
+
+        <section className="adm-card payment">
+          <h2>Payment</h2>
+          {payments.length ? payments.map((p) => <Payment key={p.id} p={p} />) : <p>No payment attempts yet.</p>}
+          <p className="adm-note">Order ID <code>{order.id}</code></p>
+        </section>
         </div>
       </div>
-    </>
+    </Shell>
   );
 }
