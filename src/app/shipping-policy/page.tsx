@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { POLICY } from "@/lib/policies";
+import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Shipping Policy",
+  ...pageMeta({
+    title: "Shipping Policy",
+    description: "SriArts ships free across India. How made-to-order timing, packing, tracking and delivery work.",
+    path: "/shipping-policy",
+  }),
   robots: POLICY.approved ? undefined : { index: false },
 };
 

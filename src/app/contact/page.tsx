@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import { SITE, getProduct } from "@/lib/products";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Ask about an artwork, plan a custom piece or simply say hello to SriArts.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Custom Orders & Contact",
+  description:
+    "Order custom handmade Indian art in your own size and colours, or ask about a piece. Email SriArts or send an enquiry online.",
+  path: "/contact",
+});
 
 export default async function ContactPage({
   searchParams,

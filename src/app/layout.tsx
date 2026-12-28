@@ -27,35 +27,33 @@ const serif = Instrument_Serif({
   display: "swap",
 });
 
+const HOME_TITLE = "SriArts | Handmade Indian Art, Murals & Mirrors";
+const HOME_DESCRIPTION =
+  "Handmade Indian heritage art: devotional sculptures, Durga and Ganesha wall art, peacock murals and decorative mirrors. Free shipping across India.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "SriArts | Handmade Indian Heritage Art",
+    default: HOME_TITLE,
     template: "%s | SriArts",
   },
-  description:
-    "Museum-quality sculptures, relief murals, mirrors and traditional Indian craftsmanship, handmade to order. Free shipping across India.",
-  keywords: [
-    "SriArts",
-    "Indian art",
-    "handmade art",
-    "heritage art",
-    "Ram Lalla",
-    "Krishna",
-    "Durga",
-    "Hanuman",
-    "Ganesha",
-    "decorative mirrors",
-  ],
+  description: HOME_DESCRIPTION,
   openGraph: {
     type: "website",
     siteName: "SriArts",
-    title: "SriArts | Handmade Indian Heritage Art",
-    description:
-      "Celebrating heritage, devotion and the feeling of home. Handmade to order, shipped free across India.",
-    images: ["/images/products/durga-mural.webp"],
+    locale: "en_IN",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [{ url: "/images/products/durga-mural.webp", alt: "Framed Durga relief mural by SriArts" }],
   },
   twitter: { card: "summary_large_image" },
+  // Lets Google show large photo previews.
+  robots: { index: true, follow: true, "max-image-preview": "large" },
+  // Codes from Google Search Console and Bing Webmaster Tools (see docs/SEO.md).
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export const viewport: Viewport = {
@@ -64,7 +62,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${head.variable} ${body.variable} ${serif.variable}`}>
+    <html lang="en-IN" className={`${head.variable} ${body.variable} ${serif.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <CartProvider>

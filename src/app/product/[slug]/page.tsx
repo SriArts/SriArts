@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BuyButtons from "@/components/BuyButtons";
+import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
 import OptionBuy from "@/components/OptionBuy";
 import {
   PRODUCTS,
   SALE,
-  SITE,
   STAGED_NOTE,
   currentPrice,
   getCategory,
@@ -16,6 +16,7 @@ import {
   inr,
   withCm,
 } from "@/lib/products";
+import { breadcrumbJsonLd, productJsonLd, productMeta, productPath } from "@/lib/seo";
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -28,12 +29,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const p = getProduct(slug);
-  if (!p) return {};
-  return {
-    title: p.name,
-    description: p.description,
-    openGraph: { title: `${p.name} | SriArts`, description: p.description, images: [p.image] },
-  };
+  return p ? productMeta(p) : {};
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -47,31 +43,24 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const others = PRODUCTS.filter((x) => x.slug !== p.slug && x.category !== p.category);
   const more = [...sameCat, ...others].slice(0, 4);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: p.name,
-    description: p.description,
-    image: `${SITE.url}${p.image}`,
-    brand: { "@type": "Brand", name: "SriArts" },
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "INR",
-      price: now,
-      availability: p.madeToOrder ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
-      url: `${SITE.url}/product/${p.slug}`,
-    },
-  };
-
   return (
     <div className="container">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <p className="crumbs">
-        <Link href="/gallery">Gallery</Link> / <Link href={`/gallery?category=${cat.id}`}>{cat.name}</Link> / {p.name}
-      </p>
+      <JsonLd data={productJsonLd(p)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Collections", path: "/collections" },
+          { name: cat.name, path: `/collections/${cat.id}` },
+          { name: p.name, path: productPath(p) },
+        ])}
+      />
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <Link href="/">Home</Link> / <Link href="/collections">Collections</Link> /{" "}
+        <Link href={`/collections/${cat.id}`}>{cat.name}</Link> / {p.name}
+      </nav>
 
       <div className="pdp">
-        <ProductGallery images={[p.image, ...(p.images ?? [])]} name={p.name} />
+        <ProductGallery images={[p.image, ...(p.images ?? [])]} name={p.name} alts={p.alts} />
 
         <aside className="pdp-info">
           <span className="eyebrow">{cat.name}</span>

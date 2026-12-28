@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { PRODUCTS, SITE } from "@/lib/products";
+import { CATEGORIES, PRODUCTS, SITE } from "@/lib/products";
 import { POLICY } from "@/lib/policies";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -8,8 +8,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly" as const,
     priority: p === "" ? 1 : 0.7,
   }));
+  const collections = CATEGORIES.map((c) => ({
+    url: `${SITE.url}/collections/${c.id}`,
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
   const products = PRODUCTS.map((p) => ({
     url: `${SITE.url}/product/${p.slug}`,
+    images: [p.image, ...(p.images ?? [])].map((src) => `${SITE.url}${src}`),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
@@ -21,5 +27,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.3,
       }))
     : [];
-  return [...pages, ...products, ...policies];
+  return [...pages, ...collections, ...products, ...policies];
 }

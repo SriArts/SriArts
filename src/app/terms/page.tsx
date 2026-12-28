@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { POLICY } from "@/lib/policies";
+import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions",
+  ...pageMeta({
+    title: "Terms & Conditions",
+    description: "The terms that apply when you buy handmade art from the SriArts website.",
+    path: "/terms",
+  }),
   robots: POLICY.approved ? undefined : { index: false },
 };
 

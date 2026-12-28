@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { STUDIO_IMAGE, getProduct } from "@/lib/products";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Heritage & Craftsmanship",
+export const metadata: Metadata = pageMeta({
+  title: "Indian Heritage & Craftsmanship",
   description:
-    "SriArts draws inspiration from centuries of Indian artistic traditions, where devotion, symbolism and craftsmanship come together.",
-};
+    "How SriArts draws on Indian temple sculpture and folk traditions to make devotional art by hand, with meaning beyond decoration.",
+  path: "/heritage",
+});
 
 export default function HeritagePage() {
   const sun = getProduct("sunflare-mirror");

@@ -18,7 +18,7 @@ export default function ProductCard({
       <div className="pc-img wm">
         <Image
           src={product.image}
-          alt={product.name}
+          alt={product.alts[0]}
           fill
           quality={90}
           sizes="(max-width: 440px) 100vw, (max-width: 760px) 50vw, (max-width: 1100px) 33vw, 300px"

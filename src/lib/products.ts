@@ -10,7 +10,7 @@ export const SITE = {
   instagramHandle: "sriarts_2120",
   instagramUrl: "https://www.instagram.com/sriarts_2120/",
   globalShopUrl: "https://www.etsy.com/shop/SriArtsByShweta", // visitors outside India are sent here
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sriartsbyshweta.vercel.app",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://sriartsbyshweta.vercel.app").replace(/\/+$/, ""),
 };
 
 // Turn a seasonal sale on or off here. When active, every price drops by `percent`
@@ -27,10 +27,21 @@ export type CategoryId =
   | "heritage-expressions"
   | "contemporary-canvas-art";
 
+/** Title (without "| SriArts") and description shown in Google results. */
+export interface Seo {
+  title: string;
+  description: string;
+}
+
 export interface Category {
   id: CategoryId;
   name: string;
   blurb: string;
+  /** What the collection contains, in plain words. */
+  kind: string;
+  /** Opening paragraph of the collection page. */
+  intro: string;
+  seo: Seo;
   cover: string; // slug of the product whose image represents the collection
 }
 
@@ -39,24 +50,56 @@ const ALL_CATEGORIES: Category[] = [
     id: "sacred-forms",
     name: "Sacred Forms",
     blurb: "Devotional works of Ram, Krishna, Durga, Hanuman and Ganesha.",
+    kind: "Devotional sculptures and wall art",
+    intro:
+      "Handmade devotional art for a pooja room, a prayer corner or a living room wall. The collection includes a Ram Lalla clay sculpture, a Durga relief mural, and Krishna, Hanuman and Ganesha wall art.",
+    seo: {
+      title: "Hindu God Wall Art & Idols, Handmade",
+      description:
+        "Handmade devotional art for home and pooja room: Ram Lalla sculpture, Durga mural, Krishna, Hanuman and Ganesha wall art. Free shipping in India.",
+    },
     cover: "durga-mural",
   },
   {
     id: "crafted-spaces",
     name: "Crafted Spaces",
     blurb: "Mirrors and clocks that give a home its own character.",
+    kind: "Decorative mirrors and wall clocks",
+    intro:
+      "Handmade decorative mirrors and a wall clock for living rooms, hallways and studios. Choose from mosaic, hand-painted and tribal styles.",
+    seo: {
+      title: "Handmade Decorative Mirrors & Wall Clocks",
+      description:
+        "Handmade decorative wall mirrors and clocks in mosaic, hand-painted and tribal Indian styles. Made to order, with free shipping across India.",
+    },
     cover: "sunflare-mirror",
   },
   {
     id: "heritage-expressions",
     name: "Heritage Expressions",
     blurb: "Murals and hangings rooted in folk and palace traditions.",
+    kind: "Wall murals and hangings",
+    intro:
+      "Handmade wall decor rooted in Indian folk and palace traditions: a three-panel peacock mural and a hanging of brightly patterned fish.",
+    seo: {
+      title: "Indian Wall Murals & Folk Art Hangings",
+      description:
+        "Handmade Indian wall decor: a peacock mural inspired by royal palaces and a colourful folk fish hanging. Made to order, free shipping in India.",
+    },
     cover: "peacock-royalty",
   },
   {
     id: "contemporary-canvas-art",
     name: "Contemporary Canvas Art",
     blurb: "Playful small-canvas collections with a modern spirit.",
+    kind: "Mini canvas paintings",
+    intro:
+      "Small hand-painted canvases with a playful, modern spirit. Display them together or on their own.",
+    seo: {
+      title: "Hand-Painted Mini Canvas Art",
+      description:
+        "Small hand-painted canvas art with a playful, modern spirit. Display the pieces together or on their own. Free shipping across India.",
+    },
     cover: "mystery-mini-canvas-collection",
   },
 ];
@@ -66,6 +109,9 @@ export interface Product {
   name: string;
   category: CategoryId;
   description: string;
+  seo: Seo;
+  /** What each photo shows, in the same order as `image` then `images`. */
+  alts: string[];
   price: number; // original price, INR
   image: string;
   /** Extra photos (detail, in-room, side angle). Shown as thumbnails on the product page. */
@@ -92,6 +138,15 @@ const CATALOGUE: Product[] = [
     category: "sacred-forms",
     description:
       "A handcrafted devotional sculpture inspired by the sacred heritage of Ayodhya.",
+    seo: {
+      title: "Ram Lalla Idol, Handmade Clay Sculpture",
+      description:
+        "Handmade Ram Lalla sculpture in air-dry clay with a mirror-work backdrop, inspired by Ayodhya. Deity height 8 inches. Free shipping across India.",
+    },
+    alts: [
+      "Ram Lalla sculpture holding a bow, in front of a round orange backdrop with mirror work",
+      "Ram Lalla sculpture on a pedestal, with Shri Ram lettering across the orange backdrop",
+    ],
     price: 10990,
     image: img("ram-lalla-main"),
     images: [img("ram-lalla-2")],
@@ -106,6 +161,16 @@ const CATALOGUE: Product[] = [
     category: "sacred-forms",
     description:
       "A powerful textured mural celebrating divine feminine strength and protection.",
+    seo: {
+      title: "Durga Wall Mural, Handmade Relief Art",
+      description:
+        "Handmade framed Durga mural in textured relief with metallic detailing, 22.5 × 26 inches. For a pooja room or living room. Free shipping in India.",
+    },
+    alts: [
+      "Framed Durga relief mural with a golden crown, above a pooja shelf with lit lamps",
+      "Framed Durga mural on a living room wall above a wooden console",
+      "Durga wall mural with its size marked, 22.5 inches wide and 26 inches high, and close-ups of the detail and frame",
+    ],
     price: 21000,
     image: img("durga-mural"),
     images: [img("durga-mural-2"), img("durga-mural-3")],
@@ -119,6 +184,14 @@ const CATALOGUE: Product[] = [
     category: "sacred-forms",
     description:
       "A devotee gazes in tearful surrender at a luminous Krishna idol, embodying pure Bhakti.",
+    seo: {
+      title: "Krishna Folk Art Painting, Handmade Relief",
+      description:
+        "Hand-painted Krishna devotional folk art in relief with layered acrylic detailing, 20 × 32 inches. Made to order, with free shipping across India.",
+    },
+    alts: [
+      "Framed folk art relief of a standing figure in bright traditional dress on a black background",
+    ],
     price: 18000,
     image: img("krishna-folk-radiance"),
     madeToOrder: true,
@@ -131,6 +204,14 @@ const CATALOGUE: Product[] = [
     category: "crafted-spaces",
     description:
       "A fusion of functionality and handcrafted tribal artistry, this decorative wall clock captures earthy Indian aesthetics through texture, symmetry, and heritage-inspired design.",
+    seo: {
+      title: "Tribal Art Wall Clock, Handmade in India",
+      description:
+        "Handmade wall clock with tribal Indian figures and textured detailing, 16 × 21 inches, silent quartz movement. Free shipping across India.",
+    },
+    alts: [
+      "Black framed wall clock with a patterned dial and four golden tribal figures below it",
+    ],
     price: 9550,
     image: img("tribal-heritage-clock"),
     madeToOrder: true,
@@ -143,6 +224,14 @@ const CATALOGUE: Product[] = [
     category: "heritage-expressions",
     description:
       "A heritage-inspired hanging artwork reflecting Indian motifs, movement, abundance, and festive memory.",
+    seo: {
+      title: "Fish Wall Hanging, Handmade Indian Folk Art",
+      description:
+        "Handmade Matsya wall hanging with four colourful patterned fish, inspired by Indian folk art. 9.5 × 30 inches. Free shipping across India.",
+    },
+    alts: [
+      "Wall hanging of four colourful patterned fish strung one below another, with small bells at the end",
+    ],
     price: 6550,
     image: img("matsya-hanging"),
     madeToOrder: true,
@@ -155,6 +244,14 @@ const CATALOGUE: Product[] = [
     category: "crafted-spaces",
     description:
       "A rustic handcrafted mirror inspired by tribal Indian aesthetics, combining earthy textures, traditional patterns, and raw artistic expression.",
+    seo: {
+      title: "Round Tribal Wall Mirror, Handmade Wood Frame",
+      description:
+        "Handmade round wall mirror with a rustic, earth-tone wooden frame inspired by tribal Indian art. 21 × 21 inches. Free shipping across India.",
+    },
+    alts: [
+      "Round wall mirror with a wide bronze-brown frame covered in small cup-shaped details",
+    ],
     price: 9999,
     image: img("tribal-heritage-mirror"),
     madeToOrder: true,
@@ -167,6 +264,15 @@ const CATALOGUE: Product[] = [
     category: "heritage-expressions",
     description:
       "A luxurious handcrafted mural inspired by royal Indian palace aesthetics.",
+    seo: {
+      title: "Peacock Wall Mural, Handmade 3-Panel Art",
+      description:
+        "Handmade three-panel peacock mural inspired by royal Indian palaces, with gold foil detailing, 4 × 2 feet. Buy it framed or as single panels.",
+    },
+    alts: [
+      "Three-panel peacock mural in red, green and gold with an arch in the centre, on a wooden console",
+      "Collage of the peacock mural on a shelf and on a wall, with a close-up of the two peacocks",
+    ],
     price: 22000,
     options: [
       { id: "framed", label: "Framed, complete piece", price: 22000 },
@@ -186,6 +292,14 @@ const CATALOGUE: Product[] = [
     category: "crafted-spaces",
     description:
       "A radiant mirror inspired by sunlight, Indian folk artistry, and mandala symmetry.",
+    seo: {
+      title: "Round Sun Mirror, Hand-Painted Mandala Frame",
+      description:
+        "Hand-painted round wall mirror with a sun and mandala design and mosaic detailing, 18 inches wide. Made to order, free shipping across India.",
+    },
+    alts: [
+      "Round wall mirror with a hand-painted blue frame and red and orange sun petals",
+    ],
     price: 7500,
     image: img("sunflare-mirror"),
     madeToOrder: true,
@@ -198,6 +312,14 @@ const CATALOGUE: Product[] = [
     category: "crafted-spaces",
     description:
       "A handcrafted decorative mirror adding colour, reflection, and artistic character to interior spaces.",
+    seo: {
+      title: "Mosaic Wall Mirror, Handmade Colourful Frame",
+      description:
+        "Handmade decorative mosaic mirror with a bright frame of patterned tiles, in contemporary Indian style. Made to order, free shipping in India.",
+    },
+    alts: [
+      "Mirror with a bright pink frame set with colourful patterned tiles",
+    ],
     price: 5590,
     image: img("dream-mosaic-mirror"),
     madeToOrder: true,
@@ -210,6 +332,14 @@ const CATALOGUE: Product[] = [
     category: "sacred-forms",
     description:
       "A devotional portrayal of young Hanuman Ji, celebrating divine innocence, courage, devotion, and the timeless spirit of Indian heritage.",
+    seo: {
+      title: "Bal Hanuman Wall Art, Handmade Relief Painting",
+      description:
+        "Handmade Baal Roop Hanuman Ji artwork in acrylic, clay, glass and wood, 16 × 25 inches. Devotional wall art with free shipping across India.",
+    },
+    alts: [
+      "Young Hanuman Ji seated in meditation, surrounded by blue, pink and gold mandala rings with mirror work",
+    ],
     price: 9950,
     image: img("baal-roop-hanuman-ji"),
     madeToOrder: true,
@@ -222,6 +352,14 @@ const CATALOGUE: Product[] = [
     category: "sacred-forms",
     description:
       "A handcrafted devotional artwork celebrating Lord Ganesha, the symbol of wisdom, auspicious beginnings, and the removal of obstacles.",
+    seo: {
+      title: "Ganesha Wall Art, Handmade Relief Painting",
+      description:
+        "Handmade Lord Ganesha artwork in acrylic, clay, mirror and wood, 15 × 24 inches. For your pooja room or entrance. Free shipping across India.",
+    },
+    alts: [
+      "Golden Lord Ganesha seated on a lotus against a red background with mirror work",
+    ],
     price: 8500,
     image: img("lord-ganesha"),
     madeToOrder: true,
@@ -234,6 +372,14 @@ const CATALOGUE: Product[] = [
     category: "contemporary-canvas-art",
     description:
       "A playful set of six hand-painted mini canvases in a bold cartoon style, full of mystery, curiosity and colour. Display them together or on their own.",
+    seo: {
+      title: "Mini Canvas Set of 6, Hand-Painted",
+      description:
+        "A set of six hand-painted mini canvases in a bold cartoon style. Display them together or on their own. Ready to ship across India.",
+    },
+    alts: [
+      "Set of six hand-painted mini canvases",
+    ],
     price: 3500,
     image: img("mystery-mini-canvas-collection"),
     images: [img("mystery-mini-canvas-2"), img("mystery-mini-canvas-3"), img("mystery-mini-canvas-4"), img("mystery-mini-canvas-5"), img("mystery-mini-canvas-6"), img("mystery-mini-canvas-7"), img("mystery-mini-canvas-8")],

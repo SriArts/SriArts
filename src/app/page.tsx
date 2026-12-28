@@ -1,10 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import Carousel3D from "@/components/Carousel3D";
 import CollectionBands from "@/components/CollectionBands";
 import IndexList from "@/components/IndexList";
+import JsonLd from "@/components/JsonLd";
 import { PRODUCTS, SALE, STUDIO_IMAGE, getProduct } from "@/lib/products";
+import { siteJsonLd } from "@/lib/seo";
+
+// The home title and description are the site defaults in layout.tsx.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 function Inline({ slug }: { slug: string }) {
   const p = getProduct(slug);
@@ -19,6 +25,7 @@ function Inline({ slug }: { slug: string }) {
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={siteJsonLd()} />
       {/* 1. Stage: giant wordmark, the 3D carousel, headline + calls to action */}
       <section className="hero">
         <div className="hero-word" aria-hidden="true">SRIARTS</div>

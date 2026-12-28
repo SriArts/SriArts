@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -32,7 +33,7 @@ export default function Header() {
     <header className="bar">
       <div className="bar-in">
         <Link href="/" className="logo" aria-label="SriArts home">
-          <img src="/images/logo-mark.png" alt="" width={52} height={29} />
+          <Image src="/images/logo-mark.png" alt="" width={52} height={29} />
           <b>SriArts</b>
         </Link>
 

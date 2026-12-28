@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE } from "@/lib/products";
+import { CATEGORIES, SITE } from "@/lib/products";
 
 export default function Footer() {
   return (
@@ -13,6 +13,9 @@ export default function Footer() {
             <h4>Explore</h4>
             <Link href="/gallery">Gallery</Link>
             <Link href="/collections">Collections</Link>
+            {CATEGORIES.map((c) => (
+              <Link key={c.id} href={`/collections/${c.id}`}>{c.name}</Link>
+            ))}
             <Link href="/heritage">Heritage</Link>
             <Link href="/cart">Cart</Link>
             <Link href="/track">Track your order</Link>

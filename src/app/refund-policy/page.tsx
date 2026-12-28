@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { POLICY } from "@/lib/policies";
+import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Refunds & Cancellations",
+  ...pageMeta({
+    title: "Refunds & Cancellations",
+    description: "How to cancel, return or get a refund for a SriArts order, including custom pieces and items damaged in delivery.",
+    path: "/refund-policy",
+  }),
   robots: POLICY.approved ? undefined : { index: false },
 };
 

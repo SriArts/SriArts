@@ -34,6 +34,7 @@ npm run check:data           # verifies every product has an image and a price
 Everything lives in `src/lib/products.ts`.
 
 - **Prices** are the original (non-sale) prices in whole rupees.
+- **Google titles, descriptions and photo text:** see `docs/SEO.md`.
 - **Add a product:** copy an existing entry, give it a new `slug`, and drop its photo into `public/images/products/<slug>.webp` (about 1400px on the long side).
 - **Run a sale:** set `SALE.active = true` and `SALE.percent`. Every card, product page, cart total and the Razorpay amount update together.
 

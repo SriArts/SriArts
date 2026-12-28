@@ -20,7 +20,7 @@ export default function CollectionBands() {
         return (
           <Link
             key={c.id}
-            href={`/gallery?category=${c.id}`}
+            href={`/collections/${c.id}`}
             className="cb rv"
             style={{ "--bg": col.bg, "--fg": col.fg } as CSSProperties}
           >
@@ -33,7 +33,7 @@ export default function CollectionBands() {
               {n} {n === 1 ? "artwork" : "artworks"} →
             </span>
             <div className="cb-img">
-              {cover ? <Image src={cover.image} alt={c.name} fill quality={90} sizes="220px" /> : null}
+              {cover ? <Image src={cover.image} alt={cover.alts[0]} fill quality={90} sizes="220px" /> : null}
             </div>
           </Link>
         );

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import GalleryClient from "@/components/GalleryClient";
 import { CATEGORIES, STAGED_NOTE, type CategoryId } from "@/lib/products";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Gallery",
+export const metadata: Metadata = pageMeta({
+  title: "Handmade Indian Art Gallery",
   description:
-    "Explore handcrafted artworks inspired by Indian heritage, spirituality, culture and timeless craftsmanship.",
-};
+    "See every SriArts piece with prices: handmade devotional wall art, relief murals, decorative mirrors, clocks and hangings. Free shipping across India.",
+  path: "/gallery",
+});
 
 export default async function GalleryPage({
   searchParams,

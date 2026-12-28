@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { POLICY } from "@/lib/policies";
+import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  ...pageMeta({
+    title: "Privacy Policy",
+    description: "What personal information SriArts collects when you order or contact us, and how we use it.",
+    path: "/privacy",
+  }),
   robots: POLICY.approved ? undefined : { index: false },
 };
 

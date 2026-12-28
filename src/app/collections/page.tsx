@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import CollectionBands from "@/components/CollectionBands";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Collections",
-  description: "Sacred Forms, Crafted Spaces, Heritage Expressions and Contemporary Canvas Art by SriArts.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Indian Art Collections",
+  description:
+    "Browse handmade Indian art by collection: devotional sculptures and wall art, decorative mirrors and clocks, and folk murals and hangings.",
+  path: "/collections",
+});
 
 export default function CollectionsPage() {
   return (
