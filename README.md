@@ -61,6 +61,14 @@ So you are told about every paid order, even if the customer closes the tab righ
 
 Never commit keys. `.env*` files are git-ignored.
 
+## Orders and tracking
+
+- **Admin:** `/admin`. Log in with `ADMIN_ID` and `ADMIN_PASSWORD` (Vercel → Settings → Environment Variables; `ADMIN_SESSION_SECRET` is also needed). To change the password, edit it there and redeploy.
+- **Customers:** `/track`, or the link `/track/<order ID>` from the order page. It never shows names, addresses or payment details.
+- Orders and shipping details are stored in Razorpay, in the order's notes. There is no database. Test keys show test orders and live keys show live orders.
+- Refunds are made in the Razorpay dashboard. Fully refunded orders move to the Refunded tab.
+- `npm test` checks the order rules.
+
 ## Email alerts (recommended)
 
 Contact enquiries and paid-order alerts are emailed to you through [Resend](https://resend.com) (free tier is plenty).

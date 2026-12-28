@@ -3,7 +3,7 @@ import { SITE } from "@/lib/products";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/checkout", "/cart", "/order-success"] }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/checkout", "/cart", "/order-success", "/admin", "/track/"] }],
     sitemap: `${SITE.url}/sitemap.xml`,
   };
 }

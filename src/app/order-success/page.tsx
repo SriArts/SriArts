@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { cleanOrderId } from "@/lib/orders";
 
 export const metadata: Metadata = {
   title: "Thank you",
@@ -11,7 +12,7 @@ export default async function OrderSuccess({
 }: {
   searchParams: Promise<{ order?: string }>;
 }) {
-  const { order } = await searchParams;
+  const order = cleanOrderId((await searchParams).order);
   return (
     <div className="container">
       <div className="center-card">
@@ -23,8 +24,9 @@ export default async function OrderSuccess({
           Your order is confirmed. Every piece is handcrafted, so we will email you soon with the
           delivery timeline. Shipping across India is on us.
         </p>
-        {order ? <p className="note">Order reference: {order}</p> : null}
+        {order ? <p className="note">Order reference: {order}. Save the tracking page to check on your order.</p> : null}
         <div className="hero-cta">
+          {order ? <Link href={`/track/${order}`} className="btn btn-red">Track your order →</Link> : null}
           <Link href="/gallery" className="btn btn-primary">Keep exploring →</Link>
           <Link href="/contact" className="btn btn-ghost">Contact SriArts</Link>
         </div>

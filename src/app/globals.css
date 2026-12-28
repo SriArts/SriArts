@@ -460,3 +460,21 @@ em.accent { font-family: var(--font-serif); font-style: italic; font-weight: 400
 .abroad h2 { font-size: 28px; line-height: 1.08; }
 .abroad p { margin: 12px 0 22px; }
 .abroad-stay { margin-top: 12px; min-height: 44px; padding: 8px 12px; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+/* ---------- Order tracking ---------- */
+.track { max-width: 640px; margin: 70px auto 110px; }
+.track h1 { font-size: clamp(40px, 7vw, 72px); margin-bottom: 22px; }
+.track-id { margin: 0 0 24px; overflow-wrap: anywhere; }
+.track-steps { list-style: none; margin: 0; padding: 0; }
+.track-steps li { position: relative; padding: 0 0 26px 38px; color: var(--muted); }
+.track-steps li::before { content: ""; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border: 2px solid var(--maroon); border-radius: 50%; background: #fff; z-index: 1; }
+.track-steps li:not(:last-child)::after { content: ""; position: absolute; left: 9px; top: 14px; bottom: -6px; width: 2px; background: var(--maroon); }
+.track-steps li[data-done="true"] { color: var(--ink); }
+.track-steps li[data-done="true"]::before { background: var(--red); }
+.track-steps b { font-family: var(--font-head); font-size: 20px; margin-right: 10px; }
+.track-steps p { font-size: 15px; }
+.track-info { margin: 0 0 20px; border-top: 2px solid var(--maroon); padding-top: 18px; }
+.track-info div { padding: 5px 0; }
+.track-info dt { font-size: 14px; color: var(--muted); }
+.track-info dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

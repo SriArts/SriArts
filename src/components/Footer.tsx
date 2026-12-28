@@ -15,6 +15,7 @@ export default function Footer() {
             <Link href="/collections">Collections</Link>
             <Link href="/heritage">Heritage</Link>
             <Link href="/cart">Cart</Link>
+            <Link href="/track">Track your order</Link>
           </div>
           <div>
             <h4>Policies</h4>

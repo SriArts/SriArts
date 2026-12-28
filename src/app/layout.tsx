@@ -6,6 +6,7 @@ import { SITE } from "@/lib/products";
 import Header from "@/components/Header";
 import { AbroadDialog } from "@/components/Region";
 import Footer from "@/components/Footer";
+import StoreOnly from "@/components/StoreOnly";
 import RevealObserver from "@/components/RevealObserver";
 
 const head = Bricolage_Grotesque({
@@ -68,10 +69,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">Skip to content</a>
         <CartProvider>
           <RevealObserver />
-          <Header />
+          <StoreOnly><Header /></StoreOnly>
           <main id="main">{children}</main>
-          <Footer />
-          <AbroadDialog />
+          <StoreOnly>
+            <Footer />
+            <AbroadDialog />
+          </StoreOnly>
         </CartProvider>
       </body>
     </html>
