@@ -9,7 +9,7 @@ import { readStored, saveStored } from "@/lib/shop-server";
 // after forgetting it.
 const COOKIE = "sriarts-admin";
 const DAYS = 7;
-export const MIN_PASSWORD = 12;
+export const MIN_PASSWORD = 10;
 
 const same = (a: string, b: string) =>
   timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());
