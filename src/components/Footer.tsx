@@ -1,0 +1,43 @@
+import Link from "next/link";
+import { SITE } from "@/lib/products";
+
+export default function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="foot-grid">
+          <p className="foot-note">
+            Handmade heritage art from India. Every piece is crafted to order, with love, always.
+          </p>
+          <div>
+            <h4>Explore</h4>
+            <Link href="/gallery">Gallery</Link>
+            <Link href="/collections">Collections</Link>
+            <Link href="/heritage">Heritage</Link>
+            <Link href="/cart">Cart</Link>
+          </div>
+          <div>
+            <h4>Policies</h4>
+            <Link href="/shipping-policy">Shipping</Link>
+            <Link href="/refund-policy">Refunds &amp; cancellations</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/privacy">Privacy</Link>
+          </div>
+          <div>
+            <h4>Say hello</h4>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">
+              Instagram @{SITE.instagramHandle}
+            </a>
+            <Link href="/contact?subject=Custom%20Order#custom">Custom orders</Link>
+          </div>
+        </div>
+        <div className="fine">
+          <span>© {new Date().getFullYear()} SriArts. All artworks are handmade and may vary slightly.</span>
+          <span>Free shipping across India · Payments by Razorpay</span>
+        </div>
+        <div className="foot-word" aria-hidden="true">SriArts</div>
+      </div>
+    </footer>
+  );
+}

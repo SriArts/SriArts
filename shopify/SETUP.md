@@ -28,7 +28,7 @@ The key must match exactly. In Specs, write one detail per line, like `Medium: M
 **5. Import the artworks.** Go to **Products > Import** and choose `import/products.csv`. You should get 12 products: 11 active and 1 draft.
    - Open Peacock Royalty and check its 4 options and prices.
    - Leave **Mystery Mini Canvas Collection** as a draft. It is hidden on purpose for copyright reasons.
-   - If photos are missing, open the product and drag them in from the `images/products` folder. The import copies photos from your public GitHub project, so do not make that project private until the import is done.
+   - If photos are missing, open the product and drag them in from the `public/images/products` folder. The import copies photos from your public GitHub project, so do not make that project private until the import is done.
 
 **6. Make three collections.** Go to **Products > Collections > Add collection**. For each one, add the condition **Type is equal to** the same name. Paste the descriptions from `content/READ-ME-FIRST.md`.
    - Sacred Forms

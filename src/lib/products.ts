@@ -1,0 +1,298 @@
+// Single source of truth for the SriArts catalogue.
+// Prices are the ORIGINAL (non-sale) prices from the old site, in whole rupees.
+// The checkout API recomputes every total from this file, so a customer can never
+// change a price from the browser.
+
+export const SITE = {
+  name: "SriArts",
+  tagline: "Handmade Heritage",
+  email: "sriarts.2014@gmail.com",
+  instagramHandle: "sriarts_2120",
+  instagramUrl: "https://www.instagram.com/sriarts_2120/",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sri-arts.vercel.app",
+};
+
+// Turn a seasonal sale on or off here. When active, every price drops by `percent`
+// everywhere (cards, product pages, cart and the Razorpay order amount).
+export const SALE = {
+  active: false,
+  percent: 25,
+  title: "SriArts Celebration",
+};
+
+export type CategoryId =
+  | "sacred-forms"
+  | "crafted-spaces"
+  | "heritage-expressions"
+  | "contemporary-canvas-art";
+
+export interface Category {
+  id: CategoryId;
+  name: string;
+  blurb: string;
+  cover: string; // slug of the product whose image represents the collection
+}
+
+const ALL_CATEGORIES: Category[] = [
+  {
+    id: "sacred-forms",
+    name: "Sacred Forms",
+    blurb: "Devotional works of Ram, Krishna, Durga, Hanuman and Ganesha.",
+    cover: "durga-mural",
+  },
+  {
+    id: "crafted-spaces",
+    name: "Crafted Spaces",
+    blurb: "Mirrors and clocks that give a home its own character.",
+    cover: "sunflare-mirror",
+  },
+  {
+    id: "heritage-expressions",
+    name: "Heritage Expressions",
+    blurb: "Murals and hangings rooted in folk and palace traditions.",
+    cover: "peacock-royalty",
+  },
+  {
+    id: "contemporary-canvas-art",
+    name: "Contemporary Canvas Art",
+    blurb: "Playful small-canvas collections with a modern spirit.",
+    cover: "mystery-mini-canvas-collection",
+  },
+];
+
+export interface Product {
+  slug: string;
+  name: string;
+  category: CategoryId;
+  description: string;
+  price: number; // original price, INR
+  image: string;
+  /** Extra photos (detail, in-room, side angle). Shown as thumbnails on the product page. */
+  images?: string[];
+  madeToOrder: boolean;
+  /** Ways to buy this piece. The first one uses the product's own slug and price. */
+  options?: { id: string; label: string; price: number }[];
+  /** Set on generated option items: the slug of the product page they belong to. */
+  parent?: string;
+  /** Extra rows for the Specifications section, e.g. [["Size", "26 x 22.5 inch"], ["Material", "..."]]. */
+  specs?: [label: string, value: string][];
+  /** Care instructions shown on the product page. */
+  care?: string[];
+  /** Set when the supplied photo is too small to look sharp at full size. */
+  lowRes?: boolean;
+}
+
+const img = (slug: string) => `/images/products/${slug}.webp`;
+
+const CATALOGUE: Product[] = [
+  {
+    slug: "ram-lalla",
+    name: "Ram Lalla",
+    category: "sacred-forms",
+    description:
+      "A handcrafted devotional sculpture inspired by the sacred heritage of Ayodhya.",
+    price: 10990,
+    image: img("ram-lalla-main"),
+    images: [img("ram-lalla-2")],
+    madeToOrder: true,
+    lowRes: true,
+    specs: [["Art form", "Devotional sculpture"], ["Deity height", "8 inches"], ["Backdrop height", "13 inches"], ["Medium", "Premium air-dry clay"], ["Finish", "Antique gold and hand detailing"], ["Style", "Traditional Indian devotional art"]],
+    care: ["Keep in a dry indoor space.", "Avoid direct sunlight.", "Dust gently with a soft dry brush.", "Do not use water or chemicals."],
+  },
+  {
+    slug: "durga-mural",
+    name: "Durga Mural",
+    category: "sacred-forms",
+    description:
+      "A powerful textured mural celebrating divine feminine strength and protection.",
+    price: 21000,
+    image: img("durga-mural"),
+    images: [img("durga-mural-2"), img("durga-mural-3")],
+    madeToOrder: true,
+    specs: [["Theme", "Divine feminine energy"], ["Art form", "Textured relief mural"], ["Medium", "Mixed media relief work"], ["Finish", "Metallic hand detailing"], ["Dimensions","22.5 × 26 inches (width × height)"], ["Best placed in", "Sacred spaces and interiors"]],
+    care: ["Keep indoors away from moisture.", "Avoid prolonged sunlight exposure.", "Clean gently with a soft dry cloth."],
+  },
+  {
+    slug: "krishna-folk-radiance",
+    name: "Krishna Folk Radiance",
+    category: "sacred-forms",
+    description:
+      "A devotee gazes in tearful surrender at a luminous Krishna idol, embodying pure Bhakti.",
+    price: 18000,
+    image: img("krishna-folk-radiance"),
+    madeToOrder: true,
+    specs: [["Art form", "Folk and devotional fusion art"], ["Medium", "Hand-painted relief work"], ["Finish", "Layered acrylic detailing"], ["Dimensions","20 × 32 inches (width × height)"]],
+    care: ["Keep away from direct sunlight.", "Avoid moisture exposure.", "Clean gently with a dry soft cloth."],
+  },
+  {
+    slug: "tribal-heritage-clock",
+    name: "Tribal Heritage Clock",
+    category: "crafted-spaces",
+    description:
+      "A fusion of functionality and handcrafted tribal artistry, this decorative wall clock captures earthy Indian aesthetics through texture, symmetry, and heritage-inspired design.",
+    price: 9550,
+    image: img("tribal-heritage-clock"),
+    madeToOrder: true,
+    specs: [["Dimensions","16 × 21 inches"], ["Art form", "Decorative wall clock"], ["Style", "Tribal and rustic Indian art"], ["Finish", "Handcrafted textured detailing"], ["Mechanism", "Silent quartz movement"], ["Best placed in", "Living rooms, studios, hallways"]],
+    care: ["Wipe gently with a soft dry cloth.", "Keep away from moisture and water.", "Use good-quality batteries for best performance."],
+  },
+  {
+    slug: "matsya-hanging",
+    name: "Matsya Hanging",
+    category: "heritage-expressions",
+    description:
+      "A heritage-inspired hanging artwork reflecting Indian motifs, movement, abundance, and festive memory.",
+    price: 6550,
+    image: img("matsya-hanging"),
+    madeToOrder: true,
+    specs: [["Dimensions","9.5 × 30 inches (width × height)"], ["Art form", "Heritage decorative hanging"], ["Medium", "Mixed traditional craft materials"], ["Style", "Indian folk inspired art"]],
+    care: ["Keep indoors in a dry environment.", "Avoid prolonged moisture exposure.", "Dust gently with a soft dry cloth or brush."],
+  },
+  {
+    slug: "tribal-heritage-mirror",
+    name: "Tribal Heritage Mirror",
+    category: "crafted-spaces",
+    description:
+      "A rustic handcrafted mirror inspired by tribal Indian aesthetics, combining earthy textures, traditional patterns, and raw artistic expression.",
+    price: 9999,
+    image: img("tribal-heritage-mirror"),
+    madeToOrder: true,
+    specs: [["Art form", "Tribal decorative mirror"], ["Material", "Wood with handcrafted embellishments"], ["Finish", "Earth-tone rustic texture"], ["Mount", "Wall hanging"], ["Dimensions", "21 × 21 inches"]],
+    care: ["Clean the glass with a dry microfibre cloth.", "Avoid water contact with the wooden frame.", "Keep away from high-humidity areas."],
+  },
+  {
+    slug: "peacock-royalty",
+    name: "Peacock Royalty",
+    category: "heritage-expressions",
+    description:
+      "A luxurious handcrafted mural inspired by royal Indian palace aesthetics.",
+    price: 22000,
+    options: [
+      { id: "framed", label: "Framed, complete piece", price: 22000 },
+      { id: "left", label: "Left panel only", price: 6500 },
+      { id: "middle", label: "Middle panel only", price: 11000 },
+      { id: "right", label: "Right panel only", price: 6500 },
+    ],
+    image: img("peacock-royalty"),
+    images: [img("peacock-royalty-2")],
+    madeToOrder: true,
+    specs: [["Art form", "Wall mural panel"], ["Medium", "Mixed media relief art"], ["Finish", "Gold foil and lacquer detailing"], ["Texture work", "Hand-layered dimensional carving"], ["Dimensions", "4 × 2 feet"]],
+    care: ["Keep away from moisture and direct water contact.", "Dust gently with a dry cloth or soft brush.", "Avoid wall impact or heavy vibration near the artwork."],
+  },
+  {
+    slug: "sunflare-mirror",
+    name: "Sunflare Mirror",
+    category: "crafted-spaces",
+    description:
+      "A radiant mirror inspired by sunlight, Indian folk artistry, and mandala symmetry.",
+    price: 7500,
+    image: img("sunflare-mirror"),
+    madeToOrder: true,
+    specs: [["Art form", "Decorative wall mirror"], ["Diameter", "18 inches"], ["Medium", "Hand-painted MDF with mosaic detailing"], ["Finish", "Gloss coated"]],
+    care: ["Keep indoors away from moisture and direct sunlight.", "Clean gently with a soft microfibre cloth.", "Avoid harsh chemicals or abrasives."],
+  },
+  {
+    slug: "dream-mosaic-mirror",
+    name: "Dream Mosaic Mirror",
+    category: "crafted-spaces",
+    description:
+      "A handcrafted decorative mirror adding colour, reflection, and artistic character to interior spaces.",
+    price: 5590,
+    image: img("dream-mosaic-mirror"),
+    madeToOrder: true,
+    specs: [["Dimensions","13.5 × 13.5 inches, 10 mm deep"], ["Art form", "Decorative mosaic mirror"], ["Medium", "Handcrafted decorative materials"], ["Style", "Contemporary Indian decorative art"]],
+    care: ["Keep indoors in a dry environment.", "Avoid prolonged moisture exposure.", "Clean gently with a soft dry cloth."],
+  },
+  {
+    slug: "baal-roop-hanuman-ji",
+    name: "Baal Roop Hanuman Ji",
+    category: "sacred-forms",
+    description:
+      "A devotional portrayal of young Hanuman Ji, celebrating divine innocence, courage, devotion, and the timeless spirit of Indian heritage.",
+    price: 9950,
+    image: img("baal-roop-hanuman-ji"),
+    madeToOrder: true,
+    specs: [["Dimensions","16 × 25 inches (width × height)"], ["Materials", "Acrylic, clay, glass, wood"], ["Art form", "Devotional painting"], ["Subject", "Baal Roop Hanuman Ji"], ["Style", "Indian spiritual art"]],
+    care: ["Display indoors, away from direct sunlight.", "Keep away from moisture and excessive humidity.", "Avoid touching the painted surface.", "Dust the frame gently with a soft dry cloth."],
+  },
+  {
+    slug: "lord-ganesha",
+    name: "Lord Ganesha",
+    category: "sacred-forms",
+    description:
+      "A handcrafted devotional artwork celebrating Lord Ganesha, the symbol of wisdom, auspicious beginnings, and the removal of obstacles.",
+    price: 8500,
+    image: img("lord-ganesha"),
+    madeToOrder: true,
+    specs: [["Dimensions","15 × 24 inches (width × height), 0.2 inch deep"], ["Materials", "Acrylic, clay, mirror, wood"], ["Art form", "Devotional artwork"], ["Subject", "Lord Ganesha"], ["Style", "Indian spiritual art"]],
+    care: ["Display indoors, away from direct sunlight.", "Keep away from moisture and excessive humidity.", "Clean gently with a soft dry cloth.", "Avoid harsh chemicals and abrasive materials."],
+  },
+  {
+    slug: "mystery-mini-canvas-collection",
+    name: "Mystery Mini Canvas Collection",
+    category: "contemporary-canvas-art",
+    description:
+      "A playful set of six hand-painted mini canvases in a bold cartoon style, full of mystery, curiosity and colour. Display them together or on their own.",
+    price: 3500,
+    image: img("mystery-mini-canvas-collection"),
+    images: [img("mystery-mini-canvas-2"), img("mystery-mini-canvas-3"), img("mystery-mini-canvas-4"), img("mystery-mini-canvas-5"), img("mystery-mini-canvas-6"), img("mystery-mini-canvas-7"), img("mystery-mini-canvas-8")],
+    madeToOrder: false,
+    specs: [["Art form", "Mini canvas collection"], ["Number of canvases", "6"], ["Display", "Arrange together or separately"]],
+    care: ["Display indoors.", "Avoid direct sunlight and moisture.", "Handle canvases carefully by the edges.", "Dust gently with a soft dry cloth."],
+  },
+];
+
+// Hidden from the shop (name and characters belong to Disney). Remove the slug to show it again.
+const HIDDEN = new Set(["mystery-mini-canvas-collection"]);
+
+// Everywhere on the site (carousel, index, gallery) lists products from cheapest to most expensive.
+export const PRODUCTS: Product[] = CATALOGUE.filter((p) => !HIDDEN.has(p.slug)).sort((a, b) => a.price - b.price);
+
+// Collections with nothing to show are hidden too.
+export const CATEGORIES: Category[] = ALL_CATEGORIES.filter((c) => PRODUCTS.some((p) => p.category === c.id));
+
+// Photo used in the Heritage section (a work in progress in the studio).
+export const STAGED_NOTE =
+  "Studio-style scenes are digitally staged. Every artwork is handmade and may vary slightly in colour and detail.";
+
+export const STUDIO_IMAGE = img("studio-hanuman-in-progress");
+
+// Extra options as buyable items, so the cart and the server can price them. Not listed in the shop.
+const OPTION_ITEMS: Product[] = PRODUCTS.flatMap((p) =>
+  (p.options ?? []).slice(1).map((o) => ({
+    ...p,
+    slug: `${p.slug}--${o.id}`,
+    name: `${p.name} (${o.label})`,
+    price: o.price,
+    options: undefined,
+    parent: p.slug,
+  })),
+);
+
+export function getProduct(slug: string): Product | undefined {
+  return PRODUCTS.find((p) => p.slug === slug) ?? OPTION_ITEMS.find((p) => p.slug === slug);
+}
+
+export function getCategory(id: CategoryId): Category {
+  return CATEGORIES.find((c) => c.id === id) as Category;
+}
+
+/** Price after the (optional) seasonal sale. Always a whole rupee amount. */
+export function currentPrice(p: Pick<Product, "price">): number {
+  return SALE.active ? Math.round((p.price * (100 - SALE.percent)) / 100) : p.price;
+}
+
+/** Adds centimetres to a size written in inches or feet, e.g. "18 inches" -> "18 inches (45.7 cm)". */
+export function withCm(value: string): string {
+  const m = value.match(/^([\d.]+)(?: × ([\d.]+))? (inches|feet)(.*)$/);
+  if (!m) return value;
+  const [, a, b, unit, rest] = m;
+  const sizes = [a, b].filter(Boolean).map((n) => Number(n) * (unit === "feet" ? 12 : 1));
+  const inches = `${sizes.join(" × ")} inches`;
+  const cm = `${sizes.map((n) => Math.round(n * 25.4) / 10).join(" × ")} cm`;
+  return `${inches} (${cm})${rest}`;
+}
+
+export function inr(amount: number): string {
+  return "₹" + amount.toLocaleString("en-IN");
+}
