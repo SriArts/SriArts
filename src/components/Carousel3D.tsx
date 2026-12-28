@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { currentPrice, inr, type Product } from "@/lib/products";
+import { inr, type Product } from "@/lib/products";
+import { useShop } from "@/lib/shop-context";
 
 const AUTOPLAY_MS = 3400;
 
@@ -11,6 +12,7 @@ const AUTOPLAY_MS = 3400;
 // cylinder; the active one faces the visitor and the rest curve away on either side.
 // Works with mouse, touch swipe, arrow keys and the on-screen buttons.
 export default function Carousel3D({ items }: { items: Product[] }) {
+  const { currentPrice } = useShop();
   const n = items.length;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -130,7 +132,7 @@ export default function Carousel3D({ items }: { items: Product[] }) {
                 <span className="shade" />
                 <span className="cap">
                   <b>{p.name}</b>
-                  {inr(currentPrice(p))}
+                  {p.soldOut ? "Sold out" : inr(currentPrice(p))}
                 </span>
               </Link>
             );
@@ -142,7 +144,7 @@ export default function Carousel3D({ items }: { items: Product[] }) {
         <button type="button" onClick={() => go(-1)} aria-label="Previous artwork">←</button>
         <div className="c3d-now" aria-live="polite">
           <b key={current.slug}>{current.name}</b>
-          <span>{inr(currentPrice(current))} · Free shipping across India</span>
+          <span>{current.soldOut ? "Sold out" : `${inr(currentPrice(current))} · Free shipping across India`}</span>
         </div>
         <button type="button" onClick={() => go(1)} aria-label="Next artwork">→</button>
       </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { POLICY } from "@/lib/policies";
+import { getShop } from "@/lib/shop-server";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
   robots: POLICY.approved ? undefined : { index: false },
 };
 
-export default function Privacy() {
+export default async function Privacy() {
+  const { email } = await getShop();
   return (
     <LegalPage title="Privacy policy">
       <p>This page explains what personal information {POLICY.businessName} collects and how we use it.</p>
@@ -49,7 +51,7 @@ export default function Privacy() {
       <h2>Your choices</h2>
       <p>
         You can ask to see, correct or delete the personal information we hold about you by emailing{" "}
-        <a href={`mailto:${POLICY.email}`}>{POLICY.email}</a>. We will help unless we must keep a record by law.
+        <a href={`mailto:${email}`}>{email}</a>. We will help unless we must keep a record by law.
       </p>
     </LegalPage>
   );

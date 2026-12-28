@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { CATEGORIES, PRODUCTS, getProduct } from "@/lib/products";
+import { getShop } from "@/lib/shop-server";
 
 const COLOURS: { bg: string; fg: string }[] = [
   { bg: "var(--red)", fg: "#fff" },
@@ -10,11 +10,12 @@ const COLOURS: { bg: string; fg: string }[] = [
   { bg: "var(--maroon)", fg: "#fff" },
 ];
 
-export default function CollectionBands() {
+export default async function CollectionBands() {
+  const { CATEGORIES, PRODUCTS, getProduct } = await getShop();
   return (
     <div className="cbs">
       {CATEGORIES.map((c, i) => {
-        const cover = getProduct(c.cover);
+        const cover = getProduct(c.cover) ?? PRODUCTS.find((p) => p.category === c.id);
         const n = PRODUCTS.filter((p) => p.category === c.id).length;
         const col = COLOURS[i % COLOURS.length];
         return (

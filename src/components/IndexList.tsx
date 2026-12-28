@@ -3,10 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { currentPrice, getCategory, inr, type Product } from "@/lib/products";
+import { inr, type Product } from "@/lib/products";
+import { useShop } from "@/lib/shop-context";
 
 // An "index" of artworks: hover (or focus) a row to preview the piece.
 export default function IndexList({ items }: { items: Product[] }) {
+  const { currentPrice, getCategory } = useShop();
   const [active, setActive] = useState(0);
   const cur = items[active];
 
@@ -25,7 +27,7 @@ export default function IndexList({ items }: { items: Product[] }) {
               <span className="n">{String(i + 1).padStart(2, "0")}</span>
               <span className="t">{p.name}</span>
               <span className="c">{getCategory(p.category).name}</span>
-              <span className="p">{inr(currentPrice(p))}</span>
+              <span className="p">{p.soldOut ? "Sold out" : inr(currentPrice(p))}</span>
               <span className="a" aria-hidden="true">↗</span>
             </Link>
           </li>

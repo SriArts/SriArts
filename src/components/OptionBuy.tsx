@@ -2,13 +2,15 @@
 
 import { useState } from "react";
 import BuyButtons from "@/components/BuyButtons";
-import { currentPrice, inr, type Product } from "@/lib/products";
+import { inr, type Product } from "@/lib/products";
+import { optionSlug } from "@/lib/shop";
+import { useShop } from "@/lib/shop-context";
 
 export default function OptionBuy({ product }: { product: Product }) {
+  const { currentPrice } = useShop();
   const options = product.options ?? [];
   const [picked, setPicked] = useState(0);
-  const option = options[picked];
-  const slug = picked === 0 ? product.slug : `${product.slug}--${option.id}`;
+  const slug = optionSlug(product, picked);
 
   return (
     <>

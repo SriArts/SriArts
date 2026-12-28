@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { useCart } from "@/lib/cart";
 import { inr } from "@/lib/products";
+import { useShop } from "@/lib/shop-context";
 
 interface RazorpayInstance {
   open: () => void;
@@ -26,7 +27,8 @@ const STATES = [
 ];
 
 export default function CheckoutPage() {
-  const { detailed, subtotal, lines, clear, ready } = useCart();
+  const { detailed, subtotal, clear, ready } = useCart();
+  const { email } = useShop();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -46,7 +48,11 @@ export default function CheckoutPage() {
       const res = await fetch("/api/razorpay/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: lines, customer }),
+        body: JSON.stringify({
+          items: detailed.map(({ product, qty }) => ({ slug: product.slug, qty })),
+          total: subtotal,
+          customer,
+        }),
       });
       const order = (await res.json()) as {
         orderId?: string; amount?: number; currency?: string; keyId?: string; error?: string;
@@ -78,7 +84,7 @@ export default function CheckoutPage() {
             setBusy(false);
             setError(
               (err instanceof Error ? err.message : "Verification failed.") +
-                " If money was deducted, please email sriarts.2014@gmail.com with your payment ID: " +
+                ` If money was deducted, please email ${email} with your payment ID: ` +
                 (response.razorpay_payment_id ?? ""),
             );
           }

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
-import { SITE } from "@/lib/products";
+import { useShop } from "@/lib/shop-context";
 import { RegionMenu } from "@/components/Region";
 
 const LINKS = [
@@ -18,6 +18,7 @@ const LINKS = [
 export default function Header() {
   const pathname = usePathname();
   const { count, ready } = useCart();
+  const { email } = useShop();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -64,7 +65,7 @@ export default function Header() {
             </Link>
           ))}
           <Link href="/cart">Cart</Link>
-          <small>{SITE.email}</small>
+          <small>{email}</small>
         </div>
       ) : null}
     </header>

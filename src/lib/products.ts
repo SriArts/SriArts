@@ -1,25 +1,20 @@
 // Single source of truth for the SriArts catalogue.
-// Prices are the ORIGINAL (non-sale) prices from the old site, in whole rupees.
+// Prices are the ORIGINAL (non-sale) prices from the old site, in whole rupees. The owner can change
+// prices, sales and status in /admin/settings, which wins over this file (see shop.ts).
 // The checkout API recomputes every total from this file, so a customer can never
 // change a price from the browser.
 
 export const SITE = {
   name: "SriArts",
   tagline: "Handmade Heritage",
-  email: "sriarts.2014@gmail.com",
-  instagramHandle: "sriarts_2120",
-  instagramUrl: "https://www.instagram.com/sriarts_2120/",
   globalShopUrl: "https://www.etsy.com/shop/SriArtsByShweta", // visitors outside India are sent here
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://sriartsbyshweta.vercel.app").replace(/\/+$/, ""),
 };
 
-// Turn a seasonal sale on or off here. When active, every price drops by `percent`
-// everywhere (cards, product pages, cart and the Razorpay order amount).
-export const SALE = {
-  active: false,
-  percent: 25,
-  title: "SriArts Celebration",
-};
+// Used until the owner changes them in /admin/settings.
+export const DEFAULT_CONTACT = { email: "sriarts.2014@gmail.com", instagram: "sriarts_2120" };
+
+export const SALE_TITLE = "SriArts Celebration";
 
 export type CategoryId =
   | "sacred-forms"
@@ -45,7 +40,7 @@ export interface Category {
   cover: string; // slug of the product whose image represents the collection
 }
 
-const ALL_CATEGORIES: Category[] = [
+export const ALL_CATEGORIES: Category[] = [
   {
     id: "sacred-forms",
     name: "Sacred Forms",
@@ -117,6 +112,8 @@ export interface Product {
   /** Extra photos (detail, in-room, side angle). Shown as thumbnails on the product page. */
   images?: string[];
   madeToOrder: boolean;
+  /** Set from the owner's settings. */
+  soldOut?: boolean;
   /** Ways to buy this piece. The first one uses the product's own slug and price. */
   options?: { id: string; label: string; price: number }[];
   /** Set on generated option items: the slug of the product page they belong to. */
@@ -131,7 +128,7 @@ export interface Product {
 
 const img = (slug: string) => `/images/products/${slug}.webp`;
 
-const CATALOGUE: Product[] = [
+const ALL_PRODUCTS: Product[] = [
   {
     slug: "ram-lalla",
     name: "Ram Lalla",
@@ -392,42 +389,13 @@ const CATALOGUE: Product[] = [
 // Hidden from the shop (name and characters belong to Disney). Remove the slug to show it again.
 const HIDDEN = new Set(["mystery-mini-canvas-collection"]);
 
-// Everywhere on the site (carousel, index, gallery) lists products from cheapest to most expensive.
-export const PRODUCTS: Product[] = CATALOGUE.filter((p) => !HIDDEN.has(p.slug)).sort((a, b) => a.price - b.price);
-
-// Collections with nothing to show are hidden too.
-export const CATEGORIES: Category[] = ALL_CATEGORIES.filter((c) => PRODUCTS.some((p) => p.category === c.id));
+export const CATALOGUE: Product[] = ALL_PRODUCTS.filter((p) => !HIDDEN.has(p.slug));
 
 // Photo used in the Heritage section (a work in progress in the studio).
 export const STAGED_NOTE =
   "Studio-style scenes are digitally staged. Every artwork is handmade and may vary slightly in colour and detail.";
 
 export const STUDIO_IMAGE = img("studio-hanuman-in-progress");
-
-// Extra options as buyable items, so the cart and the server can price them. Not listed in the shop.
-const OPTION_ITEMS: Product[] = PRODUCTS.flatMap((p) =>
-  (p.options ?? []).slice(1).map((o) => ({
-    ...p,
-    slug: `${p.slug}--${o.id}`,
-    name: `${p.name} (${o.label})`,
-    price: o.price,
-    options: undefined,
-    parent: p.slug,
-  })),
-);
-
-export function getProduct(slug: string): Product | undefined {
-  return PRODUCTS.find((p) => p.slug === slug) ?? OPTION_ITEMS.find((p) => p.slug === slug);
-}
-
-export function getCategory(id: CategoryId): Category {
-  return CATEGORIES.find((c) => c.id === id) as Category;
-}
-
-/** Price after the (optional) seasonal sale. Always a whole rupee amount. */
-export function currentPrice(p: Pick<Product, "price">): number {
-  return SALE.active ? Math.round((p.price * (100 - SALE.percent)) / 100) : p.price;
-}
 
 /** Adds centimetres to a size written in inches or feet, e.g. "18 inches" -> "18 inches (45.7 cm)". */
 export function withCm(value: string): string {

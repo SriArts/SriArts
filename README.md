@@ -33,12 +33,13 @@ npm run check:data           # verifies every product has an image and a price
 
 Everything lives in `src/lib/products.ts`.
 
-- **Prices** are the original (non-sale) prices in whole rupees.
+- **Day-to-day changes** (prices, sale, sold out, hidden, contact details, alert email, password) are made in `/admin/settings`. They are saved in a private Vercel Blob file and win over the code.
+- **Prices** in the code are the original (non-sale) prices in whole rupees.
 - **Google titles, descriptions and photo text:** see `docs/SEO.md`.
 - **Add a product:** copy an existing entry, give it a new `slug`, and drop its photo into `public/images/products/<slug>.webp` (about 1400px on the long side).
-- **Run a sale:** set `SALE.active = true` and `SALE.percent`. Every card, product page, cart total and the Razorpay amount update together.
+- **Run a sale:** use `/admin/settings`. Every card, product page, cart total and the Razorpay amount update together.
 
-Prices are always recalculated on the server from this file, so nobody can change a price from the browser.
+Prices are always recalculated on the server from this file and the saved settings, so nobody can change a price from the browser.
 
 ## Razorpay setup (about 15 minutes)
 
@@ -64,7 +65,7 @@ Never commit keys. `.env*` files are git-ignored.
 
 ## Orders and tracking
 
-- **Admin:** `/admin`. Log in with `ADMIN_ID` and `ADMIN_PASSWORD` (Vercel → Settings → Environment Variables; `ADMIN_SESSION_SECRET` is also needed). To change the password, edit it there and redeploy.
+- **Admin:** `/admin`. Log in with `ADMIN_ID` and `ADMIN_PASSWORD` (Vercel → Settings → Environment Variables; `ADMIN_SESSION_SECRET` is also needed). To change the password, use Settings in the panel. If it is forgotten, set a new `ADMIN_PASSWORD` in Vercel and redeploy; that replaces the one from the panel.
 - **Customers:** `/track`, or the link `/track/<order ID>` from the order page. It never shows names, addresses or payment details.
 - Orders and shipping details are stored in Razorpay, in the order's notes. There is no database. Test keys show test orders and live keys show live orders.
 - Refunds are made in the Razorpay dashboard. Fully refunded orders move to the Refunded tab.

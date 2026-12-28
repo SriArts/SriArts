@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getShop } from "@/lib/shop-server";
 import { escapeHtml, sendMail } from "@/lib/mail";
 
 export const runtime = "nodejs";
@@ -43,7 +44,7 @@ export async function POST(req: Request) {
 
   if (!sent) {
     return NextResponse.json(
-      { error: "Our inbox is not connected yet. Please email sriarts.2014@gmail.com directly." },
+      { error: `Our inbox is not connected yet. Please email ${(await getShop()).email} directly.` },
       { status: 503 },
     );
   }

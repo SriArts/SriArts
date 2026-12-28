@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getFreshShop } from "@/lib/shop-server";
 import { parseCustomer, parseItems } from "@/lib/validate";
 
 export const runtime = "nodejs";
@@ -22,15 +23,33 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
-  const { items: rawItems, customer: rawCustomer } = (body ?? {}) as Record<string, unknown>;
+  const { items: rawItems, customer: rawCustomer, total: shownTotal } = (body ?? {}) as Record<string, unknown>;
 
   const customer = parseCustomer(rawCustomer);
   if (typeof customer === "string") {
     return NextResponse.json({ error: customer }, { status: 400 });
   }
-  const parsed = parseItems(rawItems);
+  let shop: Awaited<ReturnType<typeof getFreshShop>>;
+  try {
+    shop = await getFreshShop();
+  } catch (err) {
+    console.error("Could not read the shop settings", err);
+    return NextResponse.json(
+      { error: "Could not start the payment. Please try again in a moment." },
+      { status: 503 },
+    );
+  }
+  const parsed = parseItems(rawItems, shop);
   if (typeof parsed === "string") {
     return NextResponse.json({ error: parsed }, { status: 400 });
+  }
+
+  // The price may have changed since the customer opened the page.
+  if (shownTotal !== undefined && shownTotal !== parsed.total) {
+    return NextResponse.json(
+      { error: "A price has changed. Please reload the page to see the new total." },
+      { status: 409 },
+    );
   }
 
   const amountPaise = parsed.total * 100;

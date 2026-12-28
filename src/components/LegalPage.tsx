@@ -1,6 +1,8 @@
 import { POLICY } from "@/lib/policies";
+import { getShop } from "@/lib/shop-server";
 
-export default function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {
+export default async function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {
+  const { email } = await getShop();
   return (
     <div className="container">
       <header className="page-head">
@@ -16,7 +18,7 @@ export default function LegalPage({ title, children }: { title: string; children
         ) : null}
         {children}
         <p>
-          Questions? Email <a href={`mailto:${POLICY.email}`}>{POLICY.email}</a>.
+          Questions? Email <a href={`mailto:${email}`}>{email}</a>.
         </p>
       </div>
     </div>

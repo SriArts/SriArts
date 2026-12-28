@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { CATEGORIES, SITE } from "@/lib/products";
+import { getShop } from "@/lib/shop-server";
 
-export default function Footer() {
+export default async function Footer() {
+  const { CATEGORIES, email, instagram } = await getShop();
   return (
     <footer className="footer">
       <div className="container">
@@ -29,9 +30,9 @@ export default function Footer() {
           </div>
           <div>
             <h4>Say hello</h4>
-            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">
-              Instagram @{SITE.instagramHandle}
+            <a href={`mailto:${email}`}>{email}</a>
+            <a href={instagram.url} target="_blank" rel="noopener noreferrer">
+              Instagram @{instagram.handle}
             </a>
             <Link href="/contact?subject=Custom%20Order#custom">Custom orders</Link>
           </div>

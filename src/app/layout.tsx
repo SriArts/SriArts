@@ -3,6 +3,8 @@ import { Bricolage_Grotesque, Instrument_Sans, Instrument_Serif } from "next/fon
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 import { SITE } from "@/lib/products";
+import { ShopProvider } from "@/lib/shop-context";
+import { getSettings } from "@/lib/shop-server";
 import Header from "@/components/Header";
 import { AbroadDialog } from "@/components/Region";
 import Footer from "@/components/Footer";
@@ -60,12 +62,13 @@ export const viewport: Viewport = {
   themeColor: "#7a0e12",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const settings = await getSettings();
   return (
     <html lang="en-IN" className={`${head.variable} ${body.variable} ${serif.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <CartProvider>
+        <ShopProvider settings={settings}><CartProvider>
           <RevealObserver />
           <StoreOnly><Header /></StoreOnly>
           <main id="main">{children}</main>
@@ -73,7 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
             <AbroadDialog />
           </StoreOnly>
-        </CartProvider>
+        </CartProvider></ShopProvider>
       </body>
     </html>
   );

@@ -4,19 +4,22 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
 import { POLICY } from "@/lib/policies";
-import { CATEGORIES, PRODUCTS, STAGED_NOTE, getProduct } from "@/lib/products";
+import { ALL_CATEGORIES, CATALOGUE, STAGED_NOTE } from "@/lib/products";
 import { breadcrumbJsonLd, collectionJsonLd, pageMeta } from "@/lib/seo";
+import { getShop } from "@/lib/shop-server";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
+// Do not set dynamicParams to false here: a settings change refreshes these pages, and they would turn into 404s.
 
 export function generateStaticParams() {
-  return CATEGORIES.map((c) => ({ slug: c.id }));
+  // Includes collections the owner has emptied for now, so they work again when a piece returns.
+  return ALL_CATEGORIES.filter((c) => CATALOGUE.some((p) => p.category === c.id)).map((c) => ({ slug: c.id }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const { CATEGORIES, getProduct } = await getShop();
   const c = CATEGORIES.find((x) => x.id === slug);
   if (!c) return {};
   const cover = getProduct(c.cover);
@@ -29,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CollectionPage({ params }: Props) {
   const { slug } = await params;
+  const { CATEGORIES, PRODUCTS } = await getShop();
   const c = CATEGORIES.find((x) => x.id === slug);
   if (!c) notFound();
 

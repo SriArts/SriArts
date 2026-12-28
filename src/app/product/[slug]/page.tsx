@@ -6,20 +6,12 @@ import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
 import OptionBuy from "@/components/OptionBuy";
-import {
-  PRODUCTS,
-  SALE,
-  STAGED_NOTE,
-  currentPrice,
-  getCategory,
-  getProduct,
-  inr,
-  withCm,
-} from "@/lib/products";
+import { CATALOGUE, STAGED_NOTE, inr, withCm } from "@/lib/products";
 import { breadcrumbJsonLd, productJsonLd, productMeta, productPath } from "@/lib/seo";
+import { getShop } from "@/lib/shop-server";
 
 export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+  return CATALOGUE.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -28,12 +20,15 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const p = getProduct(slug);
-  return p ? productMeta(p) : {};
+  const shop = await getShop();
+  const p = shop.getProduct(slug);
+  return p ? productMeta(p, shop) : {};
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const shop = await getShop();
+  const { PRODUCTS, SALE, currentPrice, getCategory, getProduct } = shop;
   const p = getProduct(slug);
   if (!p) notFound();
 
@@ -45,7 +40,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <div className="container">
-      <JsonLd data={productJsonLd(p)} />
+      <JsonLd data={productJsonLd(p, shop)} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -74,14 +69,18 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <small>Free shipping in India</small>
           </div>
 
-          {p.options ? <OptionBuy product={p} /> : <BuyButtons slug={p.slug} />}
+          {p.soldOut ? (
+            <p className="msg">
+              Sold out. <Link href={`/contact?subject=Custom%20Order&piece=${p.slug}`} style={{ textDecoration: "underline" }}>Ask us to make one like it →</Link>
+            </p>
+          ) : p.options ? <OptionBuy product={p} /> : <BuyButtons slug={p.slug} />}
           <p className="staged-note">{STAGED_NOTE}</p>
 
           <div className="acc">
             <details open>
               <summary>The piece</summary>
               <ul>
-                <li>{p.madeToOrder ? "Handmade to order, so each one is slightly unique" : "Available now and ready to ship"}</li>
+                <li>{p.soldOut ? "Currently sold out" : p.madeToOrder ? "Handmade to order, so each one is slightly unique" : "Available now and ready to ship"}</li>
                 {p.category !== "contemporary-canvas-art" ? (
                   <li>Inspired by Indian heritage and craftsmanship</li>
                 ) : null}
@@ -98,7 +97,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 {[
                   ["Collection", cat.name],
                   ["Craft", "Handmade"],
-                  ["Availability", p.madeToOrder ? "Made to order" : "Ready to ship"],
+                  ["Availability", p.soldOut ? "Sold out" : p.madeToOrder ? "Made to order" : "Ready to ship"],
                   ...(p.specs ?? []),
                 ].map(([label, value]) => (
                   <li key={label}>

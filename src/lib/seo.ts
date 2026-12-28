@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { POLICY } from "@/lib/policies";
-import { SITE, currentPrice, getCategory, getProduct, type Category, type Product } from "@/lib/products";
+import { SITE, type Category, type Product } from "@/lib/products";
+import type { Shop } from "@/lib/shop";
 
 const DEFAULT_IMAGE = { url: "/images/products/durga-mural.webp", alt: "Framed Durga relief mural by SriArts" };
 
@@ -46,7 +47,7 @@ const RETURNS = {
   merchantReturnLink: abs("/refund-policy"),
 };
 
-export function siteJsonLd() {
+export function siteJsonLd({ email, instagram }: Shop) {
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -59,9 +60,9 @@ export function siteJsonLd() {
         logo: abs("/images/logo-mark.png"),
         image: abs(DEFAULT_IMAGE.url),
         description: "Handmade Indian heritage art: devotional sculptures, relief murals, mirrors and wall hangings.",
-        email: SITE.email,
+        email,
         areaServed: { "@type": "Country", name: "India" },
-        sameAs: [SITE.instagramUrl, SITE.globalShopUrl],
+        sameAs: [instagram.url, SITE.globalShopUrl],
         ...(POLICY.approved ? { hasMerchantReturnPolicy: RETURNS } : {}),
       },
       {
@@ -110,7 +111,7 @@ export function collectionJsonLd(c: Category, items: Product[]) {
   };
 }
 
-export function productJsonLd(p: Product) {
+export function productJsonLd(p: Product, { currentPrice, getCategory }: Shop) {
   const url = abs(productPath(p));
   const offer = (o: { price: number; label?: string }) => ({
     "@type": "Offer",
@@ -119,7 +120,7 @@ export function productJsonLd(p: Product) {
     priceCurrency: "INR",
     price: currentPrice(o),
     // Google has no "made to order" value, and PreOrder is only for unreleased products.
-    availability: "https://schema.org/InStock",
+    availability: `https://schema.org/${p.soldOut ? "OutOfStock" : "InStock"}`,
     itemCondition: "https://schema.org/NewCondition",
     seller: { "@id": ORG_ID, "@type": "Organization", name: SITE.name },
     // Shipping details are left out until there is a delivery time: Google requires one.
@@ -148,7 +149,7 @@ export function productPath(p: Product) {
   return `/product/${p.parent ?? p.slug}`;
 }
 
-export function productMeta(p: Product): Metadata {
+export function productMeta(p: Product, { getProduct }: Shop): Metadata {
   const page = (p.parent && getProduct(p.parent)) || p;
   return pageMeta({
     ...page.seo,

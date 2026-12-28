@@ -3,10 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
-import { SALE, currentPrice, getCategory, inr } from "@/lib/products";
+import { inr } from "@/lib/products";
+import { useShop } from "@/lib/shop-context";
 
 export default function CartPage() {
-  const { detailed, subtotal, setQty, remove, ready } = useCart();
+  const { detailed, subtotal, setQty, remove, ready, dropped } = useCart();
+  const { SALE, currentPrice, getCategory } = useShop();
 
   return (
     <div className="container">
@@ -15,6 +17,7 @@ export default function CartPage() {
         <h1>Your selection</h1>
       </header>
 
+      {dropped ? <p className="msg err" style={{ marginBottom: 24 }}>We removed an artwork from your cart because it is no longer available.</p> : null}
       {!ready ? null : detailed.length === 0 ? (
         <div className="panel" style={{ textAlign: "center", marginBottom: 90 }}>
           <p className="lede" style={{ margin: "0 auto 22px" }}>Your cart is empty. Every piece is waiting to be discovered.</p>

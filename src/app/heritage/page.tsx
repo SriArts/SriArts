@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { STUDIO_IMAGE, getProduct } from "@/lib/products";
+import { STUDIO_IMAGE } from "@/lib/products";
+import { getShop } from "@/lib/shop-server";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -11,8 +12,8 @@ export const metadata: Metadata = pageMeta({
   path: "/heritage",
 });
 
-export default function HeritagePage() {
-  const sun = getProduct("sunflare-mirror");
+export default async function HeritagePage() {
+  const sun = (await getShop()).getProduct("sunflare-mirror");
 
   return (
     <>

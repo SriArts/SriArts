@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { POLICY } from "@/lib/policies";
+import { getShop } from "@/lib/shop-server";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
   robots: POLICY.approved ? undefined : { index: false },
 };
 
-export default function RefundPolicy() {
+export default async function RefundPolicy() {
+  const { email } = await getShop();
   return (
     <LegalPage title="Refunds & cancellations">
       <h2>Cancelling an order</h2>
@@ -54,7 +56,7 @@ export default function RefundPolicy() {
 
       <h2>How to reach us</h2>
       <p>
-        Email <a href={`mailto:${POLICY.email}`}>{POLICY.email}</a> with your name, order reference and
+        Email <a href={`mailto:${email}`}>{email}</a> with your name, order reference and
         what you need.
       </p>
     </LegalPage>

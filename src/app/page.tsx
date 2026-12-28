@@ -6,14 +6,15 @@ import Carousel3D from "@/components/Carousel3D";
 import CollectionBands from "@/components/CollectionBands";
 import IndexList from "@/components/IndexList";
 import JsonLd from "@/components/JsonLd";
-import { PRODUCTS, SALE, STUDIO_IMAGE, getProduct } from "@/lib/products";
+import { STUDIO_IMAGE } from "@/lib/products";
 import { siteJsonLd } from "@/lib/seo";
+import { getShop } from "@/lib/shop-server";
 
 // The home title and description are the site defaults in layout.tsx.
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-function Inline({ slug }: { slug: string }) {
-  const p = getProduct(slug);
+async function Inline({ slug }: { slug: string }) {
+  const p = (await getShop()).getProduct(slug);
   if (!p) return null;
   return (
     <span className="inl" aria-hidden="true">
@@ -22,10 +23,12 @@ function Inline({ slug }: { slug: string }) {
   );
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const shop = await getShop();
+  const { PRODUCTS, SALE } = shop;
   return (
     <>
-      <JsonLd data={siteJsonLd()} />
+      <JsonLd data={siteJsonLd(shop)} />
       {/* 1. Stage: giant wordmark, the 3D carousel, headline + calls to action */}
       <section className="hero">
         <div className="hero-word" aria-hidden="true">SRIARTS</div>

@@ -2,9 +2,11 @@
 
 import { useMemo, useState } from "react";
 import ProductCard from "@/components/ProductCard";
-import { CATEGORIES, PRODUCTS, type CategoryId } from "@/lib/products";
+import type { CategoryId } from "@/lib/products";
+import { useShop } from "@/lib/shop-context";
 
 export default function GalleryClient({ initialCategory }: { initialCategory?: CategoryId }) {
+  const { CATEGORIES, PRODUCTS } = useShop();
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState<CategoryId | "all">(initialCategory ?? "all");
 
@@ -15,7 +17,7 @@ export default function GalleryClient({ initialCategory }: { initialCategory?: C
         (cat === "all" || p.category === cat) &&
         (!q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)),
     );
-  }, [query, cat]);
+  }, [query, cat, PRODUCTS]);
 
   return (
     <>

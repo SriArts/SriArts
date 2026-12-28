@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
-import { CATEGORIES, PRODUCTS, SITE } from "@/lib/products";
+import { SITE } from "@/lib/products";
+import { getShop } from "@/lib/shop-server";
 import { POLICY } from "@/lib/policies";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { CATEGORIES, PRODUCTS } = await getShop();
   const pages = ["", "/gallery", "/collections", "/heritage", "/contact"].map((p) => ({
     url: `${SITE.url}${p}`,
     changeFrequency: "weekly" as const,

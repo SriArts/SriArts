@@ -1,4 +1,4 @@
-import { currentPrice, getProduct } from "@/lib/products";
+import type { Shop } from "@/lib/shop";
 
 export interface Customer {
   name: string;
@@ -42,6 +42,7 @@ export function parseCustomer(input: unknown): Customer | string {
 
 export function parseItems(
   input: unknown,
+  { currentPrice, getProduct }: Shop,
 ): { items: OrderItem[]; total: number; summary: string } | string {
   if (!Array.isArray(input) || input.length === 0) return "Your cart is empty.";
   if (input.length > 20) return "Too many items in one order.";
@@ -50,7 +51,8 @@ export function parseItems(
   for (const raw of input) {
     const slug = str((raw as Record<string, unknown>)?.slug, 80);
     const qty = Number((raw as Record<string, unknown>)?.qty);
-    if (!getProduct(slug)) return "One of the items in your cart is no longer available.";
+    const product = getProduct(slug);
+    if (!product || product.soldOut) return "One of the items in your cart is no longer available.";
     if (!Number.isInteger(qty) || qty < 1 || qty > 10) return "Invalid quantity.";
     merged.set(slug, Math.min(10, (merged.get(slug) ?? 0) + qty));
   }

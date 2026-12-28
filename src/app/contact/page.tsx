@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
-import { SITE, getProduct } from "@/lib/products";
+import { getShop } from "@/lib/shop-server";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -16,6 +16,7 @@ export default async function ContactPage({
   searchParams: Promise<{ subject?: string; piece?: string }>;
 }) {
   const { subject, piece } = await searchParams;
+  const { email, instagram, getProduct } = await getShop();
   const pieceName = piece ? getProduct(piece)?.name : undefined;
 
   return (
@@ -38,9 +39,9 @@ export default async function ContactPage({
           </ol>
         </div>
         <div>
-          <a className="big-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-          <a className="big-link" href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">
-            @{SITE.instagramHandle} ↗
+          <a className="big-link" href={`mailto:${email}`}>{email}</a>
+          <a className="big-link" href={instagram.url} target="_blank" rel="noopener noreferrer">
+            @{instagram.handle} ↗
           </a>
         </div>
       </section>

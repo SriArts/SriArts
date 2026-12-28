@@ -1,7 +1,8 @@
 // Tiny email helper using the Resend REST API (no SDK needed).
 // If RESEND_API_KEY is not set, nothing is sent and the caller is told so.
 
-import { SITE } from "@/lib/products";
+import { DEFAULT_CONTACT } from "@/lib/products";
+import { readStored, settingsOf } from "@/lib/shop-server";
 
 export function escapeHtml(value: string): string {
   return value
@@ -12,13 +13,27 @@ export function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+/** Where order alerts and enquiries go: the admin setting, then NOTIFY_EMAIL, then the contact email. */
+export async function alertAddress(): Promise<string> {
+  try {
+    const stored = await readStored();
+    return stored.notifyEmail || process.env.NOTIFY_EMAIL || settingsOf(stored).email;
+  } catch (err) {
+    // An order alert must still go out when the settings cannot be read.
+    console.error("Could not read the alert address", err);
+    return process.env.NOTIFY_EMAIL || DEFAULT_CONTACT.email;
+  }
+}
+
 export async function sendMail(opts: {
   subject: string;
   html: string;
   replyTo?: string;
+  /** Defaults to the address for order alerts. */
+  to?: string;
 }): Promise<{ sent: boolean }> {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.NOTIFY_EMAIL || SITE.email;
+  const to = opts.to ?? (await alertAddress());
   if (!apiKey || !to) return { sent: false };
 
   const res = await fetch("https://api.resend.com/emails", {

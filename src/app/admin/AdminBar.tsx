@@ -4,8 +4,10 @@ import { logoutAction } from "./actions";
 export default function AdminBar() {
   return (
     <header className="adm-bar">
-      <Link href="/admin"><b>SriArts</b> Orders</Link>
+      <b>SriArts</b>
       <nav>
+        <Link href="/admin">Orders</Link>
+        <Link href="/admin/settings">Settings</Link>
         <Link href="/" target="_blank">View site</Link>
         <form action={logoutAction}><button>Log out</button></form>
       </nav>

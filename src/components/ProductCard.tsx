@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { SALE, currentPrice, getCategory, inr, type Product } from "@/lib/products";
+import { inr, type Product } from "@/lib/products";
+import { useShop } from "@/lib/shop-context";
 
 export default function ProductCard({
   product,
@@ -12,6 +15,7 @@ export default function ProductCard({
   priority?: boolean;
   index?: number;
 }) {
+  const { SALE, currentPrice, getCategory } = useShop();
   const now = currentPrice(product);
   return (
     <Link href={`/product/${product.slug}`} className="pc rv" style={{ "--i": index % 4 } as CSSProperties}>
@@ -25,8 +29,8 @@ export default function ProductCard({
           priority={priority}
         />
         <div className="pc-tags">
-          <span className={`tag ${product.madeToOrder ? "" : "tag-ok"}`}>
-            {product.madeToOrder ? "Made to order" : "Available"}
+          <span className={`tag ${product.madeToOrder || product.soldOut ? "" : "tag-ok"}`}>
+            {product.soldOut ? "Sold out" : product.madeToOrder ? "Made to order" : "Available"}
           </span>
           {SALE.active ? <span className="tag tag-sale">{SALE.percent}% off</span> : null}
         </div>

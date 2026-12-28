@@ -9,7 +9,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { currentPrice, getProduct, type Product } from "@/lib/products";
+import type { Product } from "@/lib/products";
+import { useShop } from "@/lib/shop-context";
 
 export interface CartLine {
   slug: string;
@@ -25,6 +26,8 @@ interface CartContextValue {
   setQty: (slug: string, qty: number) => void;
   remove: (slug: string) => void;
   clear: () => void;
+  /** True when a saved item was dropped because it is sold out or no longer in the shop. */
+  dropped: boolean;
   detailed: { product: Product; qty: number; lineTotal: number }[];
 }
 
@@ -35,22 +38,28 @@ const MAX_QTY = 10;
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);
   const [ready, setReady] = useState(false);
+  const [dropped, setDropped] = useState(false);
+  const { currentPrice, getProduct } = useShop();
 
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as CartLine[];
-        setLines(
-          parsed.filter(
-            (l) => getProduct(l.slug) && Number.isInteger(l.qty) && l.qty > 0,
-          ),
-        );
+        const valid = parsed.filter((l) => Number.isInteger(l.qty) && l.qty > 0);
+        const kept = valid.filter((l) => {
+          const p = getProduct(l.slug);
+          return p && !p.soldOut;
+        });
+        setLines(kept);
+        setDropped(kept.length < valid.length);
       }
     } catch {
       /* ignore corrupt storage */
     }
     setReady(true);
+    // Runs once, to load the saved cart.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -93,7 +102,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const value = useMemo<CartContextValue>(() => {
     const detailed = lines.flatMap((l) => {
       const product = getProduct(l.slug);
-      if (!product) return [];
+      if (!product || product.soldOut) return [];
       return [{ product, qty: l.qty, lineTotal: currentPrice(product) * l.qty }];
     });
     return {
@@ -105,9 +114,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setQty,
       remove,
       clear,
+      dropped,
       detailed,
     };
-  }, [lines, ready, add, setQty, remove, clear]);
+  }, [lines, ready, dropped, add, setQty, remove, clear, currentPrice, getProduct]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

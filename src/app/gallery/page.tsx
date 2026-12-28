@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import GalleryClient from "@/components/GalleryClient";
-import { CATEGORIES, STAGED_NOTE, type CategoryId } from "@/lib/products";
+import { STAGED_NOTE } from "@/lib/products";
+import { getShop } from "@/lib/shop-server";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -16,7 +17,8 @@ export default async function GalleryPage({
   searchParams: Promise<{ category?: string }>;
 }) {
   const { category } = await searchParams;
-  const initial = CATEGORIES.find((c) => c.id === category)?.id as CategoryId | undefined;
+  const { CATEGORIES } = await getShop();
+  const initial = CATEGORIES.find((c) => c.id === category)?.id;
 
   return (
     <div className="container">
