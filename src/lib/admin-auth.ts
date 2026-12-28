@@ -93,12 +93,12 @@ export async function logIn(id: string, password: string): Promise<string | null
   const entry = fails.get(ip) ?? { count: 0, until: now + WINDOW };
   if (entry.count >= MAX_FAILS) return "Too many attempts. Please wait 15 minutes and try again.";
 
-  const idOk = same(id, c.id);
+  const idOk = same(id.toLowerCase(), c.id.toLowerCase());
   const passwordOk = await c.check(password);
   if (!idOk || !passwordOk) {
     fails.set(ip, { ...entry, count: entry.count + 1 });
     await new Promise((r) => setTimeout(r, 1000));
-    return "Wrong ID or password.";
+    return "Wrong email or password.";
   }
 
   fails.delete(ip);
