@@ -18,25 +18,7 @@
     </nav>
 
     <div class="bar-right">
-      {%- if section.settings.global_url != blank -%}
-        <details class="region" data-region>
-          <summary aria-label="{{ 'region.change' | t | escape }}">
-            {%- render 'region-icon', name: 'india' -%}
-            <svg class="region-arrow" viewBox="0 0 10 6" width="10" height="6" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4"/></svg>
-          </summary>
-          <div class="region-list">
-            <button type="button" aria-current="true" data-region-close>
-              {%- render 'region-icon', name: 'india' -%}
-              <span>{{ 'region.india' | t }}</span>
-              <span class="region-tick" aria-hidden="true">✓</span>
-            </button>
-            <a href="{{ section.settings.global_url }}" target="_blank" rel="noopener">
-              {%- render 'region-icon', name: 'globe' -%}
-              <span>{{ 'region.global' | t }}<small>{{ 'region.global_note' | t }}</small></span>
-            </a>
-          </div>
-        </details>
-      {%- elsif localization.available_countries.size > 1 -%}
+      {%- if localization.available_countries.size > 1 -%}
         <a
           class="country-link"
           href="#country-selector"
@@ -80,24 +62,12 @@
   </div>
 </header>
 
-{%- if section.settings.global_url != blank and section.settings.global_dialog -%}
-  <dialog class="abroad" data-abroad aria-labelledby="abroad-title" aria-describedby="abroad-text">
-    {%- render 'region-icon', name: 'globe' -%}
-    <h2 id="abroad-title">{{ 'region.dialog_title' | t }}</h2>
-    <p id="abroad-text">{{ 'region.dialog_text' | t }}</p>
-    <a class="btn btn-primary btn-block" href="{{ section.settings.global_url }}">{{ 'region.dialog_go' | t }}</a>
-    <button type="button" class="abroad-stay" data-abroad-stay>{{ 'region.dialog_stay' | t }}</button>
-  </dialog>
-{%- endif -%}
-
 {% schema %}
 {
   "name": "Header",
   "class": "section-header",
   "settings": [
     { "type": "link_list", "id": "menu", "label": "Menu", "info": "Leave empty to use Gallery, Collections, Heritage and Contact." },
-    { "type": "url", "id": "global_url", "label": "Global shop link", "info": "Shows an India / Global menu in the top bar. Global opens this link. Leave empty to hide the menu." },
-    { "type": "checkbox", "id": "global_dialog", "label": "Invite visitors outside India to the global shop", "default": true, "info": "Shows a message once per visit. Needs the global shop link." },
     { "type": "checkbox", "id": "show_account", "label": "Show customer account link", "default": false, "info": "Only appears when customer accounts are turned on." }
   ]
 }

@@ -62,7 +62,7 @@ export function siteJsonLd({ email, instagram }: Shop) {
         description: "Handmade Indian heritage art: devotional sculptures, relief murals, mirrors and wall hangings.",
         email,
         areaServed: { "@type": "Country", name: "India" },
-        sameAs: [instagram.url, SITE.globalShopUrl],
+        sameAs: [instagram.url],
         ...(POLICY.approved ? { hasMerchantReturnPolicy: RETURNS } : {}),
       },
       {

@@ -1,6 +1,6 @@
 {
   "type": "header",
   "name": "Header",
-  "sections": { "header": { "type": "header", "settings": { "global_url": "https://www.etsy.com/shop/SriArtsByShweta", "global_dialog": true, "show_account": false } } },
+  "sections": { "header": { "type": "header", "settings": { "show_account": false } } },
   "order": ["header"]
 }

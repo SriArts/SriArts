@@ -7,7 +7,6 @@
 export const SITE = {
   name: "SriArts",
   tagline: "Handmade Heritage",
-  globalShopUrl: "https://www.etsy.com/shop/SriArtsByShweta", // visitors outside India are sent here
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://sriartsbyshweta.vercel.app").replace(/\/+$/, ""),
 };
 

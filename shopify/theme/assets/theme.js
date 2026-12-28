@@ -36,49 +36,6 @@
     });
   }
 
-  /* ---- India / Global menu ---- */
-  document.addEventListener('click', function (e) {
-    document.querySelectorAll('[data-region][open]').forEach(function (box) {
-      if (!box.contains(e.target) || e.target.closest('.region-list > *')) box.open = false;
-    });
-  });
-  document.addEventListener('keydown', function (e) {
-    var box = e.key === 'Escape' && document.querySelector('[data-region][open]');
-    if (!box) return;
-    box.open = false;
-    box.querySelector('summary').focus();
-  });
-
-  /* ---- message for visitors outside India ---- */
-  function visitorCountry() {
-    /* Shopify reports the visitor's country with every page. */
-    try {
-      var page = performance.getEntriesByType('navigation')[0];
-      var found = ((page && page.serverTiming) || []).filter(function (t) { return t.name === 'country'; })[0];
-      if (found && /^[A-Z]{2}$/.test(found.description)) return found.description;
-    } catch (e) { /* use the time zone instead */ }
-    try {
-      var zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (!zone || zone === 'UTC') return '';
-      return zone === 'Asia/Kolkata' || zone === 'Asia/Calcutta' ? 'IN' : 'other';
-    } catch (e) { return ''; }
-  }
-  (function () {
-    var box = document.querySelector('[data-abroad]');
-    if (!box || !box.showModal) return;
-    var testing = /[?&]visitor=abroad(&|$)/.test(window.location.search);
-    var key = 'sriarts-stay';
-    var stayed = false;
-    try { stayed = sessionStorage.getItem(key) === '1'; } catch (e) { /* storage is off */ }
-    var country = visitorCountry();
-    if (!testing && (stayed || !country || country === 'IN' || (window.Shopify && window.Shopify.designMode))) return;
-    box.addEventListener('close', function () {
-      try { sessionStorage.setItem(key, '1'); } catch (e) { /* storage is off */ }
-    });
-    box.querySelector('[data-abroad-stay]').addEventListener('click', function () { box.close(); });
-    box.showModal();
-  })();
-
   /* ---- phone menu ---- */
   function menu(button) {
     var sheet = document.getElementById(button.getAttribute('aria-controls'));

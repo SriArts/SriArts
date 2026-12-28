@@ -29,16 +29,6 @@
     "update": "Update",
     "change": "Change country, currently {{ country }}"
   },
-  "region": {
-    "change": "Choose your region, currently India",
-    "india": "India",
-    "global": "Global",
-    "global_note": "Opens our Etsy shop",
-    "dialog_title": "Shopping from outside India?",
-    "dialog_text": "This store delivers within India only. For other countries, please visit our Etsy shop.",
-    "dialog_go": "Go to our Etsy shop →",
-    "dialog_stay": "Stay on the India store"
-  },
   "carousel": {
     "label": "Featured artworks. Use the arrow keys or swipe to move.",
     "role": "carousel",

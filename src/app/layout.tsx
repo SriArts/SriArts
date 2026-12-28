@@ -6,7 +6,6 @@ import { SITE } from "@/lib/products";
 import { ShopProvider } from "@/lib/shop-context";
 import { getSettings } from "@/lib/shop-server";
 import Header from "@/components/Header";
-import { AbroadDialog } from "@/components/Region";
 import Footer from "@/components/Footer";
 import StoreOnly from "@/components/StoreOnly";
 import RevealObserver from "@/components/RevealObserver";
@@ -72,10 +71,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <RevealObserver />
           <StoreOnly><Header /></StoreOnly>
           <main id="main">{children}</main>
-          <StoreOnly>
-            <Footer />
-            <AbroadDialog />
-          </StoreOnly>
+          <StoreOnly><Footer /></StoreOnly>
         </CartProvider></ShopProvider>
       </body>
     </html>

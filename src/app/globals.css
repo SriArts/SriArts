@@ -428,39 +428,6 @@ em.accent { font-family: var(--font-serif); font-style: italic; font-weight: 400
 /* Lighter watermark, so it does not distract from the artwork. */
 .wm::after { opacity: .4; }
 
-/* India / Global menu in the top bar */
-.region { position: relative; }
-.region summary { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 10px; border: 2px solid var(--maroon); border-radius: 6px; background: #fff; cursor: pointer; list-style: none; }
-.region summary::-webkit-details-marker { display: none; }
-.region-icon { flex: none; display: block; }
-.region-icon:not(.region-globe) { border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .18); }
-.region-globe { margin-inline: 2.5px; }
-.region-arrow { transition: transform .2s; }
-.region[open] .region-arrow { transform: rotate(180deg); }
-.region-list { position: absolute; top: calc(100% + 10px); right: 0; z-index: 61; width: 226px; background: #fff; border: 2px solid var(--maroon); border-radius: 6px; box-shadow: 5px 5px 0 var(--orange); overflow: hidden; }
-.region-list > * { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 10px 14px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 15px; font-weight: 700; text-align: left; cursor: pointer; }
-.region-list > * + * { border-top: 1px solid rgba(0, 0, 0, .12); }
-.region-list > :hover, .region-list > :focus-visible { background: #fff3ea; }
-.region-list small { display: block; font-size: 12px; font-weight: 500; opacity: .75; }
-.region-tick { margin-left: auto; color: var(--red); }
-@media (max-width: 520px) {
-  .bar-right { gap: 7px; }
-  .region summary { padding: 0 7px; gap: 5px; }
-  .cartbox { padding: 8px 9px; gap: 6px; }
-  .burger { padding: 8px; letter-spacing: .04em; }
-}
-@media (max-width: 420px) { .logo { gap: 6px; } .logo b { font-size: 21px; } }
-@media (max-width: 440px) { .region-list { right: -90px; } }
-@media (max-width: 374px) { .logo b { display: none; } }
-
-/* message for visitors outside India */
-.abroad { width: min(420px, calc(100% - 40px)); margin: auto; padding: 34px 28px 24px; border: 2px solid var(--maroon); border-radius: 6px; background: #fff; color: var(--ink); box-shadow: 8px 8px 0 var(--orange); text-align: center; }
-.abroad::backdrop { background: rgba(58, 6, 10, .68); }
-.abroad .region-icon { width: 46px; height: 46px; margin: 0 auto 16px; color: var(--red); }
-.abroad h2 { font-size: 28px; line-height: 1.08; }
-.abroad p { margin: 12px 0 22px; }
-.abroad-stay { margin-top: 12px; min-height: 44px; padding: 8px 12px; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
-
 /* ---------- Order tracking ---------- */
 .track { max-width: 640px; margin: 70px auto 110px; }
 .track h1 { font-size: clamp(40px, 7vw, 72px); margin-bottom: 22px; }
