@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "eyebrow": "The gallery",
+        "heading": "The <em>gallery</em>",
+        "text": "Handcrafted artworks inspired by Indian heritage, spirituality and culture.",
+        "text_india": "Each one is made to order, and shipping is free across India.",
+        "text_outside": "Each one is made to order.",
+        "tabs": [
+          "sacred-forms",
+          "crafted-spaces",
+          "heritage-expressions",
+          "contemporary-canvas-art"
+        ],
+        "order": "price",
+        "per_page": 48,
+        "staged_note": "Studio-style scenes are digitally staged. Every artwork is handmade and may vary slightly in colour and detail."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

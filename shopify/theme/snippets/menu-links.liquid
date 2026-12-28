@@ -1,0 +1,8 @@
+{%- comment -%} menu: a Shopify menu, or blank for the site's own links. set: see default-links. {%- endcomment -%}
+{%- if menu != blank and menu.links.size > 0 -%}
+  {%- for link in menu.links -%}
+    <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+  {%- endfor -%}
+{%- else -%}
+  {%- render 'default-links', set: set -%}
+{%- endif -%}

@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "main": {
+      "type": "heritage",
+      "blocks": {
+        "c1": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Rooted in tradition",
+            "text": "From sacred temple sculpture to vibrant folk traditions, Indian art has always been a medium of storytelling. Every motif, colour and pattern in a SriArts piece is chosen to carry that story forward, from the devotion of Ayodhya to the playful colours of folk hangings."
+          }
+        },
+        "c2": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Beyond decoration",
+            "text": "Each artwork is designed to evoke emotion, memory and connection. Rather than creating objects alone, SriArts creates pieces that find a place in a home, a prayer corner or a celebration, and become part of the family’s own story."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2"
+      ],
+      "settings": {
+        "eyebrow": "Our story",
+        "heading": "Heritage &amp; <em>craft</em>",
+        "side_label": "Rooted in tradition",
+        "side_text": "Devotion, symbolism and craftsmanship, made by hand in India.",
+        "intro": "SriArts draws inspiration from centuries of Indian artistic traditions, where devotion, symbolism and craftsmanship come together to create works that carry meaning beyond decoration.",
+        "image_1_alt": "Shaping a Hanuman artwork by hand",
+        "product": "sunflare-mirror",
+        "button_1": "Explore the gallery →",
+        "button_1_link": "/collections/all",
+        "button_2": "Commission a piece",
+        "button_2_link": "/pages/contact?subject=Custom%20Order"
+      }
+    },
+    "quote": {
+      "type": "studio",
+      "settings": {
+        "show_photo": false,
+        "sticker": "",
+        "eyebrow": "",
+        "quote": "Art is not just something we create. It’s something we share.",
+        "text": "The SriArts philosophy",
+        "button": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "quote"
+  ]
+}

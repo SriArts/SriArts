@@ -1,0 +1,128 @@
+{
+  "general": {
+    "skip": "Skip to content",
+    "home": "{{ shop }} home",
+    "menu": "Menu",
+    "close": "Close",
+    "main_navigation": "Main",
+    "account": "Account",
+    "error": "Something went wrong. Please try again.",
+    "artworks": { "one": "{{ count }} artwork", "other": "{{ count }} artworks" },
+    "previous": "Previous",
+    "next": "Next",
+    "pages": "Pages",
+    "search": "Search",
+    "search_artworks": "Search artworks",
+    "filter": "Filter by collection",
+    "all": "All ({{ count }})",
+    "opens_new_tab": "opens in a new tab"
+  },
+  "links": {
+    "gallery": "Gallery",
+    "collections": "Collections",
+    "heritage": "Heritage",
+    "contact": "Contact",
+    "cart": "Cart"
+  },
+  "country": {
+    "label": "Country or region",
+    "update": "Update",
+    "change": "Change country, currently {{ country }}"
+  },
+  "region": {
+    "change": "Choose your region, currently India",
+    "india": "India",
+    "global": "Global",
+    "global_note": "Opens our Etsy shop",
+    "dialog_title": "Shopping from outside India?",
+    "dialog_text": "This store delivers within India only. For other countries, please visit our Etsy shop.",
+    "dialog_go": "Go to our Etsy shop →",
+    "dialog_stay": "Stay on the India store"
+  },
+  "carousel": {
+    "label": "Featured artworks. Use the arrow keys or swipe to move.",
+    "role": "carousel",
+    "previous": "Previous artwork",
+    "next": "Next artwork"
+  },
+  "product": {
+    "made_to_order": "Made to order",
+    "available": "Available",
+    "ready": "Ready to ship",
+    "sold_out": "Sold out",
+    "percent_off": "{{ percent }}% off",
+    "view": "View artwork",
+    "from": "From {{ price }}",
+    "was": "Original price",
+    "view_of": "{{ name }}, view {{ position }} of {{ total }}",
+    "choose": "Choose an option",
+    "add": "Add to cart",
+    "added": "✓ Added · Remove",
+    "buy_now": "Buy now →",
+    "view_cart": "View shopping cart →",
+    "collection": "Collection",
+    "craft": "Craft",
+    "availability": "Availability"
+  },
+  "cart": {
+    "title": "Your cart",
+    "link_label": "Cart, {{ items }} items",
+    "decrease": "Decrease quantity of {{ name }}",
+    "increase": "Increase quantity of {{ name }}",
+    "remove": "Remove",
+    "remove_item": "Remove {{ name }}",
+    "each": "{{ price }} each",
+    "summary": "Order summary",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "shipping_india": "Shipping (India)",
+    "free": "Free",
+    "shipping": "Shipping",
+    "at_checkout": "Calculated at checkout",
+    "total": "Total",
+    "total_before_shipping": "Total before shipping",
+    "checkout": "Proceed to checkout →"
+  },
+  "contact": {
+    "name": "Your name *",
+    "email": "Email *",
+    "phone": "Phone (optional)",
+    "subject": "What is this about?",
+    "message": "Your message *",
+    "placeholder": "Tell us about your idea…",
+    "piece_message": "Hello {{ shop }}, I would like to know more about “[piece]”.",
+    "send": "Send your enquiry ✈",
+    "success": "Thank you! Your enquiry is on its way to the SriArts studio. We will reply by email soon.",
+    "privacy": "Your information will only be used to respond to your enquiry."
+  },
+  "search": {
+    "title": "Search",
+    "results": { "one": "{{ count }} result for “{{ terms }}”", "other": "{{ count }} results for “{{ terms }}”" },
+    "empty": "Nothing matches that search yet. Try another word, or ask us for a custom piece."
+  },
+  "blog": {
+    "read": "Read more",
+    "empty": "Nothing here yet.",
+    "back": "Back to {{ title }}"
+  },
+  "policies": {
+    "eyebrow": "Policies"
+  },
+  "password": {
+    "enter": "Enter using password",
+    "label": "Password",
+    "submit": "Enter"
+  },
+  "gift_card": {
+    "title": "Gift card",
+    "heading": "Your {{ shop }} gift card",
+    "balance": "Balance: {{ balance }}",
+    "expired": "This gift card has expired.",
+    "disabled": "This gift card is disabled.",
+    "expires": "Expires {{ date }}",
+    "code": "Gift card code",
+    "shop": "Visit the shop",
+    "wallet": "Add to Apple Wallet",
+    "qr": "QR code to use this gift card in person"
+  }
+}

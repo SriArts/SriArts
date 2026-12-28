@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "main": {
+      "type": "contact",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "text": "Tell us the size, colours, idea and the date you need it by. Email reference photos to us.",
+            "text_outside": ""
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "text": "We reply with a design idea and a price estimate.",
+            "text_outside": ""
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "text": "Once you approve, we confirm the payment terms and making time.",
+            "text_outside": ""
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "text": "We make your piece and send it to you anywhere in India.",
+            "text_outside": "We make your piece and send it to you."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "heading": "Say <em>hello.</em>",
+        "text": "Searching for a meaningful artwork, imagining something custom-made, or simply wishing to connect? There is always a place for your story at SriArts.",
+        "steps_heading": "Custom orders",
+        "form_heading": "Send an enquiry",
+        "subjects": "Artwork Enquiry\nCustom Order\nCollaboration\nSomething Else"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,10 @@
+{%- comment -%} One line of price text for a product, used on cards, the carousel and the index. {%- endcomment -%}
+{%- liquid
+  assign first = product.variants.first
+  if settings.card_price == 'from' and product.price_varies
+    assign amount = product.price_min | money_without_trailing_zeros
+    echo 'product.from' | t: price: amount
+  else
+    echo first.price | default: product.price | money_without_trailing_zeros
+  endif
+-%}

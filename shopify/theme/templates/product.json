@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "piece": {
+          "type": "piece",
+          "settings": {
+            "open": true
+          }
+        },
+        "specs": {
+          "type": "specs",
+          "settings": {
+            "open": true
+          }
+        },
+        "care": {
+          "type": "care",
+          "settings": {
+            "open": false
+          }
+        },
+        "shipping": {
+          "type": "text",
+          "settings": {
+            "heading": "Shipping & payment",
+            "text_india": "Shipping is free across India.",
+            "text": "Pay securely with UPI, cards or netbanking through Razorpay. After your order we confirm the delivery timeline with you personally.",
+            "link_label": "",
+            "open": false
+          }
+        },
+        "custom": {
+          "type": "text",
+          "settings": {
+            "heading": "Want it different?",
+            "text_india": "",
+            "text": "Ask for another size or finish.",
+            "link_label": "Request a custom version →",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "piece",
+        "specs",
+        "care",
+        "shipping",
+        "custom"
+      ],
+      "settings": {
+        "price_india": "Free shipping in India",
+        "staged_note": "Studio-style scenes are digitally staged. Every artwork is handmade and may vary slightly in colour and detail."
+      }
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "eyebrow": "Keep looking",
+        "heading": "More from the <em>studio</em>",
+        "limit": 4
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

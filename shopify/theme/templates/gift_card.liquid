@@ -1,0 +1,49 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    {% render 'head-common' %}
+    <meta name="robots" content="noindex">
+    <title>{{ 'gift_card.title' | t }} | {{ shop.name }}</title>
+    {{ content_for_header }}
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+  </head>
+  <body>
+    <main id="main" class="container">
+      {%- assign code_size = gift_card.code | size -%}
+      <div class="center-card gift">
+        <img src="{{ 'logo-mark.png' | asset_url }}" alt="" width="120" height="66" style="margin: 0 auto 24px;">
+        <h1>{{ 'gift_card.heading' | t: shop: shop.name }}</h1>
+        {%- if gift_card.enabled == false -%}
+          <p class="msg err">{{ 'gift_card.disabled' | t }}</p>
+        {%- elsif gift_card.expired -%}
+          <p class="msg err">{{ 'gift_card.expired' | t }}</p>
+        {%- else -%}
+          {%- assign balance = gift_card.balance | money -%}
+          <p class="lede" style="margin: 0 auto;">{{ 'gift_card.balance' | t: balance: balance }}</p>
+        {%- endif -%}
+        <label class="visually-hidden" for="gift-code">{{ 'gift_card.code' | t }}</label>
+        <input class="gift-code" id="gift-code" type="text" readonly size="{{ code_size }}" value="{{ gift_card.code | format_code }}">
+        {%- if gift_card.expires_on -%}
+          {%- assign expires = gift_card.expires_on | date: '%d %B %Y' -%}
+          <p class="note">{{ 'gift_card.expires' | t: date: expires }}</p>
+        {%- endif -%}
+        <div id="qr-code" role="img" aria-label="{{ 'gift_card.qr' | t | escape }}" data-id="{{ gift_card.qr_identifier }}"></div>
+        {%- if gift_card.pass_url -%}
+          <p>
+            <a href="{{ gift_card.pass_url }}" style="display: inline-block;">
+              <img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="{{ 'gift_card.wallet' | t | escape }}">
+            </a>
+          </p>
+        {%- endif -%}
+        <div class="hero-cta"><a class="btn btn-primary" href="{{ shop.url }}">{{ 'gift_card.shop' | t }}</a></div>
+      </div>
+    </main>
+    <script>
+      window.addEventListener('DOMContentLoaded', function () {
+        var box = document.getElementById('qr-code');
+        if (window.QRCode && box) new QRCode(box, { text: box.dataset.id, width: 120, height: 120 });
+      });
+    </script>
+  </body>
+</html>

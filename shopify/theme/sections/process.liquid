@@ -1,0 +1,50 @@
+<section class="section">
+  <div class="container">
+    <div class="shead rv">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+        <h2 class="h2">{{ section.settings.heading }}</h2>
+      </div>
+    </div>
+    <div class="proc">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign step_text = block.settings.text
+          if localization.country.iso_code != 'IN' and block.settings.text_outside != blank
+            assign step_text = block.settings.text_outside
+          endif
+        -%}
+        <div class="pstep rv" {{ block.shopify_attributes }}>
+          <div class="n">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</div>
+          <h3>{{ block.settings.heading }}</h3>
+          <p>{{ step_text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How it works",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "How it works" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Hand to <em>home</em>" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Choose" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "textarea", "id": "text_outside", "label": "Text for buyers outside India", "info": "Leave empty to show everyone the same text." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "How it works", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}

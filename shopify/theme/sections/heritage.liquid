@@ -1,0 +1,99 @@
+<div class="container">
+  <header class="page-head rv flush">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+    {%- endif -%}
+    <h1>{{ section.settings.heading }}</h1>
+  </header>
+</div>
+
+<div class="container her">
+  <aside>
+    <span class="cat">{{ section.settings.side_label }}</span>
+    <p class="lede" style="margin-top: 12px;">{{ section.settings.side_text }}</p>
+  </aside>
+  <div class="her-body">
+    {%- if section.settings.intro != blank -%}
+      <p>{{ section.settings.intro }}</p>
+    {%- endif -%}
+
+    <div class="her-imgs">
+      <div class="pdp-img wm">
+        {%- if section.settings.image_1 != blank -%}
+          {%- render 'art-image',
+            image: section.settings.image_1,
+            alt: section.settings.image_1_alt,
+            sizes: '(max-width: 860px) 50vw, 380px'
+          -%}
+        {%- else -%}
+          <img
+            class="fill"
+            src="{{ 'studio-hanuman-in-progress.webp' | asset_url }}"
+            alt="{{ section.settings.image_1_alt | escape }}"
+            width="1053"
+            height="1600"
+            loading="lazy"
+          >
+        {%- endif -%}
+      </div>
+      {%- assign second = section.settings.image_2 | default: section.settings.product.featured_image -%}
+      {%- if second != blank -%}
+        <div class="pdp-img wm">
+          {%- assign second_alt = second.alt | default: section.settings.product.title -%}
+          {%- render 'art-image', image: second, alt: second_alt, sizes: '(max-width: 860px) 50vw, 380px' -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}>
+        <h2>{{ block.settings.heading }}</h2>
+        <p>{{ block.settings.text }}</p>
+      </div>
+    {%- endfor -%}
+
+    <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 40px;">
+      {%- if section.settings.button_1 != blank -%}
+        <a href="{{ section.settings.button_1_link }}" class="btn btn-primary">{{ section.settings.button_1 }}</a>
+      {%- endif -%}
+      {%- if section.settings.button_2 != blank -%}
+        <a href="{{ section.settings.button_2_link }}" class="btn btn-ghost">{{ section.settings.button_2 }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Heritage story",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "Our story" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Heritage & <em>craft</em>" },
+    { "type": "text", "id": "side_label", "label": "Side label", "default": "Rooted in tradition" },
+    { "type": "textarea", "id": "side_text", "label": "Side text" },
+    { "type": "textarea", "id": "intro", "label": "First paragraph" },
+    { "type": "header", "content": "Photos" },
+    { "type": "image_picker", "id": "image_1", "label": "First photo", "info": "Leave empty to use the studio photo that comes with the theme." },
+    { "type": "text", "id": "image_1_alt", "label": "First photo description, for screen readers", "default": "Shaping a Hanuman artwork by hand" },
+    { "type": "product", "id": "product", "label": "Second photo from this artwork" },
+    { "type": "image_picker", "id": "image_2", "label": "Or your own second photo" },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "button_1", "label": "First button", "default": "Explore the gallery →" },
+    { "type": "url", "id": "button_1_link", "label": "First button link", "default": "/collections/all" },
+    { "type": "text", "id": "button_2", "label": "Second button", "default": "Commission a piece" },
+    { "type": "url", "id": "button_2_link", "label": "Second button link" }
+  ],
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "Paragraph",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Heritage story" }]
+}
+{% endschema %}

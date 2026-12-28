@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    {% render 'head-common' %}
+    <title>
+      {{- page_title -}}
+      {%- if current_tags %} | {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} | {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} | {{ shop.name }}{% endunless -%}
+    </title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- liquid
+      assign is_policy = false
+      if request.path contains '/policies/'
+        assign is_policy = true
+      endif
+    -%}
+    {%- if is_policy -%}
+      {%- comment -%} Policies that still carry the "Draft wording" line stay out of Google. {%- endcomment -%}
+      {%- for policy in shop.policies -%}
+        {%- if request.path contains policy.url and policy.body contains 'Draft wording' -%}
+          <meta name="robots" content="noindex">
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {% render 'meta-tags' %}
+    <script>
+      window.sriarts = {
+        routes: {
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }}
+        },
+        strings: {
+          added: {{ 'product.added' | t | json }},
+          error: {{ 'general.error' | t | json }}
+        }
+      };
+    </script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body{% unless settings.watermark %} class="no-wm"{% endunless %}>
+    <a class="skip" href="#main">{{ 'general.skip' | t }}</a>
+    {% sections 'header-group' %}
+    <main id="main" tabindex="-1">
+      {%- if is_policy -%}
+        <div class="container policy-eyebrow"><span class="eyebrow">{{ 'policies.eyebrow' | t }}</span></div>
+      {%- endif -%}
+      {{ content_for_layout }}
+    </main>
+    {% sections 'footer-group' %}
+  </body>
+</html>

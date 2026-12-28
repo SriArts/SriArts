@@ -1,0 +1,54 @@
+{%- comment -%} product: the artwork. eager: load the photo straight away. {%- endcomment -%}
+{%- liquid
+  assign first = product.variants.first
+  assign on_sale = false
+  if first.compare_at_price > first.price
+    assign on_sale = true
+    assign saved = first.compare_at_price | minus: first.price
+    assign percent = saved | times: 100.0 | divided_by: first.compare_at_price | round
+  endif
+  assign collection_handles = product.collections | map: 'handle' | join: ' '
+  assign type_handle = product.type | handleize
+  assign search_text = product.title | append: ' ' | append: product.description | strip_html | strip_newlines | downcase
+-%}
+<a
+  href="{{ product.url }}"
+  class="pc rv"
+  data-product-card
+  data-collections="{{ collection_handles }} {{ type_handle }}"
+  data-search="{{ search_text | escape }}"
+>
+  <div class="pc-img wm">
+    {%- render 'art-image',
+      image: product.featured_image,
+      alt: product.title,
+      eager: eager,
+      sizes: '(max-width: 440px) 100vw, (max-width: 760px) 50vw, (max-width: 1100px) 33vw, 300px'
+    -%}
+    <div class="pc-tags">
+      {%- if product.available == false -%}
+        <span class="tag">{{ 'product.sold_out' | t }}</span>
+      {%- elsif product.tags contains settings.made_to_order_tag -%}
+        <span class="tag">{{ 'product.made_to_order' | t }}</span>
+      {%- else -%}
+        <span class="tag tag-ok">{{ 'product.available' | t }}</span>
+      {%- endif -%}
+      {%- if on_sale -%}
+        <span class="tag tag-sale">{{ 'product.percent_off' | t: percent: percent }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="pc-meta">
+    <div>
+      <span class="cat">{{ product.type }}</span>
+      <h3>{{ product.title }}</h3>
+    </div>
+    <div class="pc-price">
+      <span class="price">{% render 'card-price', product: product %}</span>
+      {%- if on_sale -%}
+        <span class="was"><span class="visually-hidden">{{ 'product.was' | t }}</span> {{ first.compare_at_price | money_without_trailing_zeros }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+  <span class="pc-more">{{ 'product.view' | t }}</span>
+</a>

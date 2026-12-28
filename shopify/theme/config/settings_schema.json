@@ -1,0 +1,65 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "SriArts",
+    "theme_version": "1.0.0",
+    "theme_author": "SriArts",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Logo and browser icon",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leave empty to use the SriArts sun mark that comes with the theme." },
+      { "type": "range", "id": "logo_width", "label": "Logo width", "min": 30, "max": 160, "step": 2, "unit": "px", "default": 52 },
+      { "type": "checkbox", "id": "show_shop_name", "label": "Show the shop name next to the logo", "default": true },
+      { "type": "image_picker", "id": "favicon", "label": "Browser tab icon", "info": "Square image. Leave empty to use the current SriArts icon." }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      { "type": "color", "id": "color_red", "label": "Red", "default": "#c81e1e" },
+      { "type": "color", "id": "color_red_dark", "label": "Dark red", "default": "#7a0e12" },
+      { "type": "color", "id": "color_maroon", "label": "Maroon (outlines and footer)", "default": "#4a070b" },
+      { "type": "color", "id": "color_orange", "label": "Saffron orange", "default": "#ff6b1a" },
+      { "type": "color", "id": "color_orange_deep", "label": "Deep orange (small labels)", "default": "#e5530a" },
+      { "type": "color", "id": "color_marigold", "label": "Marigold", "default": "#ffb020" },
+      { "type": "color", "id": "color_blush", "label": "Blush background", "default": "#fff3ea" },
+      { "type": "color", "id": "color_saffron_soft", "label": "Soft saffron (behind photos)", "default": "#ffe4d0" },
+      { "type": "color", "id": "color_ink", "label": "Text", "default": "#2a0f0b" },
+      { "type": "color", "id": "color_muted", "label": "Quiet text", "default": "#7d5e55" },
+      { "type": "color", "id": "color_line", "label": "Thin lines", "default": "#f3dccd" }
+    ]
+  },
+  {
+    "name": "Products and photos",
+    "settings": [
+      { "type": "checkbox", "id": "watermark", "label": "Show the light SRIARTS mark over photos", "default": true },
+      {
+        "type": "select",
+        "id": "card_price",
+        "label": "Price on cards when an artwork has options",
+        "options": [
+          { "value": "first", "label": "First option (the complete piece)" },
+          { "value": "from", "label": "Lowest price, with From" }
+        ],
+        "default": "first"
+      },
+      { "type": "text", "id": "made_to_order_tag", "label": "Product tag that means made to order", "default": "made-to-order", "info": "Artworks with this tag say Made to order. Others say Available." }
+    ]
+  },
+  {
+    "name": "Contact details",
+    "settings": [
+      { "type": "text", "id": "contact_email", "label": "Email", "default": "sriarts.2014@gmail.com" },
+      { "type": "text", "id": "instagram_handle", "label": "Instagram name, without @", "default": "sriarts_2120" }
+    ]
+  },
+  {
+    "name": "Social sharing",
+    "settings": [
+      { "type": "image_picker", "id": "share_image", "label": "Picture shown when the home page is shared" }
+    ]
+  }
+]

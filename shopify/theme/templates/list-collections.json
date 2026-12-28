@@ -1,0 +1,61 @@
+{
+  "sections": {
+    "main": {
+      "type": "collection-bands",
+      "blocks": {
+        "sacred": {
+          "type": "band",
+          "settings": {
+            "collection": "sacred-forms",
+            "text": "",
+            "cover": "durga-mural",
+            "background": "#c81e1e",
+            "text_color": "#ffffff"
+          }
+        },
+        "spaces": {
+          "type": "band",
+          "settings": {
+            "collection": "crafted-spaces",
+            "text": "",
+            "cover": "sunflare-mirror",
+            "background": "#ff6b1a",
+            "text_color": "#ffffff"
+          }
+        },
+        "heritage": {
+          "type": "band",
+          "settings": {
+            "collection": "heritage-expressions",
+            "text": "",
+            "cover": "peacock-royalty",
+            "background": "#ffb020",
+            "text_color": "#4a070b"
+          }
+        },
+        "canvas": {
+          "type": "band",
+          "settings": {
+            "collection": "contemporary-canvas-art",
+            "text": "",
+            "background": "#4a070b",
+            "text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "sacred",
+        "spaces",
+        "heritage",
+        "canvas"
+      ],
+      "settings": {
+        "eyebrow": "Collections",
+        "heading": "Three ways to <em>begin</em>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

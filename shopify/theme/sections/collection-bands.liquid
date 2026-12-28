@@ -1,0 +1,75 @@
+{%- if section.settings.heading != blank -%}
+  <div class="container">
+    <header class="page-head rv flush">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h1>{{ section.settings.heading }}</h1>
+    </header>
+  </div>
+{%- endif -%}
+{%- assign number = 0 -%}
+<div class="cbs">
+  {%- for block in section.blocks -%}
+    {%- assign band = block.settings.collection -%}
+    {%- if band == blank or band.products_count == 0 -%}
+      {%- if request.design_mode -%}
+        <div class="cb" style="--bg: var(--blush); --fg: var(--ink);" {{ block.shopify_attributes }}>
+          <span class="num"></span>
+          <p>This band is hidden from visitors until you pick a collection that has artworks in it.</p>
+        </div>
+      {%- endif -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- liquid
+      assign number = number | plus: 1
+      assign cover = block.settings.image | default: block.settings.cover.featured_image | default: band.featured_image
+      assign blurb = block.settings.text
+      if blurb == blank
+        assign blurb = band.description | strip_html
+      endif
+    -%}
+    <a
+      href="{{ band.url }}"
+      class="cb rv"
+      style="--bg: {{ block.settings.background }}; --fg: {{ block.settings.text_color }};"
+      {{ block.shopify_attributes }}
+    >
+      <span class="num">{{ number | prepend: '0' | slice: -2, 2 }}</span>
+      <div>
+        <h3>{{ band.title }}</h3>
+        <p>{{ blurb }}</p>
+      </div>
+      <span class="cnt">{{ 'general.artworks' | t: count: band.products_count }} →</span>
+      <div class="cb-img">
+        {%- render 'art-image', image: cover, alt: band.title, sizes: '220px' -%}
+      </div>
+    </a>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection bands",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label" },
+    { "type": "inline_richtext", "id": "heading", "label": "Page heading", "info": "Only for the Collections page. Leave empty on the home page." }
+  ],
+  "blocks": [
+    {
+      "type": "band",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "textarea", "id": "text", "label": "Text", "info": "Leave empty to use the collection's own description." },
+        { "type": "product", "id": "cover", "label": "Photo from this artwork" },
+        { "type": "image_picker", "id": "image", "label": "Or your own photo" },
+        { "type": "color", "id": "background", "label": "Background", "default": "#c81e1e" },
+        { "type": "color", "id": "text_color", "label": "Text colour", "default": "#ffffff" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Collection bands", "blocks": [{ "type": "band" }] }]
+}
+{% endschema %}

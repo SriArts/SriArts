@@ -1,0 +1,119 @@
+{%- liquid
+  assign in_india = false
+  if localization.country.iso_code == 'IN'
+    assign in_india = true
+  endif
+  assign subjects = section.settings.subjects | newline_to_br | strip_newlines | split: '<br />'
+-%}
+<div class="contact">
+  <section class="contact-l">
+    <h1>{{ section.settings.heading }}</h1>
+    <p class="lede">{{ section.settings.text }}</p>
+    {%- if section.blocks.size > 0 -%}
+      <div id="custom">
+        <h2>{{ section.settings.steps_heading }}</h2>
+        <ol>
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              {%- if in_india == false and block.settings.text_outside != blank -%}
+                {{- block.settings.text_outside -}}
+              {%- else -%}
+                {{- block.settings.text -}}
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+    {%- endif -%}
+    <div>
+      {%- if settings.contact_email != blank -%}
+        <a class="big-link" href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a>
+      {%- endif -%}
+      {%- if settings.instagram_handle != blank -%}
+        <a class="big-link" href="https://www.instagram.com/{{ settings.instagram_handle }}/" target="_blank" rel="noopener noreferrer">
+          @{{ settings.instagram_handle }} ↗<span class="visually-hidden"> ({{ 'general.opens_new_tab' | t }})</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </section>
+
+  <section class="contact-r">
+    <h2>{{ section.settings.form_heading }}</h2>
+    {%- form 'contact', class: 'form', data-contact: '' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="msg ok" role="status">{{ 'contact.success' | t }}</div>
+      {%- else -%}
+        {%- if form.errors -%}
+          <div class="msg err" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="two">
+          <div class="field">
+            <label for="contact-name">{{ 'contact.name' | t }}</label>
+            <input id="contact-name" name="contact[name]" required minlength="2" maxlength="80" autocomplete="name" value="{{ form.name | default: customer.name | escape }}">
+          </div>
+          <div class="field">
+            <label for="contact-email">{{ 'contact.email' | t }}</label>
+            <input id="contact-email" name="contact[email]" type="email" required autocomplete="email" value="{{ form.email | default: customer.email | escape }}">
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="contact-phone">{{ 'contact.phone' | t }}</label>
+            <input id="contact-phone" name="contact[phone]" type="tel" autocomplete="tel" value="{{ form.phone | escape }}">
+          </div>
+          <div class="field">
+            <label for="contact-subject">{{ 'contact.subject' | t }}</label>
+            <select id="contact-subject" name="contact[Subject]" data-subject>
+              {%- for subject in subjects -%}
+                {%- assign option = subject | strip -%}
+                {%- if option != blank -%}
+                  <option value="{{ option | escape }}">{{ option }}</option>
+                {%- endif -%}
+              {%- endfor -%}
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="contact-message">{{ 'contact.message' | t }}</label>
+          <textarea
+            id="contact-message"
+            name="contact[body]"
+            required
+            minlength="5"
+            maxlength="2000"
+            placeholder="{{ 'contact.placeholder' | t | escape }}"
+            data-message
+            data-template="{{ 'contact.piece_message' | t: shop: shop.name | escape }}"
+          >{{ form.body | escape }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-red btn-block">{{ 'contact.send' | t }}</button>
+        <p class="note" style="margin-top: 0;">{{ 'contact.privacy' | t }}</p>
+      {%- endif -%}
+    {%- endform -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Contact",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Say <em>hello.</em>" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "steps_heading", "label": "Heading above the steps", "default": "Custom orders" },
+    { "type": "text", "id": "form_heading", "label": "Form heading", "default": "Send an enquiry" },
+    { "type": "textarea", "id": "subjects", "label": "Subjects to choose from, one per line", "default": "Artwork Enquiry\nCustom Order\nCollaboration\nSomething Else" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Custom order step",
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "textarea", "id": "text_outside", "label": "Text for buyers outside India", "info": "Leave empty to show everyone the same text." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Contact" }]
+}
+{% endschema %}

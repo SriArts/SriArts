@@ -1,0 +1,155 @@
+{%- liquid
+  assign art = section.settings.collection
+  if art == blank
+    assign art = collections.all
+  endif
+  assign items = art.products
+  if section.settings.order == 'price'
+    assign items = art.products | sort: 'price_max'
+  endif
+  assign total = items.size
+  if total > section.settings.limit
+    assign total = section.settings.limit
+  endif
+  assign half = total | divided_by: 2.0
+  assign in_india = false
+  if localization.country.iso_code == 'IN'
+    assign in_india = true
+  endif
+  assign delay = 0
+  if section.settings.autoplay
+    assign delay = section.settings.seconds | times: 1000 | round
+  endif
+-%}
+<section class="hero">
+  {%- if section.settings.big_word != blank -%}
+    <div class="hero-word" aria-hidden="true">{{ section.settings.big_word }}</div>
+  {%- endif -%}
+  <div class="container hero-top">
+    <span>{{ section.settings.top_text }}</span>
+    <span>
+      {{- 'general.artworks' | t: count: art.products_count -}}
+      {%- if in_india and section.settings.top_india != blank %} · {{ section.settings.top_india }}{% endif -%}
+    </span>
+  </div>
+
+  {%- if total > 0 -%}
+    <div class="c3d" data-carousel data-interval="{{ delay }}">
+      <div
+        class="c3d-stage"
+        role="group"
+        aria-roledescription="{{ 'carousel.role' | t }}"
+        aria-label="{{ 'carousel.label' | t }}"
+      >
+        <div class="c3d-ring">
+          {%- for product in items limit: total -%}
+            {%- liquid
+              assign d = forloop.index0
+              if d > half
+                assign d = d | minus: total
+              endif
+              assign abs = d | abs
+              assign opacity = 1
+              if abs > 3
+                assign opacity = 0
+              elsif abs == 3
+                assign opacity = 0.5
+              endif
+              assign depth = 10 | minus: abs
+              assign eager = false
+              if forloop.index0 < 3
+                assign eager = true
+              endif
+            -%}
+            {%- capture price_text -%}{% render 'card-price', product: product %}{%- endcapture -%}
+            <a
+              href="{{ product.url }}"
+              class="c3d-card wm"
+              style="--d: {{ d }}; --abs: {{ abs }}; --o: {{ opacity }}; z-index: {{ depth }}; pointer-events: {% if abs > 3 %}none{% else %}auto{% endif %};"
+              aria-label="{{ product.title | escape }}"
+              data-name="{{ product.title | escape }}"
+              data-price="{{ price_text | strip | escape }}"
+              draggable="false"
+              {% if abs > 3 %}tabindex="-1"{% endif %}
+            >
+              {%- render 'art-image',
+                image: product.featured_image,
+                alt: product.title,
+                eager: eager,
+                sizes: '(max-width: 720px) 380px, 560px'
+              -%}
+              <span class="shade"></span>
+              <span class="cap"><b>{{ product.title }}</b>{{ price_text | strip }}</span>
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="c3d-controls">
+        <button type="button" data-prev aria-label="{{ 'carousel.previous' | t }}">←</button>
+        <div class="c3d-now" aria-live="polite">
+          <b>{{ items.first.title }}</b>
+          <span>
+            <span data-price>{% render 'card-price', product: items.first %}</span>
+            {%- if in_india and section.settings.carousel_india != blank %} · {{ section.settings.carousel_india }}{% endif -%}
+          </span>
+        </div>
+        <button type="button" data-next aria-label="{{ 'carousel.next' | t }}">→</button>
+      </div>
+      {%- if section.settings.autoplay -%}
+        <div class="c3d-bar" aria-hidden="true"><i data-paused="true"></i></div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="container hero-foot">
+    <h1>{{ section.settings.heading }}</h1>
+    <div>
+      <p>{{ section.settings.text }}</p>
+      <div class="hero-cta">
+        {%- if section.settings.button_1 != blank -%}
+          <a href="{{ section.settings.button_1_link }}" class="btn btn-white">{{ section.settings.button_1 }}</a>
+        {%- endif -%}
+        {%- if section.settings.button_2 != blank -%}
+          <a href="{{ section.settings.button_2_link }}" class="btn btn-outline-white">{{ section.settings.button_2 }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "3D carousel",
+  "settings": [
+    { "type": "header", "content": "Artworks" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Leave empty to show every artwork." },
+    {
+      "type": "select",
+      "id": "order",
+      "label": "Order",
+      "options": [
+        { "value": "price", "label": "Cheapest first" },
+        { "value": "collection", "label": "Same as the collection" }
+      ],
+      "default": "price"
+    },
+    { "type": "range", "id": "limit", "label": "Most artworks to show", "min": 5, "max": 30, "step": 1, "default": 20 },
+    { "type": "checkbox", "id": "autoplay", "label": "Move by itself", "default": true, "info": "Pauses when someone points at it. Always off for people who ask for less motion." },
+    { "type": "range", "id": "seconds", "label": "Seconds per artwork", "min": 2, "max": 10, "step": 0.2, "unit": "s", "default": 3.4 },
+    { "type": "header", "content": "Words" },
+    { "type": "text", "id": "big_word", "label": "Big word behind the carousel", "default": "SRIARTS" },
+    { "type": "text", "id": "top_text", "label": "Small text, top left", "default": "Handmade heritage art · India" },
+    { "type": "text", "id": "top_india", "label": "Top right, shown to buyers in India only", "default": "Free shipping" },
+    { "type": "text", "id": "carousel_india", "label": "Next to the price, shown to buyers in India only", "default": "Free shipping across India" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Art that carries <em>devotion</em> home." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Sculptures, murals and mirrors shaped by hand, inspired by India’s sacred and folk traditions." },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "button_1", "label": "First button", "default": "Explore the gallery →" },
+    { "type": "url", "id": "button_1_link", "label": "First button link", "default": "/collections/all" },
+    { "type": "text", "id": "button_2", "label": "Second button", "default": "Custom order" },
+    { "type": "url", "id": "button_2_link", "label": "Second button link" }
+  ],
+  "presets": [{ "name": "3D carousel" }]
+}
+{% endschema %}

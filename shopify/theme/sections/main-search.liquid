@@ -1,0 +1,50 @@
+<div class="container">
+  <header class="page-head">
+    <span class="eyebrow">{{ 'search.title' | t }}</span>
+    <h1>{{ section.settings.heading }}</h1>
+  </header>
+  <div class="gtools">
+    <p class="lede" role="status">
+      {%- if search.performed -%}
+        {%- assign terms = search.terms | escape -%}
+        {{- 'search.results' | t: count: search.results_count, terms: terms -}}
+      {%- endif -%}
+    </p>
+    <form action="{{ routes.search_url }}" method="get" role="search">
+      <input type="hidden" name="type" value="product">
+      <input
+        class="search"
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'general.search_artworks' | t | escape }}"
+        aria-label="{{ 'general.search_artworks' | t | escape }}"
+      >
+    </form>
+  </div>
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      <div class="pgrid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {% render 'product-card', product: item %}
+          {%- else -%}
+            <a href="{{ item.url }}" class="pc"><h2 class="search-other">{{ item.title }}</h2></a>
+          {%- endif -%}
+        {%- else -%}
+          <p class="empty">{{ 'search.empty' | t }}</p>
+        {%- endfor -%}
+      </div>
+      {%- render 'pagination', paginate: paginate -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Search",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Search <em>artworks</em>" }
+  ]
+}
+{% endschema %}

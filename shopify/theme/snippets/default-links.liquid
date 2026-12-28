@@ -1,0 +1,20 @@
+{%- comment -%}
+  The site's own links, used until the owner picks a menu.
+  set: "main" or "explore" (explore also has the cart).
+{%- endcomment -%}
+{%- liquid
+  assign heritage_url = pages['heritage'].url | default: '/pages/heritage'
+  assign contact_url = pages['contact'].url | default: '/pages/contact'
+  assign on_gallery = false
+  if request.page_type == 'collection'
+    assign on_gallery = true
+  endif
+-%}
+<a href="{{ routes.all_products_collection_url }}"{% if on_gallery %} aria-current="page"{% endif %}>{{ 'links.gallery' | t }}</a>
+<a href="{{ routes.collections_url }}"{% if request.page_type == 'list-collections' %} aria-current="page"{% endif %}>{{ 'links.collections' | t }}</a>
+<a href="{{ heritage_url }}"{% if request.path == heritage_url %} aria-current="page"{% endif %}>{{ 'links.heritage' | t }}</a>
+{%- if set == 'explore' -%}
+  <a href="{{ routes.cart_url }}">{{ 'links.cart' | t }}</a>
+{%- else -%}
+  <a href="{{ contact_url }}"{% if request.path == contact_url %} aria-current="page"{% endif %}>{{ 'links.contact' | t }}</a>
+{%- endif -%}

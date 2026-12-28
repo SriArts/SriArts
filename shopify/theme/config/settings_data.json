@@ -1,0 +1,25 @@
+{
+  "current": "SriArts",
+  "presets": {
+    "SriArts": {
+      "logo_width": 52,
+      "show_shop_name": true,
+      "color_red": "#c81e1e",
+      "color_red_dark": "#7a0e12",
+      "color_maroon": "#4a070b",
+      "color_orange": "#ff6b1a",
+      "color_orange_deep": "#e5530a",
+      "color_marigold": "#ffb020",
+      "color_blush": "#fff3ea",
+      "color_saffron_soft": "#ffe4d0",
+      "color_ink": "#2a0f0b",
+      "color_muted": "#7d5e55",
+      "color_line": "#f3dccd",
+      "watermark": true,
+      "card_price": "first",
+      "made_to_order_tag": "made-to-order",
+      "contact_email": "sriarts.2014@gmail.com",
+      "instagram_handle": "sriarts_2120"
+    }
+  }
+}

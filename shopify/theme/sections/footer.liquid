@@ -1,0 +1,109 @@
+<footer class="footer">
+  <div class="container">
+    <div class="foot-grid">
+      {%- if section.settings.note != blank -%}
+        <p class="foot-note">{{ section.settings.note }}</p>
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          {%- if block.settings.heading != blank -%}
+            <h2 class="foot-h">{{ block.settings.heading }}</h2>
+          {%- endif -%}
+          {%- case block.type -%}
+            {%- when 'menu' -%}
+              {%- render 'menu-links', menu: block.settings.menu, set: 'explore' -%}
+            {%- when 'policies' -%}
+              {%- for policy in shop.policies -%}
+                <a href="{{ policy.url }}">{{ policy.title }}</a>
+              {%- endfor -%}
+            {%- when 'contact' -%}
+              {%- if settings.contact_email != blank -%}
+                <a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a>
+              {%- endif -%}
+              {%- if settings.instagram_handle != blank -%}
+                <a href="https://www.instagram.com/{{ settings.instagram_handle }}/" target="_blank" rel="noopener noreferrer">
+                  Instagram @{{ settings.instagram_handle }}<span class="visually-hidden"> ({{ 'general.opens_new_tab' | t }})</span>
+                </a>
+              {%- endif -%}
+              {%- if block.settings.link_label != blank -%}
+                <a href="{{ block.settings.link }}">{{ block.settings.link_label }}</a>
+              {%- endif -%}
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if localization.available_countries.size > 1 -%}
+      {%- form 'localization', id: 'country-selector', class: 'country' -%}
+        <div>
+          <label for="country-code">{{ 'country.label' | t }}</label>
+          <select id="country-code" name="country_code" autocomplete="country">
+            {%- for country in localization.available_countries -%}
+              <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>
+                {{- country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+        <button type="submit">{{ 'country.update' | t }}</button>
+      {%- endform -%}
+    {%- endif -%}
+
+    <div class="fine">
+      <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.fine_print }}</span>
+      <span>
+        {%- if localization.country.iso_code == 'IN' and section.settings.india_note != blank -%}
+          {{ section.settings.india_note }}
+          {%- if section.settings.payment_note != blank %} · {% endif -%}
+        {%- endif -%}
+        {{ section.settings.payment_note -}}
+      </span>
+    </div>
+    {%- if section.settings.big_word != blank -%}
+      <div class="foot-word" aria-hidden="true">{{ section.settings.big_word }}</div>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "textarea", "id": "note", "label": "About line", "default": "Handmade heritage art from India. Every piece is crafted to order, with love, always." },
+    { "type": "text", "id": "fine_print", "label": "Small print", "default": "All artworks are handmade and may vary slightly." },
+    { "type": "text", "id": "india_note", "label": "Delivery line, shown to buyers in India only", "default": "Free shipping across India" },
+    { "type": "text", "id": "payment_note", "label": "Payment line", "default": "Payments by Razorpay" },
+    { "type": "text", "id": "big_word", "label": "Big word at the bottom", "default": "SriArts" }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Links",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Explore" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "info": "Leave empty to use Gallery, Collections, Heritage and Cart." }
+      ]
+    },
+    {
+      "type": "policies",
+      "name": "Policies",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Policies" },
+        { "type": "paragraph", "content": "Lists every policy saved in Settings > Policies." }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Say hello",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Say hello" },
+        { "type": "text", "id": "link_label", "label": "Extra link text", "default": "Custom orders" },
+        { "type": "url", "id": "link", "label": "Extra link" }
+      ]
+    }
+  ]
+}
+{% endschema %}

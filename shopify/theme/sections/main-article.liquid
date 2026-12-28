@@ -1,0 +1,30 @@
+<div class="container">
+  <article>
+    <header class="page-head">
+      <span class="eyebrow">{{ blog.title }}</span>
+      <h1 style="font-size: clamp(44px, 7vw, 104px);">{{ article.title }}</h1>
+      <p class="updated">{{ article.published_at | time_tag: format: 'date' }}</p>
+    </header>
+    <div class="legal rte">
+      {%- if article.image -%}
+        <div class="article-img">
+          {%- assign article_alt = article.image.alt | default: article.title -%}
+          {%- render 'art-image', image: article.image, alt: article_alt, eager: true, sizes: '(max-width: 820px) 100vw, 780px' -%}
+        </div>
+      {%- endif -%}
+      {{ article.content }}
+      <p><a href="{{ blog.url }}">← {{ 'blog.back' | t: title: blog.title }}</a></p>
+    </div>
+  </article>
+</div>
+
+<script type="application/ld+json">
+  {{ article | structured_data }}
+</script>
+
+{% schema %}
+{
+  "name": "Blog post",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,55 @@
+<section class="studio{% unless section.settings.show_photo %} quote-only{% endunless %}">
+  {%- if section.settings.show_photo -%}
+    <div class="studio-img wm">
+      {%- if section.settings.image != blank -%}
+        {%- render 'art-image',
+          image: section.settings.image,
+          alt: section.settings.image_alt,
+          sizes: '(max-width: 860px) 100vw, 50vw'
+        -%}
+      {%- else -%}
+        <img
+          class="fill"
+          src="{{ 'studio-hanuman-in-progress.webp' | asset_url }}"
+          alt="{{ section.settings.image_alt | escape }}"
+          width="1053"
+          height="1600"
+          loading="lazy"
+        >
+      {%- endif -%}
+      {%- if section.settings.sticker != blank -%}
+        <span class="stk">{{ section.settings.sticker }}</span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="studio-txt">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="eyebrow" style="align-self: flex-start;">{{ section.settings.eyebrow }}</span>
+    {%- endif -%}
+    <blockquote>{{ section.settings.quote }}</blockquote>
+    {%- if section.settings.text != blank -%}
+      <p>{{ section.settings.text }}</p>
+    {%- endif -%}
+    {%- if section.settings.button != blank -%}
+      <div><a href="{{ section.settings.button_link }}" class="btn btn-white">{{ section.settings.button }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Studio quote",
+  "settings": [
+    { "type": "checkbox", "id": "show_photo", "label": "Show a photo", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Leave empty to use the studio photo that comes with the theme." },
+    { "type": "text", "id": "image_alt", "label": "Photo description, for screen readers", "default": "An artist shaping a Hanuman artwork by hand" },
+    { "type": "text", "id": "sticker", "label": "Sticker", "default": "Made by hand" },
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "The studio" },
+    { "type": "textarea", "id": "quote", "label": "Quote", "default": "Art is not just something we create. It’s something we share." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button", "label": "Button" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Studio quote" }]
+}
+{% endschema %}

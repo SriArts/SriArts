@@ -1,0 +1,58 @@
+{%- liquid
+  assign in_india = false
+  if localization.country.iso_code == 'IN'
+    assign in_india = true
+  endif
+-%}
+<section class="statement">
+  <div class="container">
+    <p class="rv">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          if block.settings.show_to == 'india' and in_india == false
+            continue
+          endif
+          if block.settings.show_to == 'outside' and in_india
+            continue
+          endif
+          assign picture = block.settings.image | default: block.settings.product.featured_image
+        -%}
+        {%- unless forloop.first or block.settings.text == '.' %} {% endunless -%}
+        <span {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
+        {%- if picture != blank -%}
+          <span class="inl" aria-hidden="true">{% render 'art-image', image: picture, alt: '', sizes: '200px' %}</span>
+        {%- endif -%}
+      {%- endfor -%}
+    </p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Big statement",
+  "max_blocks": 12,
+  "blocks": [
+    {
+      "type": "phrase",
+      "name": "Phrase",
+      "settings": [
+        { "type": "inline_richtext", "id": "text", "label": "Words", "default": "Made by hand", "info": "Italic words appear in red." },
+        { "type": "product", "id": "product", "label": "Small photo after the words, from an artwork" },
+        { "type": "image_picker", "id": "image", "label": "Or your own small photo" },
+        {
+          "type": "select",
+          "id": "show_to",
+          "label": "Show to",
+          "options": [
+            { "value": "all", "label": "Everyone" },
+            { "value": "india", "label": "India" },
+            { "value": "outside", "label": "Outside India" }
+          ],
+          "default": "all"
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Big statement", "blocks": [{ "type": "phrase" }] }]
+}
+{% endschema %}

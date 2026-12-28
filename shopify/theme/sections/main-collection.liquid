@@ -1,0 +1,110 @@
+{%- liquid
+  assign is_gallery = false
+  if collection.handle == 'all'
+    assign is_gallery = true
+  endif
+  assign in_india = false
+  if localization.country.iso_code == 'IN'
+    assign in_india = true
+  endif
+  assign tabs = section.settings.tabs
+-%}
+<div class="container">
+  <header class="page-head rv">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+    {%- endif -%}
+    {%- if is_gallery -%}
+      <h1>{{ section.settings.heading }}</h1>
+      <p class="lede">
+        {{- section.settings.text -}}
+        {%- if in_india and section.settings.text_india != blank %} {{ section.settings.text_india }}{% endif -%}
+        {%- if in_india == false and section.settings.text_outside != blank %} {{ section.settings.text_outside }}{% endif -%}
+      </p>
+    {%- else -%}
+      <h1>{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="lede rte">{{ collection.description }}</div>
+      {%- endif -%}
+    {%- endif -%}
+  </header>
+
+  {%- paginate collection.products by section.settings.per_page -%}
+    {%- liquid
+      assign items = collection.products
+      if section.settings.order == 'price' and paginate.pages <= 1
+        assign items = collection.products | sort: 'price_max'
+      endif
+      assign in_page = false
+      if is_gallery and paginate.pages <= 1
+        assign in_page = true
+      endif
+    -%}
+    <div data-gallery data-in-page="{{ in_page }}">
+      <div class="gtools">
+        <nav class="tabs" aria-label="{{ 'general.filter' | t }}">
+          <a class="tab" href="{{ routes.all_products_collection_url }}" data-filter="all"{% if is_gallery %} aria-current="true"{% endif %}>
+            {{- 'general.all' | t: count: collections.all.products_count -}}
+          </a>
+          {%- for tab in tabs -%}
+            {%- if tab.products_count > 0 -%}
+              <a class="tab" href="{{ tab.url }}" data-filter="{{ tab.handle }}"{% if tab.handle == collection.handle %} aria-current="true"{% endif %}>
+                {{- tab.title -}}
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </nav>
+        <form action="{{ routes.search_url }}" method="get" role="search">
+          <input type="hidden" name="type" value="product">
+          <input
+            class="search"
+            type="search"
+            name="q"
+            placeholder="{{ 'general.search_artworks' | t | escape }}"
+            aria-label="{{ 'general.search_artworks' | t | escape }}"
+          >
+        </form>
+      </div>
+
+      <div class="pgrid">
+        {%- for product in items -%}
+          {%- assign eager = false -%}
+          {%- if forloop.index <= 4 -%}{%- assign eager = true -%}{%- endif -%}
+          {% render 'product-card', product: product, eager: eager %}
+        {%- endfor -%}
+        <p class="empty" role="status"{% if items.size > 0 %} hidden{% endif %}>{{ 'search.empty' | t }}</p>
+      </div>
+      {%- render 'pagination', paginate: paginate -%}
+    </div>
+  {%- endpaginate -%}
+
+  {%- if section.settings.staged_note != blank -%}
+    <p class="staged-note">{{ section.settings.staged_note }}</p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Gallery",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "The gallery" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "The <em>gallery</em>", "info": "Used on the page with every artwork. Other collections show their own title and description." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "text_india", "label": "Last sentence, shown to buyers in India only" },
+    { "type": "text", "id": "text_outside", "label": "Last sentence, shown to buyers outside India only" },
+    { "type": "collection_list", "id": "tabs", "label": "Collections shown as filters", "limit": 12 },
+    {
+      "type": "select",
+      "id": "order",
+      "label": "Order",
+      "options": [
+        { "value": "price", "label": "Cheapest first" },
+        { "value": "collection", "label": "Same as the collection" }
+      ],
+      "default": "price"
+    },
+    { "type": "range", "id": "per_page", "label": "Artworks per page", "min": 12, "max": 48, "step": 4, "default": 48 },
+    { "type": "textarea", "id": "staged_note", "label": "Note about staged photos", "default": "Studio-style scenes are digitally staged. Every artwork is handmade and may vary slightly in colour and detail." }
+  ]
+}
+{% endschema %}

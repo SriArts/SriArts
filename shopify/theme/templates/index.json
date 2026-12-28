@@ -1,0 +1,206 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-carousel",
+      "settings": {
+        "order": "price",
+        "limit": 20,
+        "autoplay": true,
+        "seconds": 3.4,
+        "big_word": "SRIARTS",
+        "top_text": "Handmade heritage art · India",
+        "top_india": "Free shipping",
+        "carousel_india": "Free shipping across India",
+        "heading": "Art that carries <em>devotion</em> home.",
+        "text": "Sculptures, murals and mirrors shaped by hand, inspired by India’s sacred and folk traditions.",
+        "button_1": "Explore the gallery →",
+        "button_1_link": "/collections/all",
+        "button_2": "Custom order",
+        "button_2_link": "/pages/contact?subject=Custom%20Order"
+      }
+    },
+    "statement": {
+      "type": "statement",
+      "blocks": {
+        "p1": {
+          "type": "phrase",
+          "settings": {
+            "text": "We make <em>devotional</em> art by hand",
+            "show_to": "all",
+            "product": "ram-lalla"
+          }
+        },
+        "p2": {
+          "type": "phrase",
+          "settings": {
+            "text": "sculptures, murals and mirrors",
+            "show_to": "all",
+            "product": "sunflare-mirror"
+          }
+        },
+        "p3": {
+          "type": "phrase",
+          "settings": {
+            "text": "shaped slowly, finished with care",
+            "show_to": "all",
+            "product": "lord-ganesha"
+          }
+        },
+        "p4": {
+          "type": "phrase",
+          "settings": {
+            "text": "and sent <em>free</em> across India.",
+            "show_to": "india"
+          }
+        },
+        "p5": {
+          "type": "phrase",
+          "settings": {
+            "text": ".",
+            "show_to": "outside"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ]
+    },
+    "index": {
+      "type": "artwork-index",
+      "settings": {
+        "eyebrow": "The index",
+        "heading": "Every piece, <em>one list</em>",
+        "button": "Open the gallery",
+        "button_link": "/collections/all",
+        "order": "price",
+        "limit": 50
+      }
+    },
+    "bands": {
+      "type": "collection-bands",
+      "blocks": {
+        "sacred": {
+          "type": "band",
+          "settings": {
+            "collection": "sacred-forms",
+            "text": "",
+            "cover": "durga-mural",
+            "background": "#c81e1e",
+            "text_color": "#ffffff"
+          }
+        },
+        "spaces": {
+          "type": "band",
+          "settings": {
+            "collection": "crafted-spaces",
+            "text": "",
+            "cover": "sunflare-mirror",
+            "background": "#ff6b1a",
+            "text_color": "#ffffff"
+          }
+        },
+        "heritage": {
+          "type": "band",
+          "settings": {
+            "collection": "heritage-expressions",
+            "text": "",
+            "cover": "peacock-royalty",
+            "background": "#ffb020",
+            "text_color": "#4a070b"
+          }
+        },
+        "canvas": {
+          "type": "band",
+          "settings": {
+            "collection": "contemporary-canvas-art",
+            "text": "",
+            "background": "#4a070b",
+            "text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "sacred",
+        "spaces",
+        "heritage",
+        "canvas"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": ""
+      }
+    },
+    "process": {
+      "type": "process",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "heading": "Choose",
+            "text": "Pick a piece from the gallery, or tell us what you imagine and we will craft a custom version.",
+            "text_outside": ""
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "heading": "Pay securely",
+            "text": "UPI, cards or netbanking through Razorpay. Your payment details never touch our site.",
+            "text_outside": ""
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "heading": "Made & delivered",
+            "text": "Crafted to order and shipped free across India. We confirm the timing with you personally.",
+            "text_outside": "Crafted to order. We confirm the timing with you personally."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "Hand to <em>home</em>"
+      }
+    },
+    "studio": {
+      "type": "studio",
+      "settings": {
+        "show_photo": true,
+        "image_alt": "An artist shaping a Hanuman artwork by hand",
+        "sticker": "Made by hand",
+        "eyebrow": "The studio",
+        "quote": "Art is not just something we create. It’s something we share.",
+        "text": "SriArts draws on centuries of Indian artistic tradition, where devotion, symbolism and craftsmanship come together to carry meaning beyond decoration.",
+        "button": "Our heritage →",
+        "button_link": "/pages/heritage"
+      }
+    },
+    "talk": {
+      "type": "big-link",
+      "settings": {
+        "small": "Every beautiful idea begins with a conversation",
+        "text": "Let’s talk ↗",
+        "link": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "statement",
+    "index",
+    "bands",
+    "process",
+    "studio",
+    "talk"
+  ]
+}

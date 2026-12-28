@@ -1,0 +1,43 @@
+{%- comment -%} Same collection first, then everything else, as on the original site. {%- endcomment -%}
+{%- liquid
+  assign everything = collections.all.products | sort: 'price_max'
+  assign shown = 0
+-%}
+{%- capture cards -%}
+  {%- for item in everything -%}
+    {%- if shown < section.settings.limit and item.id != product.id and item.type == product.type -%}
+      {%- assign shown = shown | plus: 1 -%}
+      {% render 'product-card', product: item %}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- for item in everything -%}
+    {%- if shown < section.settings.limit and item.id != product.id and item.type != product.type -%}
+      {%- assign shown = shown | plus: 1 -%}
+      {% render 'product-card', product: item %}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+  <section class="related container">
+    <div class="shead rv">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+        <h2 class="h2">{{ section.settings.heading }}</h2>
+      </div>
+    </div>
+    <div class="pgrid" style="padding-bottom: 0;">{{ cards }}</div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "More artworks",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "Keep looking" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "More from the <em>studio</em>" },
+    { "type": "range", "id": "limit", "label": "How many artworks", "min": 4, "max": 12, "step": 4, "default": 4 }
+  ]
+}
+{% endschema %}

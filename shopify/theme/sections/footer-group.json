@@ -1,0 +1,26 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "explore": { "type": "menu", "settings": { "heading": "Explore" } },
+        "policies": { "type": "policies", "settings": { "heading": "Policies" } },
+        "hello": {
+          "type": "contact",
+          "settings": { "heading": "Say hello", "link_label": "Custom orders", "link": "/pages/contact?subject=Custom%20Order#custom" }
+        }
+      },
+      "block_order": ["explore", "policies", "hello"],
+      "settings": {
+        "note": "Handmade heritage art from India. Every piece is crafted to order, with love, always.",
+        "fine_print": "All artworks are handmade and may vary slightly.",
+        "india_note": "Free shipping across India",
+        "payment_note": "Payments by Razorpay",
+        "big_word": "SriArts"
+      }
+    }
+  },
+  "order": ["footer"]
+}

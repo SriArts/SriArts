@@ -1,0 +1,29 @@
+{%- comment -%}
+  A photo that fills its frame.
+  image: the image. sizes: how wide it is shown. alt: description, blank when decorative.
+  eager: true for photos at the top of the page. index and hidden are used by the artwork index.
+{%- endcomment -%}
+{%- liquid
+  assign loading = 'lazy'
+  assign priority = 'auto'
+  if eager
+    assign loading = 'eager'
+    assign priority = 'high'
+  endif
+-%}
+{%- if image != blank -%}
+  <img
+    class="fill"
+    src="{{ image | image_url: width: 900 }}"
+    srcset="{% for w in (1..9) %}{% assign px = w | times: 200 %}{% if px < image.width %}{{ image | image_url: width: px }} {{ px }}w, {% endif %}{% endfor %}{{ image | image_url: width: image.width }} {{ image.width }}w"
+    sizes="{{ sizes | default: '100vw' }}"
+    alt="{{ alt | escape }}"
+    width="{{ image.width }}"
+    height="{{ image.height }}"
+    loading="{{ loading }}"
+    fetchpriority="{{ priority }}"
+    draggable="false"
+    {% if index %}data-index="{{ index }}"{% endif %}
+    {% if hidden %}hidden{% endif %}
+  >
+{%- endif -%}
