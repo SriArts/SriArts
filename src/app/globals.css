@@ -102,7 +102,8 @@ em.accent { font-family: var(--font-serif); font-style: italic; font-weight: 400
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
 .c3d-stage:active { cursor: grabbing; }
-.c3d-ring { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(var(--radius)); }
+/* The ring's own plane sits in front of the cards, so it must let clicks through to them. */
+.c3d-ring { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(var(--radius)); pointer-events: none; }
 .c3d-card {
   position: absolute; left: 50%; top: 84px; width: var(--cw); height: calc(var(--cw) * 1.32); margin-left: calc(var(--cw) / -2);
   border-radius: 20px; overflow: hidden; background: #fff; backface-visibility: hidden; will-change: transform;
