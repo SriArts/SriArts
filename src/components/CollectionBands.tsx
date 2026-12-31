@@ -27,7 +27,7 @@ export default async function CollectionBands() {
           >
             <span className="num">{String(i + 1).padStart(2, "0")}</span>
             <div>
-              <h3>{c.name}</h3>
+              <h2>{c.name}</h2>
               <p>{c.blurb}</p>
             </div>
             <span className="cnt">

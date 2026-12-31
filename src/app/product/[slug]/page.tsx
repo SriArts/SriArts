@@ -55,7 +55,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </nav>
 
       <div className="pdp">
-        <ProductGallery images={[p.image, ...(p.images ?? [])]} name={p.name} alts={p.alts} />
+        <ProductGallery images={[p.image, ...(p.images ?? [])]} name={p.name} alts={p.alts} whole={p.showWhole} />
 
         <aside className="pdp-info">
           <span className="eyebrow">{cat.name}</span>
@@ -63,10 +63,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <p className="lede">{p.description}</p>
 
           <div className="pdp-price">
-            <span className="price">{p.options ? `From ${inr(Math.min(...p.options.map(currentPrice)))}` : inr(now)}</span>
+            <span className="price">{inr(now)}</span>
             {SALE.active ? <span className="was">{inr(p.price)}</span> : null}
             {SALE.active ? <span className="tag tag-sale">{SALE.percent}% off</span> : null}
             <small>Free shipping in India</small>
+            {p.options ? <small style={{ flexBasis: "100%", margin: 0 }}>Other options from {inr(Math.min(...p.options.map(currentPrice)))}</small> : null}
           </div>
 
           {p.soldOut ? (

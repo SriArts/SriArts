@@ -34,6 +34,7 @@ interface CartContextValue {
 const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = "sriarts-cart-v1";
 const MAX_QTY = 10;
+export const DROPPED_TEXT = "We removed an artwork from your cart because it is no longer available.";
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);

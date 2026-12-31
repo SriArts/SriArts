@@ -31,7 +31,7 @@ export default function BuyButtons({ slug }: { slug: string }) {
         </button>
       </div>
       <p className="note">
-        <Link href="/cart" style={{ textDecoration: "underline" }}>View shopping cart →</Link>
+        <Link href="/cart" style={{ textDecoration: "underline", display: "inline-block", padding: "10px 0" }}>View shopping cart →</Link>
       </p>
     </>
   );

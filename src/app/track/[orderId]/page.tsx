@@ -45,7 +45,7 @@ export default async function TrackOrder({ params }: { params: Promise<{ orderId
     return <Message title="Payment not received" text="We have not received a payment for this order. If money was deducted, please contact us." />;
   }
   if (stage === "refunded") {
-    return <Message title="Order refunded" text="This order was cancelled and refunded." />;
+    return <Message title="Order refunded" text="This order was refunded in full." />;
   }
 
   const shipped = stage !== "to-ship";

@@ -79,8 +79,8 @@ export default async function CollectionPage({ params }: Props) {
         </p>
         <h2>Can I return a piece?</h2>
         <p>
-          Yes, within {POLICY.returnDays} days of delivery, and you pay the return shipping. Custom designs are
-          different. <Link href="/refund-policy">Read the refund policy</Link>.
+          Yes, within {POLICY.returnDays} days of delivery, and you pay the return shipping. Pieces made to
+          your own design, size or colours have different rules. <Link href="/refund-policy">Read the refund policy</Link>.
         </p>
         <h2>More collections</h2>
         <ul>

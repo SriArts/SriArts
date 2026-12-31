@@ -57,6 +57,7 @@ export async function POST(req: Request) {
       const row = (k: string, v: string) =>
         `<tr><td style="padding:4px 12px 4px 0;color:#7a5a50">${k}</td><td><b>${escapeHtml(v ?? "")}</b></td></tr>`;
       await sendMail({
+        key: `paid-${orderId}`,
         subject: `New paid order ₹${(order.amount / 100).toLocaleString("en-IN")} – ${n.name ?? ""}`,
         replyTo: n.email,
         html: `<h2>New SriArts order</h2>
@@ -73,8 +74,9 @@ ${row("Razorpay payment", paymentId)}
 <p>Shipping: free (India). All pieces are handmade to order – confirm timelines with the customer.</p>`,
       });
     }
-  } catch {
-    /* The payment is already verified; a failed email must not fail the order. */
+  } catch (err) {
+    // The payment is already verified; a failed email must not fail the order.
+    console.error("Order email failed", err);
   }
 
   return NextResponse.json({ ok: true, orderId, paymentId });

@@ -3,7 +3,7 @@
 // read and agreed to the wording (the pages show a "draft" banner and stay out of search until then).
 export const POLICY = {
   approved: true,
-  updated: "25 December 2026",
+  updated: "31 December 2026",
   businessName: "SriArts",
   cancelHours: 24, // free cancellation window after ordering, before crafting starts
   returnDays: 30, // returns accepted within this many days of delivery; buyer pays return shipping

@@ -42,6 +42,7 @@ export default function GalleryClient({ initialCategory }: { initialCategory?: C
         />
       </div>
 
+      <h2 className="sr-only">Artworks</h2>
       <div className="pgrid">
         {shown.length === 0 ? (
           <p className="empty">Nothing matches that search yet. Try another word, or ask us for a custom piece.</p>

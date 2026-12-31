@@ -42,7 +42,7 @@ export default async function HeritagePage() {
 
           <div className="her-imgs">
             <div className="pdp-img wm">
-              <Image src={STUDIO_IMAGE} alt="Shaping a Hanuman artwork by hand" fill quality={90} sizes="(max-width: 860px) 50vw, 380px" />
+              <Image src={STUDIO_IMAGE} alt="Shaping a Hanuman artwork by hand" fill priority quality={90} sizes="(max-width: 860px) 50vw, 380px" />
             </div>
             {sun ? (
               <div className="pdp-img wm">

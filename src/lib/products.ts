@@ -121,6 +121,8 @@ export interface Product {
   specs?: [label: string, value: string][];
   /** Care instructions shown on the product page. */
   care?: string[];
+  /** Shows the whole photo on the product page, when filling the frame would cut off part of the artwork. */
+  showWhole?: boolean;
   /** Set when the supplied photo is too small to look sharp at full size. */
   lowRes?: boolean;
 }
@@ -141,11 +143,11 @@ const ALL_PRODUCTS: Product[] = [
     },
     alts: [
       "Ram Lalla sculpture holding a bow, in front of a round orange backdrop with mirror work",
-      "Ram Lalla sculpture on a pedestal, with Shri Ram lettering across the orange backdrop",
+      "Close-up of the Ram Lalla sculpture, with Shri Ram lettering across the orange backdrop",
     ],
     price: 10990,
     image: img("ram-lalla-main"),
-    images: [img("ram-lalla-2")],
+    images: ["/images/products/ram-lalla-closeup.jpg"],
     madeToOrder: true,
     lowRes: true,
     specs: [["Art form", "Devotional sculpture"], ["Deity height", "8 inches"], ["Backdrop height", "13 inches"], ["Medium", "Premium air-dry clay"], ["Finish", "Antique gold and hand detailing"], ["Style", "Traditional Indian devotional art"]],
@@ -338,6 +340,7 @@ const ALL_PRODUCTS: Product[] = [
     ],
     price: 9950,
     image: img("baal-roop-hanuman-ji"),
+    showWhole: true,
     madeToOrder: true,
     specs: [["Dimensions","16 × 25 inches (width × height)"], ["Materials", "Acrylic, clay, glass, wood"], ["Art form", "Devotional painting"], ["Subject", "Baal Roop Hanuman Ji"], ["Style", "Indian spiritual art"]],
     care: ["Display indoors, away from direct sunlight.", "Keep away from moisture and excessive humidity.", "Avoid touching the painted surface.", "Dust the frame gently with a soft dry cloth."],

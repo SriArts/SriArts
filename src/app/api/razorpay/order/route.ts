@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   const keySecret = process.env.RAZORPAY_KEY_SECRET;
   if (!keyId || !keySecret) {
     return NextResponse.json(
-      { error: "Online payments are not switched on yet. Please contact SriArts to order." },
+      { error: "Online payment is not available right now. Please contact SriArts to order." },
       { status: 503 },
     );
   }
@@ -63,12 +63,13 @@ export async function POST(req: Request) {
     city: customer.city,
     state: customer.state,
     pincode: customer.pincode,
-    items: parsed.summary.slice(0, 250),
+    items: parsed.summary,
     shipping: "Free (India)",
   };
 
   const res = await fetch("https://api.razorpay.com/v1/orders", {
     method: "POST",
+    signal: AbortSignal.timeout(10_000),
     headers: {
       Authorization: "Basic " + Buffer.from(`${keyId}:${keySecret}`).toString("base64"),
       "Content-Type": "application/json",
@@ -79,11 +80,14 @@ export async function POST(req: Request) {
       receipt: `sa_${Date.now()}`,
       notes,
     }),
+  }).catch((err) => {
+    console.error("Razorpay could not be reached", err);
+    return null;
   });
 
-  if (!res.ok) {
+  if (!res?.ok) {
     // Razorpay's reason (never contains our keys), visible in Vercel Logs.
-    console.error("Razorpay order failed", res.status, (await res.text()).slice(0, 300));
+    if (res) console.error("Razorpay order failed", res.status, (await res.text()).slice(0, 300));
     return NextResponse.json(
       { error: "Could not start the payment. Please try again in a moment." },
       { status: 502 },

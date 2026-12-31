@@ -22,8 +22,14 @@ export default function Header() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -32,7 +38,7 @@ export default function Header() {
   return (
     <header className="bar">
       <div className="bar-in">
-        <Link href="/" className="logo" aria-label="SriArts home">
+        <Link href="/" className="logo" aria-label="SriArts home" onClick={() => setOpen(false)}>
           <Image src="/images/logo-mark.png" alt="" width={52} height={29} />
           <b>SriArts</b>
         </Link>
@@ -56,7 +62,7 @@ export default function Header() {
       </div>
 
       {open ? (
-        <div className="sheet">
+        <div className="sheet" onClick={() => setOpen(false)}>
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href}>
               {l.label}

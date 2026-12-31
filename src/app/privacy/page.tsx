@@ -34,14 +34,22 @@ export default async function Privacy() {
 
       <h2>Who else handles it</h2>
       <ul>
-        <li><b>Razorpay</b> processes your payment. We never see your card or UPI details.</li>
+        <li><b>Razorpay</b> processes your payment and stores your order for us: your name, email, mobile number, address, items and courier details. We never see your card details. For UPI, wallet and netbanking payments we can see the UPI ID, wallet or bank used.</li>
         <li><b>Courier partners</b> receive your name, address and phone number to deliver your parcel.</li>
+        <li><b>WhatsApp:</b> we may send you order updates on WhatsApp, using your mobile number.</li>
         <li><b>Email and hosting services</b> (Resend for notification emails, Vercel for hosting) process data on our behalf to run the site.</li>
       </ul>
 
+      <h2>Your order tracking page</h2>
+      <p>
+        Anyone who has your order ID can open its tracking page. It shows the items, the order status and the
+        courier details, but never your name, address, phone number or payment details.
+      </p>
+
       <h2>Cookies and tracking</h2>
       <p>
-        This site does not use advertising or tracking cookies. If we add analytics later, we will
+        This site does not use advertising or tracking cookies. The payment window is run by Razorpay and
+        follows Razorpay’s own privacy policy. If we add analytics later, we will
         update this page.
       </p>
 

@@ -9,6 +9,7 @@ const nextConfig = {
   // Keep links from the old SriArts site working.
   async redirects() {
     return [
+      { source: "/favicon.ico", destination: "/icon.png", permanent: false },
       { source: "/peacock", destination: "/product/peacock-royalty", permanent: true },
       { source: "/hanuman", destination: "/product/baal-roop-hanuman-ji", permanent: true },
       { source: "/watch", destination: "/product/tribal-heritage-clock", permanent: true },

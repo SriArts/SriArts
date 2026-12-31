@@ -44,7 +44,8 @@ export async function POST(req: Request) {
   const row = (k: string, v: string) =>
     `<tr><td style="padding:4px 12px 4px 0;color:#7a5a50">${k}</td><td><b>${escapeHtml(v)}</b></td></tr>`;
 
-  await sendMail({
+  const mail = await sendMail({
+    key: order?.id ? `paid-${order.id}` : undefined,
     subject: `New paid order ₹${amount} – ${n.name ?? ""}`,
     replyTo: n.email,
     html: `<h2>New SriArts order (payment confirmed)</h2>
@@ -60,6 +61,8 @@ ${row("Razorpay payment", paymentId)}
 </table>
 <p>Shipping: free (India). Pieces are handmade to order, so confirm the timeline with the customer.</p>`,
   });
+  // An error makes Razorpay call again later, so a short email outage does not lose the order alert.
+  if (mail.reason === "failed") return NextResponse.json({ error: "Email was not sent." }, { status: 500 });
 
   return NextResponse.json({ ok: true });
 }

@@ -127,7 +127,7 @@ export interface OrderedItem {
   qty: number;
 }
 
-/** Reads the items text saved at checkout, e.g. "Durga Mural x1, Ram Lalla x2". Long orders are cut short there. */
+/** Reads the items text saved at checkout, e.g. "Durga Mural x1, Ram Lalla x2". Older long orders were cut short there. */
 export function itemsOf(text = ""): OrderedItem[] {
   const items: OrderedItem[] = [];
   const rest = text.replace(/(.+?) x(\d+)(?:, |$)/g, (_, name: string, qty: string) => {

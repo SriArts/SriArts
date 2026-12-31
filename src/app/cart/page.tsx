@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCart } from "@/lib/cart";
+import { DROPPED_TEXT, useCart } from "@/lib/cart";
 import { inr } from "@/lib/products";
 import { useShop } from "@/lib/shop-context";
 
@@ -17,7 +17,7 @@ export default function CartPage() {
         <h1>Your selection</h1>
       </header>
 
-      {dropped ? <p className="msg err" style={{ marginBottom: 24 }}>We removed an artwork from your cart because it is no longer available.</p> : null}
+      {dropped ? <p className="msg err" style={{ marginBottom: 24 }}>{DROPPED_TEXT}</p> : null}
       {!ready ? null : detailed.length === 0 ? (
         <div className="panel" style={{ textAlign: "center", marginBottom: 90 }}>
           <p className="lede" style={{ margin: "0 auto 22px" }}>Your cart is empty. Every piece is waiting to be discovered.</p>
@@ -33,7 +33,7 @@ export default function CartPage() {
                 </Link>
                 <div>
                   <span className="cat">{getCategory(p.category).name}</span>
-                  <h3>{p.name}</h3>
+                  <h2>{p.name}</h2>
                   <div>
                     <span className="qty">
                       <button aria-label={`Decrease quantity of ${p.name}`} onClick={() => setQty(p.slug, qty - 1)}>−</button>
@@ -53,7 +53,7 @@ export default function CartPage() {
           </div>
 
           <aside className="summary">
-            <h3>Order summary</h3>
+            <h2>Order summary</h2>
             <div className="sum-row"><span>Subtotal</span><span>{inr(subtotal)}</span></div>
             <div className="sum-row"><span>Shipping (India)</span><span style={{ color: "#1f7a33", fontWeight: 600 }}>Free</span></div>
             <div className="sum-row total"><span>Total</span><span>{inr(subtotal)}</span></div>

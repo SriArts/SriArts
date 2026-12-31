@@ -5,7 +5,7 @@ import { escapeHtml, sendMail } from "@/lib/mail";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SUBJECTS = ["Artwork Inquiry", "Custom Order", "Collaboration", "Something Else"];
+const SUBJECTS = ["Artwork Enquiry", "Custom Order", "Collaboration", "Something Else"];
 
 const clean = (v: unknown, max: number) =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
@@ -44,7 +44,7 @@ export async function POST(req: Request) {
 
   if (!sent) {
     return NextResponse.json(
-      { error: `Our inbox is not connected yet. Please email ${(await getShop()).email} directly.` },
+      { error: `Your message could not be sent just now. Please email ${(await getShop()).email} directly.` },
       { status: 503 },
     );
   }

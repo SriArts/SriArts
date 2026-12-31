@@ -20,7 +20,7 @@ export default function ShippingPolicy() {
 
       <h2>Made to order, so timing varies</h2>
       <p>
-        Most SriArts pieces are handcrafted after you order. Because each piece is made by hand,
+        SriArts pieces are handcrafted after you order. Because each piece is made by hand,
         timing depends on the artwork. After you order, we will email or call you to confirm the
         expected completion and delivery time before we begin.
       </p>

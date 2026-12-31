@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 
-const SUBJECTS = ["Artwork Inquiry", "Custom Order", "Collaboration", "Something Else"];
+const SUBJECTS = ["Artwork Enquiry", "Custom Order", "Collaboration", "Something Else"];
 
 export default function ContactForm({
   initialSubject,
@@ -25,8 +25,10 @@ export default function ContactForm({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
+      }).catch(() => {
+        throw new Error("We could not reach SriArts. Please check your internet connection and try again.");
       });
-      const json = (await res.json()) as { ok?: boolean; error?: string };
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!res.ok || !json.ok) throw new Error(json.error ?? "Something went wrong.");
       form.reset();
       setStatus("done");
@@ -39,7 +41,7 @@ export default function ContactForm({
   if (status === "done") {
     return (
       <div className="panel">
-        <div className="msg ok">
+        <div className="msg ok" role="status">
           Thank you! Your enquiry is on its way to the SriArts studio. We will reply by email soon.
         </div>
       </div>
@@ -55,13 +57,13 @@ export default function ContactForm({
         </div>
         <div className="field">
           <label htmlFor="email">Email *</label>
-          <input id="email" name="email" type="email" required autoComplete="email" />
+          <input id="email" name="email" type="email" required maxLength={120} autoComplete="email" />
         </div>
       </div>
       <div className="two">
         <div className="field">
           <label htmlFor="phone">Phone (optional)</label>
-          <input id="phone" name="phone" type="tel" autoComplete="tel" />
+          <input id="phone" name="phone" type="tel" maxLength={20} autoComplete="tel" />
         </div>
         <div className="field">
           <label htmlFor="subject">What is this about?</label>
@@ -90,9 +92,9 @@ export default function ContactForm({
         />
       </div>
       <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      {status === "error" ? <div className="msg err">{error}</div> : null}
+      {status === "error" ? <div className="msg err" role="alert">{error}</div> : null}
       <button className="btn btn-red btn-block" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : "Send your inquiry ✈"}
+        {status === "sending" ? "Sending…" : "Send your enquiry ✈"}
       </button>
       <p className="note" style={{ marginTop: 0 }}>
         Your information will only be used to respond to your enquiry.

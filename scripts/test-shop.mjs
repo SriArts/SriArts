@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { CATALOGUE } from "../src/lib/products.ts";
 import { DEFAULT_SETTINGS, buildShop, optionSlug, parseContact, parseProducts, parseSale } from "../src/lib/shop.ts";
+import { parseCustomer, parseItems } from "../src/lib/validate.ts";
 
 const shop = (changes) => buildShop({ ...DEFAULT_SETTINGS, ...changes });
 const form = (changes = {}) => ({
@@ -52,4 +53,27 @@ test("sale and contact forms are checked", () => {
   assert.equal(parseContact({ ...ok, instagram: "@sri" }).instagram, "sri");
   assert.equal(typeof parseContact({ ...ok, instagram: "bad name" }), "string");
   assert.equal(typeof parseContact({ ...ok, notifyEmail: "x" }), "string");
+});
+
+const customer = { name: "Asha Rao", email: "a@b.in", phone: "98765 43210", address: "12 MG Road", city: "Pune", state: "Maharashtra", pincode: "411001" };
+
+test("mobile numbers are accepted however they are typed", () => {
+  for (const phone of ["9876543210", "98765 43210", "09876543210", "919876543210", "+91 98765-43210"])
+    assert.equal(parseCustomer({ ...customer, phone }).phone, "9876543210", phone);
+  for (const phone of ["12345", "1234567890", "98765432101", "+1 987 654 3210"])
+    assert.match(parseCustomer({ ...customer, phone }), /mobile/, phone);
+});
+
+test("a long address is refused, never cut short", () => {
+  assert.equal(parseCustomer({ ...customer, address: "x".repeat(200) }).address.length, 200);
+  assert.match(parseCustomer({ ...customer, address: "x".repeat(201) }), /shorten/);
+});
+
+test("every item in an order is recorded, or the order is refused", () => {
+  const shop = buildShop(DEFAULT_SETTINGS);
+  const all = shop.PRODUCTS.map((p) => ({ slug: p.slug, qty: 1 }));
+  const peacock = shop.PRODUCTS.find((p) => p.options);
+  const listed = all.filter((i) => i.slug !== "mystery-mini-canvas-collection");
+  assert.equal(parseItems(listed, shop).summary.split(", ").length, listed.length);
+  assert.match(parseItems([...all, ...[1, 2, 3].map((i) => ({ slug: optionSlug(peacock, i), qty: 1 }))], shop), /split/);
 });

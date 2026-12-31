@@ -11,7 +11,7 @@ export default async function Footer() {
             Handmade heritage art from India. Every piece is crafted to order, with love, always.
           </p>
           <div>
-            <h4>Explore</h4>
+            <h2>Explore</h2>
             <Link href="/gallery">Gallery</Link>
             <Link href="/collections">Collections</Link>
             {CATEGORIES.map((c) => (
@@ -22,14 +22,14 @@ export default async function Footer() {
             <Link href="/track">Track your order</Link>
           </div>
           <div>
-            <h4>Policies</h4>
+            <h2>Policies</h2>
             <Link href="/shipping-policy">Shipping</Link>
             <Link href="/refund-policy">Refunds &amp; cancellations</Link>
             <Link href="/terms">Terms</Link>
             <Link href="/privacy">Privacy</Link>
           </div>
           <div>
-            <h4>Say hello</h4>
+            <h2>Say hello</h2>
             <a href={`mailto:${email}`}>{email}</a>
             <a href={instagram.url} target="_blank" rel="noopener noreferrer">
               Instagram @{instagram.handle}

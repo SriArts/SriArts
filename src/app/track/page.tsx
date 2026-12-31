@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { cleanOrderId } from "@/lib/orders";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Track your order",
-  description: "See where your SriArts order is.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Track Your Order",
+  description: "Enter your order ID to see whether your SriArts order is confirmed, shipped or delivered.",
+  path: "/track",
+});
 
 export default async function TrackPage({ searchParams }: { searchParams: Promise<{ order?: string }> }) {
   const { order } = await searchParams;

@@ -16,6 +16,8 @@ export default function Carousel3D({ items }: { items: Product[] }) {
   const n = items.length;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  /** Set by the pause button. `paused` is only while the mouse or keyboard is on the carousel. */
+  const [stopped, setStopped] = useState(false);
   const [reduced, setReduced] = useState(false);
   const startX = useRef<number | null>(null);
   const dragged = useRef(false);
@@ -29,10 +31,11 @@ export default function Carousel3D({ items }: { items: Product[] }) {
   }, []);
 
   useEffect(() => {
-    if (paused || reduced || n < 2) return;
+    if (paused || stopped || reduced || n < 2) return;
     const id = window.setInterval(() => setActive((a) => (a + 1) % n), AUTOPLAY_MS);
     return () => window.clearInterval(id);
-  }, [paused, reduced, n]);
+    // `active` restarts the wait after every move, so autoplay never undoes a swipe.
+  }, [active, paused, stopped, reduced, n]);
 
   const offset = (i: number) => {
     let d = (i - active) % n;
@@ -142,7 +145,7 @@ export default function Carousel3D({ items }: { items: Product[] }) {
 
       <div className="c3d-controls">
         <button type="button" onClick={() => go(-1)} aria-label="Previous artwork">←</button>
-        <div className="c3d-now" aria-live="polite">
+        <div className="c3d-now" aria-live={paused || stopped || reduced ? "polite" : "off"}>
           <b key={current.slug}>{current.name}</b>
           <span>{current.soldOut ? "Sold out" : `${inr(currentPrice(current))} · Free shipping across India`}</span>
         </div>
@@ -150,8 +153,15 @@ export default function Carousel3D({ items }: { items: Product[] }) {
       </div>
 
       {!reduced ? (
-        <div className="c3d-bar" aria-hidden="true">
-          <i key={`${active}-${paused}`} data-paused={paused} />
+        <div className="c3d-foot">
+          <div className="c3d-bar" aria-hidden="true">
+            <i key={`${active}-${paused || stopped}`} data-paused={paused || stopped} />
+          </div>
+          <button type="button" className="c3d-pause" onClick={() => setStopped((s) => !s)} aria-label={stopped ? "Play slideshow" : "Pause slideshow"}>
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true" style={{ display: "block", margin: "auto" }}>
+              <path d={stopped ? "M3 1l11 7-11 7z" : "M3 1h3.5v14H3zM9.5 1H13v14H9.5z"} />
+            </svg>
+          </button>
         </div>
       ) : null}
     </div>
