@@ -456,3 +456,11 @@ em.accent { font-family: var(--font-serif); font-style: italic; font-weight: 400
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 350px) { .logo img { display: none; } }
+
+/* On phones, Add to cart and Buy now stay at the bottom of the screen. */
+@media (max-width: 900px) {
+  .buy-actions { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; grid-template-columns: 1fr 1fr; gap: 12px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 2px solid var(--maroon); }
+  .buy-actions .btn { padding: 12px 8px; font-size: clamp(13px, 3.8vw, 15px); white-space: nowrap; }
+  /* Room below the footer, so the bar never covers it. */
+  body:has(.buy-actions) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
